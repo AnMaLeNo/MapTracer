@@ -13,7 +13,12 @@ donne l'avancement et le graphe produit jusque-là ; POST /api/trace/<job>/stop 
 
 Audit des annotations : POST /api/audit {map, model, graphs: [{name, nodes: [{id, x, y, kind, open}], edges: [[a, b]]}][, thr]}
 rejoue le modèle sur chaque point annoté (tools/audit.py) en arrière-plan et renvoie {job} ; GET /api/audit/<job> donne
-l'avancement puis {anomalies, stats} ; POST /api/audit/<job>/stop l'interrompt."""
+l'avancement puis {anomalies, stats} ; POST /api/audit/<job>/stop l'interrompt.
+
+Validation de l'annotation d'un agent (tools/agent.py, page app/review.html) : GET /api/review liste les lots de cartes,
+GET /api/review/<lot> en donne un, GET /api/review/<lot>/img/<nom>.png une image de carte, POST /api/review/<lot>/<carte>
+{verdict, note, clicks} enregistre une réponse dans <dossier des lots>/<lot>.review.json. Le dossier des lots est
+data/agent/reviews, ou celui que désigne la variable MAPTRACER_REVIEWS. --host choisit l'adresse d'écoute (défaut 0.0.0.0)."""
 import argparse, http.server, importlib, importlib.util, json, os, subprocess, sys, threading, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -244,6 +249,50 @@ def start_audit(req):
     return job
 
 
+REVIEW_DIR = os.environ.get('MAPTRACER_REVIEWS') or os.path.join(ROOT, 'data', 'agent', 'reviews')
+REVIEW_LOCK = threading.Lock()
+
+
+def review_path(batch):
+    """Fichier d'un lot de cartes à valider (tools/agent.py cards) ; None si le nom n'est pas celui d'un lot existant."""
+    if not batch or os.path.basename(batch) != batch:
+        return None
+    p = os.path.join(REVIEW_DIR, f'{batch}.review.json')
+    return p if os.path.isfile(p) else None
+
+
+def review_list():
+    out = []
+    if os.path.isdir(REVIEW_DIR):
+        for f in sorted(os.listdir(REVIEW_DIR), reverse=True):
+            if f.endswith('.review.json'):
+                d = json.load(open(os.path.join(REVIEW_DIR, f), encoding='utf-8'))
+                out.append({'batch': d['batch'], 'session': d.get('session'), 'created': d.get('created'),
+                            'total': len(d['cards']), 'done': sum(1 for c in d['cards'] if c.get('verdict'))})
+    return out
+
+
+def review_answer(batch, card_id, req):
+    """Enregistre la réponse de l'humain à une carte : verdict ok / ko / unsure (None pour l'effacer), note, clics (px carte)."""
+    p = review_path(batch)
+    if p is None:
+        return None
+    with REVIEW_LOCK:
+        d = json.load(open(p, encoding='utf-8'))
+        c = next((c for c in d['cards'] if c['id'] == card_id), None)
+        if c is None:
+            return None
+        v = req.get('verdict')
+        c['verdict'] = v if v in ('ok', 'ko', 'unsure') else None
+        c['note'] = str(req.get('note') or '')[:2000]
+        c['clicks'] = [[round(float(x), 1), round(float(y), 1)] for x, y in (req.get('clicks') or [])][:50]
+        c['ts'] = time.strftime('%Y-%m-%dT%H:%M:%S')
+        tmp = p + '.tmp'
+        json.dump(d, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        os.replace(tmp, p)
+    return {'ok': True, 'done': sum(1 for c in d['cards'] if c.get('verdict')), 'total': len(d['cards'])}
+
+
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=ROOT, **k)
@@ -270,6 +319,27 @@ class H(http.server.SimpleHTTPRequestHandler):
             if not job:
                 return self.reply(404, {'error': 'tâche inconnue (serveur redémarré ?)'})
             return self.reply(200, audit_view(job) if 'anomalies' in job else job_view(job))
+        if path == '/api/review':
+            return self.reply(200, {'batches': review_list()})
+        if path == '/':
+            self.send_response(302); self.send_header('Location', '/app/review.html' if review_list() else '/app/')
+            self.send_header('Content-Length', '0'); self.end_headers()
+            return
+        if path.startswith('/api/review/'):
+            parts = path.split('/')
+            p = review_path(parts[3])
+            if p is None:
+                return self.reply(404, {'error': 'lot inconnu'})
+            if len(parts) == 6 and parts[4] == 'img':                 # image d'une carte : <dossier des lots>/<lot>/<nom>.png
+                f = os.path.join(REVIEW_DIR, parts[3], parts[5])
+                if os.path.basename(parts[5]) != parts[5] or not parts[5].endswith('.png') or not os.path.isfile(f):
+                    return self.reply(404, {'error': 'image inconnue'})
+                body = open(f, 'rb').read()
+                self.send_response(200); self.send_header('Content-Type', 'image/png')
+                self.send_header('Content-Length', str(len(body))); self.end_headers()
+                self.wfile.write(body)
+                return
+            return self.reply(200, json.load(open(p, encoding='utf-8')))
         if path == '/api/model':
             lst = []
             for name, pt in list_models().items():
@@ -289,6 +359,10 @@ class H(http.server.SimpleHTTPRequestHandler):
         path = self.path.split('?')[0]
         try:
             req = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))) or b'{}')
+            if path.startswith('/api/review/'):
+                parts = path.split('/')
+                res = review_answer(parts[3], int(parts[4]), req) if len(parts) == 5 and parts[4].isdigit() else None
+                return self.reply(200, res) if res else self.reply(404, {'error': 'carte inconnue'})
             if path == '/api/trace':
                 try:
                     return self.reply(200, job_view(start_trace(req)))
@@ -347,9 +421,10 @@ if __name__ == '__main__':
     ap.add_argument('--models-dir', help='dossier de modèles (un sous-dossier par modèle, avec model.pt ; défaut : models/)')
     ap.add_argument('--model', help='model.pt isolé de tools/train.py, ajouté à la liste')
     ap.add_argument('--device', help='cuda / mps / cpu (défaut : cuda, sinon mps sur Mac à puce Apple, sinon cpu)')
+    ap.add_argument('--host', default='0.0.0.0', help="adresse d'écoute (127.0.0.1 pour rester local)")
     ARGS = ap.parse_args()
     http.server.ThreadingHTTPServer.allow_reuse_address = True
-    with http.server.ThreadingHTTPServer(('0.0.0.0', ARGS.port), H) as srv:
+    with http.server.ThreadingHTTPServer((ARGS.host, ARGS.port), H) as srv:
         names = list(list_models())
         print(f'http://127.0.0.1:{ARGS.port}/app/' + (f'  (modèles : {", ".join(names)})' if names else '  (mode manuel seul)'))
         srv.serve_forever()

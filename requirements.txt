@@ -6,3 +6,4 @@ torchvision>=0.18
 numpy
 pillow
 scipy
+scikit-image    # tools/snap.py (annotation par agent : squelette et chemin de moindre coût)

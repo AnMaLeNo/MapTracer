@@ -1,0 +1,425 @@
+{
+ "format": "maptracer-review/1",
+ "batch": "bench-ho2-1",
+ "session": "bench-ho2",
+ "map": "nexus_alkhemia_2011",
+ "created": "2026-12-18T12:01:39",
+ "events": 44,
+ "legend": "magenta = tracé de l'agent · bleu = annotation humaine (si présente) · cercle orange = carrefour · carré rouge = cul-de-sac · cercle bleu clair = bout laissé ouvert (la galerie continue) · triangle violet = question",
+ "cards": [
+  {
+   "id": 1,
+   "kind": "question",
+   "bbox": [
+    3851.0,
+    2471.0,
+    4001.0,
+    2581.0
+   ],
+   "zoom": 6,
+   "q": "Les gros tirets bleu-noir en travers d'une galerie (ici, juste avant le rond-point) : ferment-ils le passage ? Tu as posé un cul-de-sac en (3918,2529) ; moi j'ai continué jusqu'au rond-point. « Juste » = mon tracé qui continue est bon.",
+   "why": "question de l'agent",
+   "clean": "001_clean.png",
+   "agent": "001_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 2,
+   "kind": "question",
+   "bbox": [
+    3647.0,
+    2595.0,
+    3797.0,
+    2705.0
+   ],
+   "zoom": 6,
+   "q": "Les galeries dessinées en bleu (« étage inférieur » d'après la légende de la carte), comme celle-ci : faut-il les annoter ? Je ne les ai pas tracées. « Juste » = oui, il faut les tracer.",
+   "why": "question de l'agent",
+   "clean": "002_clean.png",
+   "agent": "002_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 3,
+   "kind": "en plus",
+   "bbox": [
+    3854.0,
+    2458.4,
+    4094.0,
+    2633.6
+   ],
+   "zoom": 4.0,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce que l'agent a tracé EN PLUS ici (magenta seul) est-il une vraie galerie, bien suivie ?",
+   "why": "458 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "003_clean.png",
+   "agent": "003_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 4,
+   "kind": "en plus",
+   "bbox": [
+    3815.8,
+    2695.8,
+    4040.4,
+    2866.1
+   ],
+   "zoom": 4.3,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce que l'agent a tracé EN PLUS ici (magenta seul) est-il une vraie galerie, bien suivie ?",
+   "why": "423 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "004_clean.png",
+   "agent": "004_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 5,
+   "kind": "en plus",
+   "bbox": [
+    3679.3,
+    2481.2,
+    3829.3,
+    2591.2
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce que l'agent a tracé EN PLUS ici (magenta seul) est-il une vraie galerie, bien suivie ?",
+   "why": "111 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "005_clean.png",
+   "agent": "005_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 6,
+   "kind": "en plus",
+   "bbox": [
+    3548.7,
+    2719.6,
+    3698.7,
+    2853.4
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce que l'agent a tracé EN PLUS ici (magenta seul) est-il une vraie galerie, bien suivie ?",
+   "why": "99 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "006_clean.png",
+   "agent": "006_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 7,
+   "kind": "en plus",
+   "bbox": [
+    3733.1,
+    2754.0,
+    3883.1,
+    2864.0
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce que l'agent a tracé EN PLUS ici (magenta seul) est-il une vraie galerie, bien suivie ?",
+   "why": "81 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "007_clean.png",
+   "agent": "007_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 8,
+   "kind": "en plus",
+   "bbox": [
+    3773.9,
+    2564.5,
+    3923.9,
+    2674.5
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce que l'agent a tracé EN PLUS ici (magenta seul) est-il une vraie galerie, bien suivie ?",
+   "why": "80 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "008_clean.png",
+   "agent": "008_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 9,
+   "kind": "en plus",
+   "bbox": [
+    3979.9,
+    2756.8,
+    4129.9,
+    2866.8
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce que l'agent a tracé EN PLUS ici (magenta seul) est-il une vraie galerie, bien suivie ?",
+   "why": "40 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "009_clean.png",
+   "agent": "009_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 10,
+   "kind": "oubli",
+   "bbox": [
+    3664.9,
+    2474.4,
+    3814.9,
+    2584.4
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce qui est en bleu seul ici est-il une galerie que l'agent aurait dû tracer ?",
+   "why": "98 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "010_clean.png",
+   "agent": "010_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 11,
+   "kind": "oubli",
+   "bbox": [
+    3550.3,
+    2450.7,
+    3700.3,
+    2560.7
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce qui est en bleu seul ici est-il une galerie que l'agent aurait dû tracer ?",
+   "why": "23 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "011_clean.png",
+   "agent": "011_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 12,
+   "kind": "oubli",
+   "bbox": [
+    3492.6,
+    2593.7,
+    3642.6,
+    2703.7
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce qui est en bleu seul ici est-il une galerie que l'agent aurait dû tracer ?",
+   "why": "20 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "012_clean.png",
+   "agent": "012_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 13,
+   "kind": "oubli",
+   "bbox": [
+    3504.1,
+    2603.9,
+    3654.1,
+    2713.9
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce qui est en bleu seul ici est-il une galerie que l'agent aurait dû tracer ?",
+   "why": "16 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "013_clean.png",
+   "agent": "013_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 14,
+   "kind": "oubli",
+   "bbox": [
+    3633.4,
+    2586.3,
+    3783.4,
+    2696.3
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce qui est en bleu seul ici est-il une galerie que l'agent aurait dû tracer ?",
+   "why": "15 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "014_clean.png",
+   "agent": "014_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 15,
+   "kind": "oubli",
+   "bbox": [
+    3517.6,
+    2618.8,
+    3667.6,
+    2728.8
+   ],
+   "zoom": 6,
+   "q": "Magenta = l'agent, bleu = l'annotation humaine. Ce qui est en bleu seul ici est-il une galerie que l'agent aurait dû tracer ?",
+   "why": "15 px de désaccord avec nexus_alkhemia_2011-0202.maptracer.json",
+   "clean": "015_clean.png",
+   "agent": "015_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 16,
+   "kind": "fenêtre",
+   "bbox": [
+    3572.4,
+    2548.7,
+    3722.4,
+    2658.7
+   ],
+   "zoom": 6,
+   "q": "Dans ce cadre, le tracé magenta est-il juste : sur des galeries réelles, bien raccordé, sans galerie oubliée ?",
+   "why": "tirage au hasard",
+   "clean": "016_clean.png",
+   "agent": "016_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 17,
+   "kind": "fenêtre",
+   "bbox": [
+    3669.0,
+    2487.5,
+    3819.0,
+    2597.5
+   ],
+   "zoom": 6,
+   "q": "Dans ce cadre, le tracé magenta est-il juste : sur des galeries réelles, bien raccordé, sans galerie oubliée ?",
+   "why": "tirage au hasard",
+   "clean": "017_clean.png",
+   "agent": "017_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 18,
+   "kind": "fenêtre",
+   "bbox": [
+    4013.7,
+    2525.2,
+    4163.7,
+    2635.2
+   ],
+   "zoom": 6,
+   "q": "Dans ce cadre, le tracé magenta est-il juste : sur des galeries réelles, bien raccordé, sans galerie oubliée ?",
+   "why": "tirage au hasard",
+   "clean": "018_clean.png",
+   "agent": "018_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 19,
+   "kind": "fenêtre",
+   "bbox": [
+    3831.2,
+    2554.4,
+    3981.2,
+    2664.4
+   ],
+   "zoom": 6,
+   "q": "Dans ce cadre, le tracé magenta est-il juste : sur des galeries réelles, bien raccordé, sans galerie oubliée ?",
+   "why": "tirage au hasard",
+   "clean": "019_clean.png",
+   "agent": "019_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 20,
+   "kind": "fenêtre",
+   "bbox": [
+    3848.5,
+    2481.8,
+    3998.5,
+    2591.8
+   ],
+   "zoom": 6,
+   "q": "Dans ce cadre, le tracé magenta est-il juste : sur des galeries réelles, bien raccordé, sans galerie oubliée ?",
+   "why": "tirage au hasard",
+   "clean": "020_clean.png",
+   "agent": "020_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 21,
+   "kind": "fenêtre",
+   "bbox": [
+    3582.6,
+    2686.8,
+    3732.6,
+    2796.8
+   ],
+   "zoom": 6,
+   "q": "Dans ce cadre, le tracé magenta est-il juste : sur des galeries réelles, bien raccordé, sans galerie oubliée ?",
+   "why": "tirage au hasard",
+   "clean": "021_clean.png",
+   "agent": "021_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 22,
+   "kind": "fenêtre",
+   "bbox": [
+    3513.0,
+    2563.2,
+    3663.0,
+    2673.2
+   ],
+   "zoom": 6,
+   "q": "Dans ce cadre, le tracé magenta est-il juste : sur des galeries réelles, bien raccordé, sans galerie oubliée ?",
+   "why": "tirage au hasard",
+   "clean": "022_clean.png",
+   "agent": "022_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  },
+  {
+   "id": 23,
+   "kind": "fenêtre",
+   "bbox": [
+    3656.6,
+    2682.4,
+    3806.6,
+    2792.4
+   ],
+   "zoom": 6,
+   "q": "Dans ce cadre, le tracé magenta est-il juste : sur des galeries réelles, bien raccordé, sans galerie oubliée ?",
+   "why": "tirage au hasard",
+   "clean": "023_clean.png",
+   "agent": "023_agent.png",
+   "verdict": null,
+   "note": "",
+   "clicks": []
+  }
+ ]
+}

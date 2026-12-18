@@ -1,0 +1,18 @@
+# Unité systemd utilisateur de MapTracer en production : l'app d'annotation et la page de validation des annotations
+# d'un agent (app/review.html). Installation : voir « Running it as a service » dans le README.
+#   cp deploy/maptracer.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now maptracer
+# Attend le dépôt dans ~/prod/maptracer/repo et les réglages dans ~/prod/maptracer/data/env (MAPTRACER_REVIEWS, MAPTRACER_PORT).
+# Python seul suffit (aucune dépendance) : sans PyTorch l'app reste en mode manuel, la page de validation fonctionne.
+[Unit]
+Description=MapTracer : app d'annotation et validation des annotations d'un agent
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/prod/maptracer/repo
+EnvironmentFile=%h/prod/maptracer/data/env
+ExecStart=/usr/bin/python3 server.py ${MAPTRACER_PORT} --host 127.0.0.1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
