@@ -143,31 +143,37 @@ versionné avec la session.
 Règle : une réponse de l'humain sur une **convention** (voir ci-dessous) s'écrit dans ce document, pour ne pas être
 redemandée.
 
-## Lire cette carte
+## Lire cette carte : la légende
 
-D'après la légende imprimée sur la carte (`view - --bbox 5560,5650,6120,5990 --zoom 2.2`) et les annotations
-existantes :
+Ce que l'agent croit savoir de la carte est écrit dans `data/legend/<carte>.legend.json` : pour chaque signe, ce
+qu'il voit, ce qu'il en fait en annotant, d'où il le tient (légende imprimée, annotations existantes, marque d'Antoine,
+hypothèse) et à quel point il en est sûr, avec un ou deux exemples pris sur la carte. C'est ce fichier qu'un agent lit
+avant d'annoter, et qu'il corrige quand l'humain le reprend.
 
-- galerie = intérieur clair entre deux traits foncés ; les lignes gris pâle sont le plan des rues en surface ;
-- double cercle = puits sans échelons ; cercle bleu = ancien puits ; cercle barré d'une croix = puits à échelons ;
-  carré barré d'une croix = passage entre deux étages ;
-- trait de galerie bleu = étage inférieur ; les taches bleu pâle sont un lavis, pas des murs ;
-- les hachures en grille remplissent les masses : leurs cellules ressemblent à des couloirs pour le moteur
-  d'accrochage (d'où la préférence pour les murs foncés), jamais pour l'œil.
+```bash
+$A legend                                   # la liste, avec les réponses de l'humain sous chaque signe
+$A legend --sheet out/agent/legende.png     # une planche d'images, à lire d'un coup d'œil
+$A legend --cards legende-1                 # un lot de cartes à valider, une par exemple
+```
 
-Conventions tranchées par Antoine (ses marques du 2026-12-18 sur la carte 1 du lot `bench-ho2-1`) :
+État au 2026-12-18 (24 signes, lot `legende-1` en attente) :
 
-- **un gros tiret bleu-noir en travers d'une galerie ferme le passage** : la galerie s'arrête en cul-de-sac devant
-  (marque en (3918,2528) ; le tracé qui continuait jusqu'au rond-point a été marqué hors galerie) ;
-- **une niche ou un renfoncement de quelques pixels est une petite galerie en cul-de-sac** : à tracer, avec son
-  cul-de-sac au fond (marques en (3926,2512) et (3935,2574)) ;
-- **un trait noir courbe qui part d'une étiquette n'est pas un mur** : c'est le trait de rappel qui relie le texte à
-  l'endroit qu'il nomme. L'agent en a suivi un sur 50 px à côté de « escalier » (3782,2506 → 3745,2542) ;
-- **un contour bleu est une galerie de l'étage inférieur**, pas un lavis (remarque en (3874,2594)). Reste à savoir
-  s'il faut les tracer : c'est la question de la carte 2 du lot.
+- **acquis** : galerie, carrefour, puits et symboles de la légende imprimée, étiquette et son trait de rappel (un trait
+  noir courbe qui part d'un texte n'est pas un mur : l'agent en a suivi un sur 50 px à côté de « escalier »), lignes
+  gris pâle de la surface ;
+- **décidé par Antoine** : un contour bleu est une galerie de l'étage inférieur (y compris en (3874,2594) et
+  (4020,2619), que l'agent avait pris pour du lavis). Il faudra les annoter, comme un tracé **distinct** de l'étage
+  courant ; ce n'est pas prioritaire et demandera sans doute un traitement à part. Une niche est une petite galerie en
+  cul-de-sac ;
+- **corrigé en relisant la carte** : le petit tiret foncé sur un mur est une **plaque indicative** (cartouche « Détail
+  des plaques indicatives », en haut à droite de la carte), pas une fermeture. L'agent avait conclu trop vite, d'un
+  seul cul-de-sac posé par Antoine en (3918,2528), que « le tiret ferme le passage » ;
+- **hypothèses à confirmer** : le gros rectangle bleu foncé en travers d'une galerie (fermeture ?), l'aplat et les
+  taches bleu pâle, le quadrillage, les épis bleu clair, les galeries bordées de gros points noirs, les encarts.
 
-Ses marques sont approximatives, pas au pixel (il l'a précisé) : c'est prévu, `marks` juge avec de la marge et le
-moteur d'accrochage recentre. Lui demander plus de précision seulement si une marque est ambiguë entre deux galeries.
+Les marques d'Antoine sont approximatives, pas au pixel (il l'a précisé) : c'est prévu, `marks` juge avec de la marge
+et le moteur d'accrochage recentre. Lui demander plus de précision seulement si une marque est ambiguë entre deux
+galeries.
 
 ## Fichiers
 
@@ -176,7 +182,8 @@ tools/agent.py                 la ligne de commande
 tools/snap.py                  le moteur d'accrochage (seuils et coûts en tête de fichier)
 app/review.html                la page de validation ; server.py : /api/review
 data/agent/<nom>.agent.json    une session : journal d'événements rejouable (maptracer-agent/1)
-data/agent/reviews/*.json      les lots de cartes et les réponses de l'humain (maptracer-review/1)
+data/agent/reviews/*.json      les lots de cartes et les réponses de l'humain (maptracer-review/2)
+data/legend/<carte>.legend.json  la légende telle que l'agent lit la carte (maptracer-legend/1)
 deploy/maptracer.service       l'unité systemd de la production
 out/agent/                     images rendues (non versionné)
 ```

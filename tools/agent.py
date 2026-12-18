@@ -1390,6 +1390,95 @@ def cmd_review(args):
     print('les marques confrontées au tracé courant : `agent.py marks <session>`')
 
 
+# ---- la légende : comment l'agent lit la carte, à faire valider par l'humain ------------------------------------------
+LEGEND_DIR = os.path.join(ROOT, 'data', 'legend')
+
+
+def load_legend(map_id):
+    p = os.path.join(LEGEND_DIR, f'{map_id}.legend.json')
+    if not os.path.isfile(p):
+        raise SystemExit(f'pas de légende pour cette carte : {rel(p)}')
+    return json.load(open(p, encoding='utf-8'))
+
+
+def wrap(dr, text, fnt, width):
+    lines, cur = [], ''
+    for word in text.split():
+        t = (cur + ' ' + word).strip()
+        if dr.textlength(t, font=fnt) <= width or not cur:
+            cur = t
+        else:
+            lines.append(cur); cur = word
+    return lines + ([cur] if cur else [])
+
+
+def cmd_legend(args):
+    """La légende de la carte telle que l'agent la lit (data/legend/<carte>.legend.json) : la lister, en faire une
+    planche d'images, ou un lot de cartes à valider (une carte par exemple de chaque signe)."""
+    img, info = load_map(args.map)
+    leg = load_legend(info['id'])
+    entries = leg['entries']
+    if args.sheet:
+        cols, cw, ih, th = 3, 430, 250, 150
+        rows = -(-len(entries) // cols)
+        sheet = Image.new('RGB', (cols * cw, rows * (ih + th)), (255, 255, 255))
+        dr = ImageDraw.Draw(sheet); fb, fn = font(15), font(12)
+        for i, en in enumerate(entries):
+            x0, y0 = (i % cols) * cw, (i // cols) * (ih + th)
+            b = en['exemples'][0]
+            z = min((cw - 20) / (b[2] - b[0]), (ih - 10) / (b[3] - b[1]))
+            tile = img.crop(tuple(b)).resize((int((b[2] - b[0]) * z), int((b[3] - b[1]) * z)), Image.BICUBIC)
+            sheet.paste(tile, (x0 + (cw - tile.width) // 2, y0 + 5))
+            dr.rectangle([x0 + 2, y0 + 2, x0 + cw - 3, y0 + ih + th - 3], outline=(210, 214, 222))
+            c = {'sûr': (23, 128, 61), 'probable': (138, 97, 0), 'doute': (198, 40, 40)}[en['confiance']]
+            dr.text((x0 + 10, y0 + ih + 4), f'{i + 1}. {en["nom"]}', fill=(0, 0, 0), font=fb)
+            dr.text((x0 + cw - 10, y0 + ih + 6), en['confiance'], fill=c, font=fn, anchor='ra')
+            y = y0 + ih + 26
+            for ln in (wrap(dr, en['lecture'], fn, cw - 20) + wrap(dr, '→ ' + en['annotation'], fn, cw - 20))[:8]:
+                dr.text((x0 + 10, y), ln, fill=(40, 44, 52), font=fn); y += 15
+        os.makedirs(os.path.dirname(os.path.abspath(args.sheet)), exist_ok=True)
+        sheet.save(args.sheet)
+        print(f'planche de la légende ({len(entries)} signes) → {args.sheet}')
+    if args.cards:
+        batch = args.cards
+        img_dir = os.path.join(REVIEW_DIR, batch)
+        os.makedirs(img_dir, exist_ok=True)
+        cards = []
+        for en in entries:
+            for k, b in enumerate(en['exemples']):
+                i = len(cards) + 1
+                ctx = [int(max(0, b[0] - CTX_MARGIN)), int(max(0, b[1] - CTX_MARGIN)), int(min(img.width, b[2] + CTX_MARGIN)), int(min(img.height, b[3] + CTX_MARGIN))]
+                name = f'{i:03d}.png'
+                img.crop(tuple(ctx)).save(os.path.join(img_dir, name))
+                q = f'{en["nom"]} — je lis : {en["lecture"]} Ce que j\'en fais : {en["annotation"]}' + (f' Ma question : {en["question"]}' if en.get('question') and k == 0 else '')
+                cards.append({'id': i, 'kind': 'légende', 'entry': en['id'], 'bbox': [float(v) for v in b], 'ctx': ctx, 'img': name, 'q': q,
+                              'why': f'signe {entries.index(en) + 1}/{len(entries)}' + (f', exemple {k + 1}/{len(en["exemples"])}' if len(en['exemples']) > 1 else '')
+                                     + f' · je le tiens de : {en["source"]} · je suis : {en["confiance"]}',
+                              'verdict': None, 'note': '', 'marks': []})
+        out = os.path.join(REVIEW_DIR, f'{batch}.review.json')
+        json.dump({'format': REVIEW_FORMAT, 'batch': batch, 'session': f'légende:{info["id"]}', 'map': info['id'],
+                   'created': datetime.datetime.now().isoformat(timespec='seconds'),
+                   'legend': 'Le cadre pointillé montre un exemple du signe. « Tout est juste » : je lis bien ce signe et j\'en fais ce qu\'il faut. '
+                             'Sinon « À corriger », avec une remarque (outil Remarque, ou le champ de la carte) qui dit ce que c\'est vraiment.',
+                   'graph': {'nodes': [], 'edges': []}, 'ref': None, 'cards': cards}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f'lot « {batch} » : {len(cards)} carte(s) pour {len(entries)} signes → {out}\n   à valider dans l\'app : /app/review.html?batch={batch}')
+    if not args.sheet and not args.cards:
+        answers = {}
+        for _, d in review_files(f'légende:{info["id"]}'):
+            for c in d['cards']:
+                if c.get('verdict') or c.get('note') or c.get('marks'):
+                    answers.setdefault(c['entry'], []).append(c)
+        for i, en in enumerate(entries):
+            print(f'{i + 1:2d}. {en["nom"]}  [{en["confiance"]} — {en["source"]}]\n      je lis : {en["lecture"]}\n      j\'en fais : {en["annotation"]}'
+                  + (f'\n      question : {en["question"]}' if en.get('question') else ''))
+            for c in answers.get(en['id'], []):
+                v = {'ok': 'JUSTE', 'ko': 'À CORRIGER', 'unsure': 'NE SAIT PAS', None: '—'}[c.get('verdict')]
+                print(f'      → réponse de l\'humain : {v}' + (f' — {c["note"]}' if c.get('note') else ''))
+                for m in c.get('marks') or []:
+                    mx, my = mark_center(m)
+                    print(f'         · {MARK_NAMES[m["type"]]} ({mx:.0f},{my:.0f}), {CONF_NAMES[m["conf"]]}' + (f' — « {m["text"]} »' if m.get('text') else ''))
+
+
 def cmd_status(args):
     if not os.path.isdir(SESS_DIR):
         print('aucune session'); return
@@ -1496,6 +1585,11 @@ def main():
 
     p = sub.add_parser('export', help='écrire le fichier de zones pour l\'entraînement'); p.set_defaults(fn=cmd_export)
     p.add_argument('session'); p.add_argument('-o', '--out'); p.add_argument('--force', action='store_true')
+
+    p = sub.add_parser('legend', help='la légende de la carte telle que l\'agent la lit : liste (avec les réponses de l\'humain), planche, cartes à valider')
+    p.set_defaults(fn=cmd_legend)
+    p.add_argument('--map'); p.add_argument('--sheet', metavar='PNG', help='rendre la planche des signes')
+    p.add_argument('--cards', metavar='LOT', help='créer un lot de cartes à valider, une par exemple')
 
     p = sub.add_parser('status', help='toutes les sessions'); p.set_defaults(fn=cmd_status)
 
