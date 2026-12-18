@@ -34,7 +34,7 @@ reste, ce sont des exemples qui lui manquent.
 voir      view, next     une tuile agrandie, coordonnées carte en marge, une croix tous les 20 px
 dire      path           des points approximatifs → un tracé centré dans la galerie, raccordé à l'existant
 vérifier  (image), check, audit, bench
-demander  flag, cards → app/review.html → review
+demander  flag, cards → app/review.html → review, marks
 livrer    export         un fichier maptracer-zones/1, lu tel quel par oracle.py et trace.py
 ```
 
@@ -81,6 +81,7 @@ $A audit sud-ouest --model v6-ft # le modèle rejoue l'annotation : ses désacco
 $A flag sud-ouest 3926,2526 "question précise, à laquelle on répond par juste / faux"
 $A cards sud-ouest --sample 12   # les questions + 12 fenêtres tirées au hasard → app/review.html
 $A review sud-ouest              # réponses de l'humain, taux d'erreur avec son intervalle de confiance
+$A marks sud-ouest --apply --render   # ses marques : appliquer ce qui est mécanique, regarder le reste
 $A export sud-ouest              # → data/zones/…_agent_<date>.mapzones.json
 ```
 
@@ -106,13 +107,38 @@ moins cher au plus cher :
    l'agent a tracé. Ce tirage donne un taux d'erreur avec son intervalle de confiance : c'est lui qui dit si un lot
    entier peut entrer à l'entraînement sans que l'humain ait tout relu.
 
-La page `http://<serveur>/app/review.html` montre une carte à la fois : `J` juste, `F` faux, `S` je ne sais pas,
-`Espace` bascule entre la carte seule et le tracé ; un clic sur l'image marque l'endroit fautif (enregistré en px
-carte, l'agent s'en sert pour corriger). Les réponses vont dans `<dossier des lots>/<lot>.review.json`, les images des
-cartes dans `<dossier des lots>/<lot>/` (non versionnées, régénérées par `cards`). Le dossier des lots est
-`data/agent/reviews/` ; quand la page est servie par une installation de production, la variable `MAPTRACER_REVIEWS`
-désigne le sien, et l'agent la règle de la même façon avant `cards` et `review` (voir « Running it as a service » dans le
-README). Un lot terminé se copie dans `data/agent/reviews/` du dépôt pour être versionné avec la session.
+La page `http://<serveur>/app/review.html` montre une carte à la fois : un extrait de la carte où l'on se déplace et
+zoome, le tracé de l'agent dessiné par-dessus, et un cadre pointillé qui dit sur quoi porte la question. L'humain répond
+d'une touche (`J` tout est juste, `F` à corriger, `S` je ne sais pas) ou, mieux, **pose des marques** : dire que c'est
+faux ne suffit pas à l'agent, il lui faut savoir quoi et où.
+
+| outil | geste | ce que la marque affirme | ce que l'agent en fait (`marks --apply`) |
+|---|---|---|---|
+| Cul-de-sac `C` | appuyer au fond, glisser vers le côté par où la galerie arrive ; largeur réglable | la galerie s'arrête ici, elle vient du côté ouvert du U | coupe le tracé au fond du U et pose le cul-de-sac côté ouvert |
+| Ça continue `A` | glisser dans le sens où la galerie continue | il y a une galerie, elle continue par là | à tracer à l'œil |
+| Carrefour `X` | un clic | plusieurs galeries se rejoignent ici | à raccorder à l'œil |
+| Galerie manquante `G` | trait à main levée, d'un bout à l'autre | une galerie passe par là, non tracée | trace la galerie : le trait de l'humain sert de points donnés |
+| Hors galerie `H` | passer sur le tracé magenta fautif | cette partie du tracé n'est pas sur une galerie | la retire |
+| Passage fermé `M` | un trait en travers de la galerie | on ne passe pas | coupe le tracé là, cul-de-sac de chaque côté |
+| Remarque `N` | un clic, puis du texte | une information sur cet endroit | rien : à lire |
+
+Chaque marque porte une **confiance** (sûr, plutôt sûr, pas sûr) et un **commentaire**. `Espace` masque le tracé de
+l'agent, `R` l'annotation de référence, `P` les marques posées ailleurs (autres cartes, autres lots : elles restent
+visibles partout où elles tombent). Tout s'enregistre au fil de l'eau dans `<dossier des lots>/<lot>.review.json`, en
+px carte ; le lot garde aussi le tracé de l'agent tel qu'il était quand la carte a été montrée (`graph`).
+
+Les marques ne sont pas des commentaires sur un lot : ce sont des **faits sur la carte**, que toute session doit
+respecter ensuite. `marks <session>` les confronte au tracé courant, tous lots confondus (`✓` respectée, `✗` à faire) ;
+`--apply` fait ce qui est mécanique (les marques « pas sûr » sont laissées, sauf `--doubt`) ; `--render` rend une image
+par marque à faire ; `view --marks` les dessine sur une tuile (étiquettes `H<n>`). `check` signale chaque marque non
+respectée et `export` refuse tant qu'il en reste. Là où l'humain a coupé ou retiré du tracé, plus aucun raccord
+automatique ne s'applique.
+
+Les images des cartes sont dans `<dossier des lots>/<lot>/` (non versionnées, régénérées par `cards`). Le dossier des
+lots est `data/agent/reviews/` ; quand la page est servie par une installation de production, la variable
+`MAPTRACER_REVIEWS` désigne le sien, et l'agent la règle de la même façon avant `cards`, `review` et `marks` (voir
+« Running it as a service » dans le README). Un lot terminé se copie dans `data/agent/reviews/` du dépôt pour être
+versionné avec la session.
 
 Règle : une réponse de l'humain sur une **convention** (voir ci-dessous) s'écrit dans ce document, pour ne pas être
 redemandée.
