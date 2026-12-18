@@ -45,6 +45,7 @@ active. It writes the graph, a GeoJSON and a report (coverage, precision, inters
 | **Auto** | the model traces the whole map; you fix only the regions where it is wrong — each fix becomes a small dataset of hard examples, with full provenance (model, commit, budget) |
 | **Annotation audit** | a trained model replays every human annotation and flags disagreements: forgotten branches, dead ends marked too early |
 | **Agent annotation** (`tools/agent.py`) | an AI agent annotates by itself: it reads magnified tiles, points at a gallery with a few rough points, a snapping engine turns them into a centred path; a review page asks a human only what the agent cannot settle — see [`docs/AGENT.md`](docs/AGENT.md) |
+| **Synthetic maps** (`tools/synth.py`, `tools/synth_eval.py`) | a generator draws fake maps in the style of the real one and keeps the exact truth of everything it drew; the evaluator attributes each tracing error to its cause (a label over the gallery, a closed passage crossed, a lower-level gallery followed…) — see [`docs/SYNTH.md`](docs/SYNTH.md) |
 | **Magic wand** (proof of concept) | flood-fill from a point with automatic tolerance and **leak plugging**: detects 1–3 px gaps in a line through which the fill would flood the background |
 
 ## Results
@@ -118,12 +119,13 @@ app/          annotation app (manual, assisted, Auto, audit, magic wand) and rev
 server.py     serves the app and the model API (/api/predict, /api/trace, /api/audit, /api/wand)
 tools/        oracle.py (states), model.py, train.py, trace.py (tracing loop), audit.py, magic_wand.py,
               agent.py + snap.py (annotation by an AI agent), export_dataset.py, zones_report.py,
-              make_synth.py (synthetic test map)
+              synth.py + synth_eval.py (fake maps with exact truth, error attribution), make_synth.py (tiny test map)
 models/       11 trained models, each with weights (float16) and a NOTES.md: recipe, results, limits
 data/         versioned training data: annotated projects and corrected regions
 deploy/       systemd user unit
 docs/         GUIDE.md — full documentation of every mode, tool and file format (in French) ;
-              AGENT.md — how an AI agent annotates and what a human validates (in French)
+              AGENT.md — how an AI agent annotates and what a human validates (in French) ;
+              SYNTH.md — fake maps and surgical error measurement (in French)
 ```
 
 ## Limits

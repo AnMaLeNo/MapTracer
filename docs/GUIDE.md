@@ -207,6 +207,11 @@ valide que des cartes choisies (questions de l'agent, désaccords, fenêtres tir
 L'export est un fichier `maptracer-zones/1` ordinaire (`provenance.mode = "agent"`). Tout est décrit dans
 [`AGENT.md`](AGENT.md) : mesures, boucle de travail, validation, conventions de lecture de la carte.
 
+## Fausses cartes et mesure chirurgicale (`tools/synth.py`, `tools/synth_eval.py`)
+
+Un générateur dessine des cartes dans le style de la vraie et garde la vérité exacte de tout ce qu'il a dessiné ; la
+mesure rattache chaque erreur d'un tracé à sa cause. Voir [`SYNTH.md`](SYNTH.md).
+
 ## Détecteur d'anomalies d'annotation (`tools/audit.py`, `/api/audit`, onglet « Anomalies »)
 
 Un modèle déjà entraîné rejoue chaque point annoté — projet du mode Tracer ou zones du mode Auto — et ses désaccords
