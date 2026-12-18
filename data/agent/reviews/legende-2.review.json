@@ -1,0 +1,1179 @@
+{
+ "format": "maptracer-review/2",
+ "batch": "legende-2",
+ "session": "légende:nexus_alkhemia_2011",
+ "map": "nexus_alkhemia_2011",
+ "created": "2026-12-18T14:34:25",
+ "legend": "Le cadre pointillé montre un exemple du signe. « Tout est juste » : je lis bien ce signe et j'en fais ce qu'il faut. Sinon « À corriger », avec une remarque (outil Remarque, ou le champ de la carte) qui dit ce que c'est vraiment.",
+ "graph": {
+  "nodes": [
+   {
+    "id": 63,
+    "x": 3819.5,
+    "y": 2564.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 65,
+    "x": 3815.5,
+    "y": 2566.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 87,
+    "x": 3806.5,
+    "y": 2597.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 88,
+    "x": 3815.5,
+    "y": 2602.1,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 89,
+    "x": 3818.5,
+    "y": 2602.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 93,
+    "x": 3940.5,
+    "y": 2515.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 94,
+    "x": 3941.7,
+    "y": 2521.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 95,
+    "x": 3939.1,
+    "y": 2525.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 96,
+    "x": 3939.1,
+    "y": 2527.3,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 97,
+    "x": 3945.5,
+    "y": 2532.1,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 98,
+    "x": 3950.5,
+    "y": 2534.3,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 99,
+    "x": 3960.5,
+    "y": 2532.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 100,
+    "x": 3968.1,
+    "y": 2529.3,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 101,
+    "x": 3971.7,
+    "y": 2524.5,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 102,
+    "x": 3972.9,
+    "y": 2521.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 103,
+    "x": 3973.5,
+    "y": 2516.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 104,
+    "x": 3969.1,
+    "y": 2515.3,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 105,
+    "x": 3966.1,
+    "y": 2507.7,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 106,
+    "x": 3959.5,
+    "y": 2502.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 107,
+    "x": 3955.5,
+    "y": 2501.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 108,
+    "x": 3949.5,
+    "y": 2502.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 109,
+    "x": 3946.5,
+    "y": 2504.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 110,
+    "x": 3838.5,
+    "y": 2558.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 111,
+    "x": 3845.5,
+    "y": 2554.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 112,
+    "x": 3860.5,
+    "y": 2550.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 113,
+    "x": 3875.5,
+    "y": 2544.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 114,
+    "x": 3879.5,
+    "y": 2543.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 115,
+    "x": 3895.5,
+    "y": 2537.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 116,
+    "x": 3914.5,
+    "y": 2530.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 117,
+    "x": 3919.9,
+    "y": 2526.5,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 121,
+    "x": 3929.7,
+    "y": 2564.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 122,
+    "x": 3927.9,
+    "y": 2570.5,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 123,
+    "x": 3919.5,
+    "y": 2585.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 124,
+    "x": 3913.1,
+    "y": 2601.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 125,
+    "x": 3913.7,
+    "y": 2606.3,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 126,
+    "x": 3909.5,
+    "y": 2609.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 127,
+    "x": 3907.3,
+    "y": 2612.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 128,
+    "x": 3891.3,
+    "y": 2648.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 129,
+    "x": 3883.3,
+    "y": 2662.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 133,
+    "x": 3893.19,
+    "y": 2644.25,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 148,
+    "x": 3983.5,
+    "y": 2528.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 149,
+    "x": 4051.5,
+    "y": 2563.3,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 150,
+    "x": 4055.5,
+    "y": 2564.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 151,
+    "x": 3969.9,
+    "y": 2506.1,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 152,
+    "x": 3976.5,
+    "y": 2502.3,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 153,
+    "x": 3979.5,
+    "y": 2502.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 154,
+    "x": 3981.9,
+    "y": 2505.3,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 155,
+    "x": 3984.5,
+    "y": 2506.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 156,
+    "x": 3999.5,
+    "y": 2501.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 157,
+    "x": 4034.5,
+    "y": 2492.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 158,
+    "x": 4047.5,
+    "y": 2488.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 159,
+    "x": 3945.26,
+    "y": 2506.92,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 160,
+    "x": 3941.5,
+    "y": 2504.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 161,
+    "x": 3935.5,
+    "y": 2505.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 162,
+    "x": 3929.5,
+    "y": 2503.9,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 163,
+    "x": 3923.5,
+    "y": 2500.3,
+    "kind": "normal",
+    "open": true
+   },
+   {
+    "id": 173,
+    "x": 4073.5,
+    "y": 2573.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 174,
+    "x": 4085.5,
+    "y": 2578.1,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 175,
+    "x": 4100.5,
+    "y": 2586.5,
+    "kind": "normal",
+    "open": true
+   },
+   {
+    "id": 304,
+    "x": 4066.5,
+    "y": 2483.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 305,
+    "x": 4073.5,
+    "y": 2481.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 306,
+    "x": 4085.5,
+    "y": 2478.5,
+    "kind": "normal",
+    "open": true
+   },
+   {
+    "id": 307,
+    "x": 3999.5,
+    "y": 2429.5,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 308,
+    "x": 3996.1,
+    "y": 2434.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 309,
+    "x": 3990.3,
+    "y": 2447.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 310,
+    "x": 3987.1,
+    "y": 2451.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 311,
+    "x": 3979.3,
+    "y": 2468.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 312,
+    "x": 3976.1,
+    "y": 2472.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 313,
+    "x": 3966.5,
+    "y": 2492.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 314,
+    "x": 3961.09,
+    "y": 2504.06,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 315,
+    "x": 3925.5,
+    "y": 2512.5,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 316,
+    "x": 3935.5,
+    "y": 2573.5,
+    "kind": "end",
+    "open": false
+   }
+  ],
+  "edges": [
+   [
+    63,
+    65
+   ],
+   [
+    63,
+    110
+   ],
+   [
+    87,
+    88
+   ],
+   [
+    88,
+    89
+   ],
+   [
+    89,
+    133
+   ],
+   [
+    93,
+    94
+   ],
+   [
+    93,
+    159
+   ],
+   [
+    94,
+    95
+   ],
+   [
+    95,
+    96
+   ],
+   [
+    96,
+    97
+   ],
+   [
+    97,
+    121
+   ],
+   [
+    97,
+    98
+   ],
+   [
+    98,
+    99
+   ],
+   [
+    99,
+    100
+   ],
+   [
+    100,
+    101
+   ],
+   [
+    101,
+    148
+   ],
+   [
+    101,
+    102
+   ],
+   [
+    102,
+    103
+   ],
+   [
+    103,
+    104
+   ],
+   [
+    104,
+    105
+   ],
+   [
+    105,
+    314
+   ],
+   [
+    105,
+    151
+   ],
+   [
+    106,
+    314
+   ],
+   [
+    106,
+    107
+   ],
+   [
+    107,
+    108
+   ],
+   [
+    108,
+    109
+   ],
+   [
+    109,
+    159
+   ],
+   [
+    110,
+    111
+   ],
+   [
+    111,
+    112
+   ],
+   [
+    112,
+    113
+   ],
+   [
+    113,
+    114
+   ],
+   [
+    114,
+    115
+   ],
+   [
+    115,
+    116
+   ],
+   [
+    116,
+    117
+   ],
+   [
+    121,
+    122
+   ],
+   [
+    122,
+    123
+   ],
+   [
+    122,
+    316
+   ],
+   [
+    123,
+    124
+   ],
+   [
+    124,
+    125
+   ],
+   [
+    125,
+    126
+   ],
+   [
+    126,
+    127
+   ],
+   [
+    127,
+    133
+   ],
+   [
+    128,
+    129
+   ],
+   [
+    128,
+    133
+   ],
+   [
+    148,
+    149
+   ],
+   [
+    149,
+    150
+   ],
+   [
+    150,
+    173
+   ],
+   [
+    151,
+    152
+   ],
+   [
+    152,
+    153
+   ],
+   [
+    153,
+    154
+   ],
+   [
+    154,
+    155
+   ],
+   [
+    155,
+    156
+   ],
+   [
+    156,
+    157
+   ],
+   [
+    157,
+    158
+   ],
+   [
+    158,
+    304
+   ],
+   [
+    159,
+    160
+   ],
+   [
+    160,
+    161
+   ],
+   [
+    161,
+    162
+   ],
+   [
+    162,
+    163
+   ],
+   [
+    162,
+    315
+   ],
+   [
+    173,
+    174
+   ],
+   [
+    174,
+    175
+   ],
+   [
+    304,
+    305
+   ],
+   [
+    305,
+    306
+   ],
+   [
+    307,
+    308
+   ],
+   [
+    308,
+    309
+   ],
+   [
+    309,
+    310
+   ],
+   [
+    310,
+    311
+   ],
+   [
+    311,
+    312
+   ],
+   [
+    312,
+    313
+   ],
+   [
+    313,
+    314
+   ]
+  ]
+ },
+ "ref": null,
+ "cards": [
+  {
+   "id": 1,
+   "kind": "légende",
+   "entry": "rond-point",
+   "bbox": [
+    3915.0,
+    2475.0,
+    3995.0,
+    2555.0
+   ],
+   "ctx": [
+    3805,
+    2365,
+    4105,
+    2665
+   ],
+   "img": "001.png",
+   "q": "Rond-point — je lis : Une galerie en anneau autour d'un pilier rond (le cercle noir épais), où arrivent plusieurs galeries. Ce que j'en fais : Je trace l'anneau, et un carrefour à chaque galerie qui y arrive. Ma question : Voici comment je trace ce rond-point (en magenta, après tes marques) : un anneau autour du pilier, et un carrefour à chaque galerie qui y arrive. Est-ce la bonne façon ? Si ça t'est égal, je garde celle-ci.",
+   "why": "signe 3/23 · je le tiens de : marques d'Antoine (carte 1) · je suis : probable",
+   "verdict": "ko",
+   "note": "",
+   "marks": [
+    {
+     "id": "mmxt1fxjx39o",
+     "type": "manquante",
+     "pts": [
+      [
+       3947.5,
+       2497.5
+      ],
+      [
+       3940.5,
+       2501.3
+      ],
+      [
+       3936.5,
+       2507.1
+      ],
+      [
+       3936.1,
+       2518.7
+      ],
+      [
+       3944.5,
+       2531.1
+      ],
+      [
+       3959.3,
+       2533.7
+      ],
+      [
+       3966.0,
+       2531.2
+      ],
+      [
+       3972.4,
+       2523.5
+      ],
+      [
+       3973.9,
+       2517.8
+      ],
+      [
+       3971.8,
+       2506.1
+      ],
+      [
+       3963.4,
+       2498.3
+      ],
+      [
+       3947.6,
+       2497.4
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1gj9d6nm",
+     "type": "carrefour",
+     "pts": [
+      [
+       3963.9,
+       2497.0
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1gkq63k6",
+     "type": "carrefour",
+     "pts": [
+      [
+       3947.7,
+       2496.6
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1gn1474h",
+     "type": "carrefour",
+     "pts": [
+      [
+       3973.9,
+       2509.6
+      ]
+     ],
+     "conf": "doute",
+     "text": ""
+    },
+    {
+     "id": "mmxt1grh7440",
+     "type": "carrefour",
+     "pts": [
+      [
+       3973.5,
+       2523.8
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1gxl41n2",
+     "type": "carrefour",
+     "pts": [
+      [
+       3945.3,
+       2532.5
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1h0i86pp",
+     "type": "carrefour",
+     "pts": [
+      [
+       3936.8,
+       2507.0
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1h4hr5y8",
+     "type": "culdesac",
+     "pts": [
+      [
+       3973.5,
+       2537.4
+      ],
+      [
+       3970.2,
+       2532.9
+      ]
+     ],
+     "conf": "probable",
+     "text": "",
+     "w": 3.5
+    },
+    {
+     "id": "mmxt1ifih1h9",
+     "type": "manquante",
+     "pts": [
+      [
+       3941.9,
+       2477.2
+      ],
+      [
+       3947.1,
+       2495.8
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1irrp6kp",
+     "type": "manquante",
+     "pts": [
+      [
+       3951.8,
+       2510.6
+      ],
+      [
+       3950.0,
+       2513.2
+      ],
+      [
+       3949.6,
+       2517.7
+      ],
+      [
+       3953.7,
+       2521.0
+      ],
+      [
+       3958.3,
+       2519.6
+      ],
+      [
+       3960.7,
+       2515.6
+      ],
+      [
+       3958.4,
+       2511.5
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1ix2w7i9",
+     "type": "manquante",
+     "pts": [
+      [
+       3952.1,
+       2510.6
+      ],
+      [
+       3958.2,
+       2511.0
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1j12w53d",
+     "type": "carrefour",
+     "pts": [
+      [
+       3949.3,
+       2512.4
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1j2233pp",
+     "type": "carrefour",
+     "pts": [
+      [
+       3950.7,
+       2520.8
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1j2sx4jg",
+     "type": "carrefour",
+     "pts": [
+      [
+       3961.2,
+       2518.1
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1j3tz7ip",
+     "type": "carrefour",
+     "pts": [
+      [
+       3958.6,
+       2509.3
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt1jq6mia",
+     "type": "manquante",
+     "pts": [
+      [
+       3937.0,
+       2507.2
+      ],
+      [
+       3949.0,
+       2511.8
+      ]
+     ],
+     "conf": "doute",
+     "text": ""
+    },
+    {
+     "id": "mmxt1ju2fgv",
+     "type": "manquante",
+     "pts": [
+      [
+       3961.4,
+       2503.0
+      ],
+      [
+       3957.9,
+       2510.2
+      ]
+     ],
+     "conf": "doute",
+     "text": ""
+    },
+    {
+     "id": "mmxt1k4en44r",
+     "type": "manquante",
+     "pts": [
+      [
+       3975.1,
+       2524.7
+      ],
+      [
+       3960.3,
+       2517.8
+      ]
+     ],
+     "conf": "doute",
+     "text": ""
+    },
+    {
+     "id": "mmxt1kaxu3t0",
+     "type": "manquante",
+     "pts": [
+      [
+       3951.0,
+       2520.8
+      ],
+      [
+       3945.4,
+       2532.0
+      ]
+     ],
+     "conf": "doute",
+     "text": ""
+    }
+   ],
+   "ts": "2026-12-18T14:46:20"
+  },
+  {
+   "id": 2,
+   "kind": "légende",
+   "entry": "surface",
+   "bbox": [
+    4640.0,
+    3320.0,
+    4740.0,
+    3395.0
+   ],
+   "ctx": [
+    4530,
+    3210,
+    4850,
+    3505
+   ],
+   "img": "002.png",
+   "q": "Traits gris très pâles du fond — je lis : Les traits droits, gris très pâle, qui quadrillent tout le fond de la carte derrière le réseau : je les lis comme le plan de la surface (rues, îlots, bâtiments), en filigrane. Ce que j'en fais : Ignoré : ce ne sont pas des murs. Le moteur d'accrochage ne les voit pas (trop pâles). Ma question : Ces traits très pâles sont-ils bien le plan des rues en surface, à ignorer ?",
+   "why": "signe 20/23 · je le tiens de : annotations existantes · je suis : sûr",
+   "verdict": "ok",
+   "note": "\" Ces traits très pâles sont-ils bien le plan des rues en surface, à ignorer ?\" -> oui ",
+   "marks": [],
+   "ts": "2026-12-18T14:46:59"
+  }
+ ]
+}

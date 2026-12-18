@@ -113,8 +113,9 @@ class Raster:
             return (x, y), None
         return self.xy(int(rr[i]) + r0, int(cc[i]) + c0), float(d[i])
 
-    def guided_cost(self, guide):
-        return self.cost + TUBE_COST * np.clip(self.tube(guide) - TUBE_R, 0, None) if guide is not None else self.cost
+    def guided_cost(self, guide, tube_r=None):
+        r = TUBE_R if tube_r is None else tube_r
+        return self.cost + TUBE_COST * np.clip(self.tube(guide) - r, 0, None) if guide is not None else self.cost
 
     def best_end(self, cost, src, raw, radius=9):
         """Bout du chemin : parmi les pixels d'axe à ≤ radius px du point donné `raw`, celui qui coûte le moins à joindre
@@ -217,7 +218,7 @@ def simplify(pts, tol=1.0):
     return [tuple(map(float, p)) for p in P[keep]]
 
 
-def trace_path(img, waypoints, snap=9, margin=40, raster=None, fixed=(False, False)):
+def trace_path(img, waypoints, snap=9, margin=40, raster=None, fixed=(False, False), tube_r=None):
     """Points approximatifs → chemin au pixel centré dans la galerie.
 
     Le premier et le dernier point sont ramenés sur un axe proche (best_end), sauf ceux marqués `fixed` (un bout posé
@@ -228,7 +229,7 @@ def trace_path(img, waypoints, snap=9, margin=40, raster=None, fixed=(False, Fal
     xs = [p[0] for p in waypoints]; ys = [p[1] for p in waypoints]
     R = raster or Raster(img, (min(xs), min(ys), max(xs), max(ys)), margin=margin)
     w0, w1, mid = tuple(waypoints[0]), tuple(waypoints[-1]), [tuple(p) for p in waypoints[1:-1]]
-    cost = R.guided_cost([w0] + mid + [w1])
+    cost = R.guided_cost([w0] + mid + [w1], tube_r)      # tube_r : rayon du tube (défaut TUBE_R ; plus serré pour un trait fiable)
     a0 = w0 if fixed[0] else R.snap_point(*w0, snap)[0]   # départ provisoire, pour choisir l'arrivée
     b, db = (w1, 0.0) if fixed[1] else R.best_end(cost, a0, w1, snap)
     a, da = (w0, 0.0) if fixed[0] else R.best_end(cost, b, w0, snap)     # puis le départ, vu de l'arrivée
