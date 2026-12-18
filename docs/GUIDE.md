@@ -209,8 +209,10 @@ L'export est un fichier `maptracer-zones/1` ordinaire (`provenance.mode = "agent
 
 ## Fausses cartes et mesure chirurgicale (`tools/synth.py`, `tools/synth_eval.py`)
 
-Un générateur dessine des cartes dans le style de la vraie et garde la vérité exacte de tout ce qu'il a dessiné ; la
-mesure rattache chaque erreur d'un tracé à sa cause. Voir [`SYNTH.md`](SYNTH.md).
+Un générateur générique dessine une carte d'après un profil (`data/synth/profiles/` : les réseaux, leur dessin, les
+signes, le fond, les pixels) et garde la vérité exacte de tout ce qu'il a dessiné ; la mesure rattache chaque erreur d'un
+tracé à sa cause. Trois profils : la carte des catacombes (réglée sur les mesures de la vraie), un plan de ville, un
+relevé à main levée. Voir [`SYNTH.md`](SYNTH.md).
 
 ## Détecteur d'anomalies d'annotation (`tools/audit.py`, `/api/audit`, onglet « Anomalies »)
 
