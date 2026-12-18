@@ -1,0 +1,50 @@
+{
+ "format": "maptracer-synth-profile/1",
+ "name": "plan-de-ville",
+ "title": "Plan de ville : rues à liseré, voie ferrée en tirets, rivière, îlots bâtis, noms écrits le long des rues",
+ "notes": "Profil d'exemple, réglé sur aucune carte réelle : il montre que le moteur dessine autre chose que des galeries. La cible est le réseau des rues ; la rivière et la voie ferrée sont des leurres.",
+ "size": [1600, 1200],
+ "paper": [242, 239, 233],
+ "fonts": ["DejaVuSansCondensed-Bold", "DejaVuSans-Bold"],
+ "background": [
+  {"type": "blobs", "name": "parc", "count": [4, 7], "r": [50.0, 170.0], "k": 12, "rough": 0.25, "fill": [200, 230, 190], "truth": "décor"},
+  {"type": "blobs", "name": "plan d'eau", "count": [1, 3], "r": [30.0, 90.0], "k": 12, "fill": [170, 211, 223], "truth": "décor"},
+  {"type": "rects", "count": [500, 700], "length": [12.0, 46.0], "thick": [10.0, 30.0], "fill": [217, 208, 201], "outline": [196, 186, 177], "ow": 0.8, "tilt": 0.03}
+ ],
+ "layers": [
+  {"name": "rivière", "role": "leurre",
+   "layout": {"type": "meanders", "count": 1, "step": 26, "steps": [70, 90], "turn": 0.14, "from_border": true, "margin": 0},
+   "style": {"type": "stroke", "width": [9.0, 14.0], "color": [170, 211, 223]}},
+  {"name": "voie ferrée", "role": "leurre",
+   "layout": {"type": "meanders", "count": [1, 2], "step": 30, "steps": [70, 90], "turn": 0.04, "from_border": true, "margin": 0},
+   "style": {"type": "stroke", "width": 1.8, "color": [255, 255, 255], "dash": [7, 7], "casing": {"color": [110, 110, 110], "width": 1.0}}},
+  {"name": "rues", "role": "cible",
+   "layout": {"type": "streets", "tries": 260, "step": 22, "main_dirs": 0.85, "sinuous": 0.25, "drift": 0.05, "length": [250.0, 1500.0],
+              "node_gap": 44, "parallel_gap": 34, "drop": 0.04, "min_component": 500, "stub": 20, "near_miss": "join", "dead_end_gap": 40},
+   "style": {"type": "double", "width": {"choice": [5.0, 7.0, 10.0], "weights": [0.6, 0.28, 0.12]}, "wall": 0.9,
+             "wall_color": [178, 168, 158], "fill": {"choice": [[255, 255, 255], [247, 250, 191], [252, 214, 164]], "weights": [0.72, 0.18, 0.1]},
+             "end_cap": "round"},
+   "features": [
+    {"type": "roundabout", "name": "rond-point", "max": 2, "r": 15.0, "max_width": 10, "ring": {"w": 6.0, "wall": 0.9, "color": [178, 168, 158]},
+     "shape": [{"circle": 11.5, "fill": [200, 230, 190], "color": [178, 168, 158], "width": 0.9}]}
+   ]}
+ ],
+ "signs": [
+  {"name": "nom de rue",
+   "anchor": {"type": "on", "layer": "rues", "every": 330},
+   "label": {"name": "nom de rue", "along": true, "size": [9.0, 11.0], "color": [70, 70, 70], "halo": 1.2, "halo_color": [255, 255, 255],
+             "texts": [["Rue", "Avenue", "Boulevard", "Allée", "Impasse", "Quai"],
+                       ["Victor Hugo", "de la Gare", "des Lilas", "Pasteur", "du Marché", "Jean Jaurès", "de la République", "des Écoles", "du Moulin", "Voltaire", "de l'Église", "des Acacias"]]}},
+  {"name": "arrêt de bus", "r": 6,
+   "anchor": {"type": "beside", "layer": "rues", "every": 700, "gap": 4.0},
+   "shape": [{"circle": 4.2, "fill": [40, 90, 200], "color": [255, 255, 255], "width": 1.0}]},
+  {"name": "sens interdit", "r": 6,
+   "anchor": {"type": "on", "layer": "rues", "every": 1500},
+   "shape": [{"circle": 4.6, "fill": [210, 40, 40]}, {"rect": [5.6, 1.6], "fill": [255, 255, 255], "across": true}]},
+  {"name": "quartier",
+   "anchor": {"type": "free", "count": [2, 3]},
+   "label": {"name": "nom de quartier", "size": [20.0, 26.0], "color": [120, 110, 130], "dist": 0, "off_network": false,
+             "texts": ["CENTRE", "LES HALLES", "SAINT-MARTIN", "LA GARE", "BEAUREGARD", "LE PORT"]}}
+ ],
+ "render": {"supersample": 4, "blur": 0.3, "noise": 0, "noise_ink": 0, "jpeg": 88, "subsampling": "4:2:0"}
+}

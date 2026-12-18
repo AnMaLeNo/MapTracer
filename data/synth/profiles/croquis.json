@@ -1,0 +1,37 @@
+{
+ "format": "maptracer-synth-profile/1",
+ "name": "croquis",
+ "title": "Relevé à main levée scanné : réseau en arbre d'un seul trait noir, courbes de niveau, papier inégal",
+ "notes": "Profil d'exemple, réglé sur aucune carte réelle : un réseau de grotte ou de sentiers dessiné d'un trait simple, numérisé (flou, grain, papier jauni). La cible est le trait noir ; les courbes de niveau et le ruisseau sont des leurres.",
+ "size": [1400, 1000],
+ "paper": [244, 238, 222],
+ "fonts": ["DejaVuSans-Bold"],
+ "background": [
+  {"type": "contours", "name": "courbe de niveau", "count": [5, 8], "r": [120.0, 380.0], "rings": [3, 6], "shrink": 0.17, "rough": 0.28, "color": [196, 160, 120], "width": 1.0, "truth": "ligne"},
+  {"type": "hatch", "name": "zone hachurée", "count": [1, 2], "r": [60.0, 140.0], "step": [6.0, 8.0], "color": [150, 150, 150], "width": 0.8, "cross": false, "fill": [244, 238, 222], "truth": "zone"}
+ ],
+ "layers": [
+  {"name": "ruisseau", "role": "leurre",
+   "layout": {"type": "meanders", "count": 1, "step": 20, "steps": [70, 90], "turn": 0.22, "from_border": true, "margin": 0},
+   "style": {"type": "stroke", "width": 1.6, "color": [70, 110, 170], "dash": [9, 4]}},
+  {"name": "galeries", "role": "cible",
+   "layout": {"type": "tree", "trunks": [2, 4], "trunk_length": [900.0, 1700.0], "branches": [70, 110], "branch_length": [70.0, 520.0],
+              "step": 14, "gap": 24, "turn": 0.2, "min_component": 150},
+   "style": {"type": "stroke", "width": [1.6, 2.4], "color": {"gray": [30, 70]}}}
+ ],
+ "signs": [
+  {"name": "station", "r": 5,
+   "anchor": {"type": "node", "layer": "galeries", "prob": 0.5},
+   "shape": [{"circle": 3.2, "color": [30, 30, 30], "width": 1.0, "fill": [244, 238, 222]}],
+   "label": {"name": "numéro", "size": [9.0, 11.0], "color": [60, 60, 60], "dist": [9.0, 14.0], "off_network": true,
+             "texts": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "A", "B", "C", "D"]}},
+  {"name": "étroiture", "r": 5,
+   "anchor": {"type": "on", "layer": "galeries", "every": 600},
+   "shape": [{"line": [[0, -4], [0, 4]], "color": [30, 30, 30], "width": 1.2}, {"line": [[2.5, -4], [2.5, 4]], "color": [30, 30, 30], "width": 1.2}]},
+  {"name": "lieu-dit",
+   "anchor": {"type": "free", "count": [2, 3]},
+   "label": {"name": "nom", "size": [16.0, 22.0], "color": [60, 50, 40], "dist": 0, "off_network": false,
+             "texts": ["Salle du Chaos", "Le Siphon", "Entrée", "Puits Noir", "Galerie des Ours", "La Trémie"]}}
+ ],
+ "render": {"supersample": 4, "blur": 0.7, "noise": 2.5, "noise_ink": 6.0, "paper_var": 4, "jpeg": 78, "subsampling": "4:2:0"}
+}
