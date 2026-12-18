@@ -114,10 +114,10 @@ faux ne suffit pas à l'agent, il lui faut savoir quoi et où.
 
 | outil | geste | ce que la marque affirme | ce que l'agent en fait (`marks --apply`) |
 |---|---|---|---|
-| Cul-de-sac `C` | appuyer au fond, glisser vers le côté par où la galerie arrive ; largeur réglable | la galerie s'arrête ici, elle vient du côté ouvert du U | coupe le tracé au fond du U et pose le cul-de-sac côté ouvert |
+| Cul-de-sac `C` | appuyer au fond, glisser vers le côté par où la galerie arrive ; largeur réglable | la galerie s'arrête ici, elle vient du côté ouvert du U | coupe le tracé au fond du U et pose le cul-de-sac côté ouvert ; s'il n'y a pas de tracé, trace la petite galerie du fond jusqu'au tracé voisin côté ouvert |
 | Ça continue `A` | glisser dans le sens où la galerie continue | il y a une galerie, elle continue par là | à tracer à l'œil |
 | Carrefour `X` | un clic | plusieurs galeries se rejoignent ici | à raccorder à l'œil |
-| Galerie manquante `G` | trait à main levée, d'un bout à l'autre | une galerie passe par là, non tracée | trace la galerie : le trait de l'humain sert de points donnés |
+| Galerie manquante `G` | trait à main levée, d'un bout à l'autre | une galerie relie ces deux bouts | trace la galerie : le trait de l'humain sert de points donnés (respectée dès que le tracé relie les deux bouts) |
 | Hors galerie `H` | passer sur le tracé magenta fautif | cette partie du tracé n'est pas sur une galerie | la retire |
 | Passage fermé `M` | un trait en travers de la galerie | on ne passe pas | coupe le tracé là, cul-de-sac de chaque côté |
 | Remarque `N` | un clic, puis du texte | une information sur cet endroit | rien : à lire |
@@ -155,13 +155,19 @@ existantes :
 - les hachures en grille remplissent les masses : leurs cellules ressemblent à des couloirs pour le moteur
   d'accrochage (d'où la préférence pour les murs foncés), jamais pour l'œil.
 
-Conventions **non tranchées** (posées à l'humain dans le lot `bench-ho2-1`) :
+Conventions tranchées par Antoine (ses marques du 2026-12-18 sur la carte 1 du lot `bench-ho2-1`) :
 
-- un gros tiret bleu-noir en travers d'une galerie ferme-t-il le passage ? L'humain a posé un cul-de-sac devant
-  celui de (3926,2526) ; l'agent a continué ;
-- faut-il annoter les galeries de l'étage inférieur (en bleu) ?
-- les niches et renfoncements de quelques pixels le long d'une galerie : l'humain en a annoté certains comme de
-  petites branches en cul-de-sac ; l'agent ne les trace pas.
+- **un gros tiret bleu-noir en travers d'une galerie ferme le passage** : la galerie s'arrête en cul-de-sac devant
+  (marque en (3918,2528) ; le tracé qui continuait jusqu'au rond-point a été marqué hors galerie) ;
+- **une niche ou un renfoncement de quelques pixels est une petite galerie en cul-de-sac** : à tracer, avec son
+  cul-de-sac au fond (marques en (3926,2512) et (3935,2574)) ;
+- **un trait noir courbe qui part d'une étiquette n'est pas un mur** : c'est le trait de rappel qui relie le texte à
+  l'endroit qu'il nomme. L'agent en a suivi un sur 50 px à côté de « escalier » (3782,2506 → 3745,2542) ;
+- **un contour bleu est une galerie de l'étage inférieur**, pas un lavis (remarque en (3874,2594)). Reste à savoir
+  s'il faut les tracer : c'est la question de la carte 2 du lot.
+
+Ses marques sont approximatives, pas au pixel (il l'a précisé) : c'est prévu, `marks` juge avec de la marge et le
+moteur d'accrochage recentre. Lui demander plus de précision seulement si une marque est ambiguë entre deux galeries.
 
 ## Fichiers
 
