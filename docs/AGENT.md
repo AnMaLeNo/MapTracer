@@ -1,0 +1,165 @@
+# Annotation par un agent IA (`tools/agent.py`)
+
+L'app d'annotation est faite pour une personne : un clic au pixel, une vue qui suit le curseur. Ce document décrit
+l'autre entrée du pipeline : un agent IA (Claude, dans une session Claude Code) qui annote lui-même, contrôle son travail,
+et ne demande à l'humain que ce qu'il ne peut pas trancher. Il s'adresse d'abord à l'agent qui reprend le travail.
+
+## Ce que l'agent sait faire, mesuré
+
+Essai du 2026-12-18 sur la carte Nexus 2011, session `bench-ho2` : une zone de 540 × 330 px du holdout 2
+(`3560,2500,4100,2830`, hachures et lavis bleu) annotée **sans voir l'annotation humaine**, puis comparée (`bench`).
+
+| mesure | valeur |
+|---|---|
+| ce que l'agent retrouve de l'annotation humaine (couverture à 3 px) | 89,3 % (2 021 px de référence) |
+| écart entre son tracé et celui de l'humain, là où ils coïncident | médiane 0,34 px, 9 points sur 10 à moins de 0,93 px |
+| carrefours de l'humain retrouvés | 10 sur 17 |
+| tracé de l'agent absent de l'annotation humaine | 1 379 px sur 3 142 |
+
+Deux lectures. **La géométrie est réglée** : l'agent donne des points à 2–7 px près (mesuré : médiane 2 px, maximum
+7 px en lisant une tuile ×4), le moteur d'accrochage les ramène au milieu de la galerie, et le résultat se superpose au
+tracé humain à moins d'un pixel. **Le sens ne l'est pas tout seul** : les 1 379 px « en plus » suivent des galeries
+dessinées que l'humain n'avait pas parcourues (cette zone n'est annotée que le long d'un itinéraire), mais seul l'humain
+peut le confirmer ; les carrefours manquants sont de petites niches et des passages que l'humain a jugés fermés par un
+gros tiret. Ce sont les cartes du lot `bench-ho2-1`.
+
+Effet sur la mesure des modèles : le suivi de `v6-ft` sur cette zone a une précision de 62,8 % contre l'annotation
+humaine seule, et de **94,0 % contre l'annotation humaine complétée par celle de l'agent**. Les « erreurs » du modèle
+étaient surtout des galeries non annotées. À l'inverse, le modèle ne couvre que 84 % de ce que l'agent a tracé : le
+reste, ce sont des exemples qui lui manquent.
+
+## Principe
+
+```
+voir      view, next     une tuile agrandie, coordonnées carte en marge, une croix tous les 20 px
+dire      path           des points approximatifs → un tracé centré dans la galerie, raccordé à l'existant
+vérifier  (image), check, audit, bench
+demander  flag, cards → app/review.html → review
+livrer    export         un fichier maptracer-zones/1, lu tel quel par oracle.py et trace.py
+```
+
+L'agent ne pose pas de points : il **désigne** une galerie par quelques points grossiers, dans l'ordre. `tools/snap.py`
+lit l'image autour (traits foncés = murs, traits pâles = hachures et symboles, couloirs = clair pris entre deux
+traits, axe = squelette du couloir) et cherche le chemin le moins coûteux du premier au dernier point, en restant dans
+un tube de 7 px autour de la ligne donnée : presque gratuit sur l'axe d'un couloir à murs foncés, cher dans le vide,
+très cher à travers un mur. Le chemin est lissé puis simplifié en polyligne.
+
+Ce qui se raccorde tout seul : un bout donné à ≤ 6 px d'un tracé existant s'y pose exactement ; la partie d'un chemin
+qui repasse sur un tracé existant n'est pas dupliquée ; un croisement crée un carrefour ; deux carrefours à moins de
+5 px sont fusionnés ; un bout qui frôle un autre tracé sans trait foncé entre les deux y est relié ; un moignon de
+moins de 6 px est retiré. `path` dit tout ce qu'il a fait.
+
+## La boucle de travail
+
+```bash
+A="python3 tools/agent.py"
+$A new sud-ouest --note "ce que couvre la session et pourquoi"
+$A plan sud-ouest --bbox x0,y0,x1,y1          # découpe la zone en tuiles de 260×190 px qui se recouvrent
+$A next sud-ouest                             # rend la prochaine tuile → lire l'image
+```
+
+Pour chaque tuile :
+
+1. **Lire la tuile** rendue par `next`. Repérer chaque galerie (double trait, intérieur clair), d'où elle vient, où
+   elle va, où elle en croise une autre. Dans le doute sur un détail, `view --bbox … --zoom 9`.
+2. **Tracer** chaque galerie par 3 à 8 points lus sur la grille, d'un bout à l'autre, avec `--no-view` :
+   `$A path sud-ouest 3820,2564 3850,2553 3880,2542 3910,2535`. Pour partir d'une galerie déjà tracée ou y arriver,
+   donner le point dessus. `--end1` si le dernier point est un cul-de-sac.
+3. **Regarder le résultat** : `$A view sud-ouest --bbox … --ids`, puis les passages courbes ou serrés à `--zoom 6` au
+   moins : à ×4, un tracé qui longe la galerie à 3 px dans les hachures passe pour juste (c'est arrivé dans `bench-ho2`
+   en (3705,2647), vu seulement sur la carte de validation à ×6). Un tracé qui zigzague, coupe à travers les
+   hachures ou longe une galerie au lieu d'être dedans est faux : presque toujours un point donné trop loin (voir les
+   avertissements de `path` : « écart des points donnés », « px dans un couloir bordé de traits pâles »). Corriger :
+   `undo`, ou `rm --box x0,y0,x1,y1` puis retracer avec des points lus à un zoom plus fort.
+4. `$A next sud-ouest --done N` quand la tuile est juste.
+
+À la fin de la zone :
+
+```bash
+$A check sud-ouest --open        # défauts mesurables ; chaque bout ouvert est à prolonger, à fermer (end), ou à justifier
+$A audit sud-ouest --model v6-ft # le modèle rejoue l'annotation : ses désaccords sont des endroits à revoir
+$A flag sud-ouest 3926,2526 "question précise, à laquelle on répond par juste / faux"
+$A cards sud-ouest --sample 12   # les questions + 12 fenêtres tirées au hasard → app/review.html
+$A review sud-ouest              # réponses de l'humain, taux d'erreur avec son intervalle de confiance
+$A export sud-ouest              # → data/zones/…_agent_<date>.mapzones.json
+```
+
+Puis la suite habituelle : `oracle.py` (avec les projets et les autres zones), `train.py --init models/v6-ft/model.pt`,
+`trace.py` sur les deux holdouts (voir `docs/GUIDE.md`).
+
+Autres commandes : `end nN|x,y` (cul-de-sac ; `--open` pour rouvrir), `link a b`, `rm nN…` / `--edge a b` /
+`--between a b` / `--box`, `undo [-n k]`, `retrace` (rejoue tous les chemins avec le moteur courant, après l'avoir
+amélioré), `bench --ref <projet ou zones> --bbox …`, `status`. `view - --bbox …` rend la carte sans session.
+
+## La validation humaine
+
+La vision de l'agent est le maillon fragile ; l'humain en est le juge, mais son temps est compté. Quatre filets, du
+moins cher au plus cher :
+
+1. **L'agent se relit.** Chaque ajout est rendu en image ; un tracé hors galerie se voit.
+2. **Les contrôles mesurables** (`check`) : trait foncé franchi, raccord manqué, carrefours collés. Un trait pâle
+   franchi (hachure, cercle d'un symbole) n'est qu'un signalement : ils croisent souvent une galerie sans la fermer.
+3. **Un autre lecteur** : le modèle (`audit`) et, là où elle existe, l'annotation humaine (`bench`). Quand le modèle et
+   l'agent tracent indépendamment la même galerie, c'est un indice fort ; quand ils divergent, c'est un endroit à voir.
+4. **L'humain**, sur un lot de cartes (`cards`) : les questions que l'agent se pose (`flag`), les désaccords avec une
+   annotation de référence (`--bench out/agent/<session>/bench.json`), et des fenêtres **tirées au hasard** dans ce que
+   l'agent a tracé. Ce tirage donne un taux d'erreur avec son intervalle de confiance : c'est lui qui dit si un lot
+   entier peut entrer à l'entraînement sans que l'humain ait tout relu.
+
+La page `http://<serveur>/app/review.html` montre une carte à la fois : `J` juste, `F` faux, `S` je ne sais pas,
+`Espace` bascule entre la carte seule et le tracé ; un clic sur l'image marque l'endroit fautif (enregistré en px
+carte, l'agent s'en sert pour corriger). Les réponses vont dans `<dossier des lots>/<lot>.review.json`, les images des
+cartes dans `<dossier des lots>/<lot>/` (non versionnées, régénérées par `cards`). Le dossier des lots est
+`data/agent/reviews/` ; quand la page est servie par une installation de production, la variable `MAPTRACER_REVIEWS`
+désigne le sien, et l'agent la règle de la même façon avant `cards` et `review` (voir « Running it as a service » dans le
+README). Un lot terminé se copie dans `data/agent/reviews/` du dépôt pour être versionné avec la session.
+
+Règle : une réponse de l'humain sur une **convention** (voir ci-dessous) s'écrit dans ce document, pour ne pas être
+redemandée.
+
+## Lire cette carte
+
+D'après la légende imprimée sur la carte (`view - --bbox 5560,5650,6120,5990 --zoom 2.2`) et les annotations
+existantes :
+
+- galerie = intérieur clair entre deux traits foncés ; les lignes gris pâle sont le plan des rues en surface ;
+- double cercle = puits sans échelons ; cercle bleu = ancien puits ; cercle barré d'une croix = puits à échelons ;
+  carré barré d'une croix = passage entre deux étages ;
+- trait de galerie bleu = étage inférieur ; les taches bleu pâle sont un lavis, pas des murs ;
+- les hachures en grille remplissent les masses : leurs cellules ressemblent à des couloirs pour le moteur
+  d'accrochage (d'où la préférence pour les murs foncés), jamais pour l'œil.
+
+Conventions **non tranchées** (posées à l'humain dans le lot `bench-ho2-1`) :
+
+- un gros tiret bleu-noir en travers d'une galerie ferme-t-il le passage ? L'humain a posé un cul-de-sac devant
+  celui de (3926,2526) ; l'agent a continué ;
+- faut-il annoter les galeries de l'étage inférieur (en bleu) ?
+- les niches et renfoncements de quelques pixels le long d'une galerie : l'humain en a annoté certains comme de
+  petites branches en cul-de-sac ; l'agent ne les trace pas.
+
+## Fichiers
+
+```
+tools/agent.py                 la ligne de commande
+tools/snap.py                  le moteur d'accrochage (seuils et coûts en tête de fichier)
+app/review.html                la page de validation ; server.py : /api/review
+data/agent/<nom>.agent.json    une session : journal d'événements rejouable (maptracer-agent/1)
+data/agent/reviews/*.json      les lots de cartes et les réponses de l'humain (maptracer-review/1)
+deploy/maptracer.service       l'unité systemd de la production
+out/agent/                     images rendues (non versionné)
+```
+
+Une session garde les points **donnés** par l'agent (`way`) à côté du tracé calculé (`runs`) : quand le moteur
+s'améliore, `retrace` recalcule tout sans rien redemander à personne. Les raccords, fusions et retraits automatiques
+sont marqués `auto` et recalculés eux aussi.
+
+## Limites connues
+
+- Une seule carte, un seul style de dessin : les seuils de gris de `snap.py` (205 et 170) sont réglés dessus.
+- Les salles et galeries larges n'ont pas d'axe : le chemin y va droit (`path --raw` pour l'imposer), et deux
+  annotateurs n'y passent pas au même endroit — une partie des 10,7 % de « non retrouvé » vient de là.
+- Une galerie sous une étiquette n'est suivie que si le texte ne la bouche pas entièrement ; `path` le signale
+  (« px de trait foncé traversés »).
+- L'agent annote ce qu'il regarde : compter 2 à 4 images lues par tuile de 260 × 190 px. La carte entière fait
+  environ 1 000 tuiles ; on annote là où le modèle échoue (mode Auto, `audit`), pas partout.
+- La zone `bench-ho2` est dans le holdout 2 : son export sert à mesurer, pas à entraîner.

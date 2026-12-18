@@ -9,3 +9,8 @@ exports/
 
 # Environnement Python local
 .venv/
+
+# Sorties de l’annotation par agent (tuiles rendues, images des cartes de validation)
+out/
+# Images des cartes de validation (régénérées par `agent.py cards`) ; les réponses (*.review.json) sont versionnées
+data/agent/reviews/*/

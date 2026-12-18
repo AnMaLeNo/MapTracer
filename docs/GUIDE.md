@@ -199,6 +199,14 @@ sur une salle ou une galerie large (Cabi-bis, salle des fêtes) elle remplit la 
 JPEG impose une tolérance ≥ 8–16 avant que quoi que ce soit ne se sélectionne. Distinguer « suit la galerie » de « inonde le fond »
 par la largeur plutôt que par l'aire est la piste à vérifier.
 
+## Annotation par un agent IA (`tools/agent.py`, `tools/snap.py`, `app/review.html`, `/api/review`)
+
+Un agent IA annote lui-même au lieu d'un humain : il lit des tuiles agrandies, désigne chaque galerie par quelques points
+approximatifs, et `tools/snap.py` en fait un tracé centré dans la galerie, raccordé à ce qui est déjà tracé. L'humain ne
+valide que des cartes choisies (questions de l'agent, désaccords, fenêtres tirées au hasard) dans `app/review.html`.
+L'export est un fichier `maptracer-zones/1` ordinaire (`provenance.mode = "agent"`). Tout est décrit dans
+[`AGENT.md`](AGENT.md) : mesures, boucle de travail, validation, conventions de lecture de la carte.
+
 ## Détecteur d'anomalies d'annotation (`tools/audit.py`, `/api/audit`, onglet « Anomalies »)
 
 Un modèle déjà entraîné rejoue chaque point annoté — projet du mode Tracer ou zones du mode Auto — et ses désaccords

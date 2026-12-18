@@ -44,6 +44,7 @@ active. It writes the graph, a GeoJSON and a report (coverage, precision, inters
 | **Assisted** | the model proposes the next point, branch or dead end with its confidence; `Enter` accepts, a click corrects |
 | **Auto** | the model traces the whole map; you fix only the regions where it is wrong — each fix becomes a small dataset of hard examples, with full provenance (model, commit, budget) |
 | **Annotation audit** | a trained model replays every human annotation and flags disagreements: forgotten branches, dead ends marked too early |
+| **Agent annotation** (`tools/agent.py`) | an AI agent annotates by itself: it reads magnified tiles, points at a gallery with a few rough points, a snapping engine turns them into a centred path; a review page asks a human only what the agent cannot settle — see [`docs/AGENT.md`](docs/AGENT.md) |
 | **Magic wand** (proof of concept) | flood-fill from a point with automatic tolerance and **leak plugging**: detects 1–3 px gaps in a line through which the fill would flood the background |
 
 ## Results
@@ -93,16 +94,36 @@ python3 tools/trace.py data/projects/<project>.maptracer.json maps/<map>.jpg -o 
         --model runs/new/model.pt --bbox x0,y0,x1,y1 --seed auto                                  # trace + score a region
 ```
 
+## Running it as a service
+
+The server needs nothing but Python: without PyTorch the app stays in manual mode and the review page of agent
+annotations works. Never expose it directly; put it behind a reverse proxy that authenticates.
+
+```bash
+git clone https://github.com/AnMaLeNo/MapTracer.git ~/prod/maptracer/repo            # install
+mkdir -p ~/prod/maptracer/data/reviews
+printf 'MAPTRACER_PORT=8742\nMAPTRACER_REVIEWS=%s/prod/maptracer/data/reviews\n' "$HOME" > ~/prod/maptracer/data/env
+cp ~/prod/maptracer/repo/deploy/maptracer.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+systemctl --user enable --now maptracer                                              # run: http://127.0.0.1:8742/
+git -C ~/prod/maptracer/repo pull --ff-only && systemctl --user restart maptracer    # update
+```
+
+`MAPTRACER_REVIEWS` is the folder of review batches: an agent working in another checkout sets the same variable so
+that `tools/agent.py cards` writes there and `tools/agent.py review` reads the answers.
+
 ## Repository
 
 ```
-app/          annotation app (manual, assisted, Auto, audit, magic wand) — plain JS
+app/          annotation app (manual, assisted, Auto, audit, magic wand) and review page for agent annotation — plain JS
 server.py     serves the app and the model API (/api/predict, /api/trace, /api/audit, /api/wand)
 tools/        oracle.py (states), model.py, train.py, trace.py (tracing loop), audit.py, magic_wand.py,
-              export_dataset.py, zones_report.py, make_synth.py (synthetic test map)
+              agent.py + snap.py (annotation by an AI agent), export_dataset.py, zones_report.py,
+              make_synth.py (synthetic test map)
 models/       11 trained models, each with weights (float16) and a NOTES.md: recipe, results, limits
 data/         versioned training data: annotated projects and corrected regions
-docs/         GUIDE.md — full documentation of every mode, tool and file format (in French)
+deploy/       systemd user unit
+docs/         GUIDE.md — full documentation of every mode, tool and file format (in French) ;
+              AGENT.md — how an AI agent annotates and what a human validates (in French)
 ```
 
 ## Limits

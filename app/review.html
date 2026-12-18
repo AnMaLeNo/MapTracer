@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapTracer — valider l'annotation d'un agent</title>
+<style>
+  :root { --ink: #16181d; --muted: #6a7180; --line: #d9dde5; --bg: #f5f6f8; --ok: #17803d; --ko: #c62828; --unsure: #8a6100; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header select { font: inherit; padding: 4px 6px; max-width: 100%; }
+  #progress { flex: 1; min-width: 120px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  #bar { height: 100%; width: 0; background: var(--ink); }
+  #count { color: var(--muted); white-space: nowrap; }
+  main { max-width: 1040px; margin: 0 auto; padding: 14px 16px 40px; }
+  #question { font-size: 17px; font-weight: 600; margin: 4px 0 2px; }
+  #why { color: var(--muted); margin: 0 0 10px; }
+  #stage { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: manipulation; }
+  #stage img { display: block; width: 100%; height: auto; image-rendering: auto; cursor: crosshair; user-select: none; -webkit-user-drag: none; }
+  #marks { position: absolute; inset: 0; pointer-events: none; }
+  .mark { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 3px solid var(--ko); border-radius: 50%; background: rgba(198, 40, 40, .15); }
+  #layer { position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(22, 24, 29, .8); color: #fff; font-size: 12px; }
+  .row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  button { font: inherit; padding: 12px 14px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button kbd { font: 12px ui-monospace, monospace; color: var(--muted); margin-left: 6px; }
+  .verdict { flex: 1; min-width: 120px; font-weight: 600; }
+  .verdict[data-v=ok] { color: var(--ok); border-color: var(--ok); }
+  .verdict[data-v=ko] { color: var(--ko); border-color: var(--ko); }
+  .verdict[data-v=unsure] { color: var(--unsure); border-color: var(--unsure); }
+  .verdict.on[data-v=ok] { background: var(--ok); color: #fff; }
+  .verdict.on[data-v=ko] { background: var(--ko); color: #fff; }
+  .verdict.on[data-v=unsure] { background: var(--unsure); color: #fff; }
+  #note { flex: 1; min-width: 200px; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 6px; }
+  #legend, #hint { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  #done { display: none; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 18px; margin-top: 12px; }
+  #done table { border-collapse: collapse; margin-top: 8px; }
+  #done td, #done th { padding: 4px 14px 4px 0; text-align: left; }
+  #error { color: var(--ko); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Valider l'annotation d'un agent</h1>
+  <select id="batch" title="Lot de cartes"></select>
+  <div id="progress"><div id="bar"></div></div>
+  <span id="count"></span>
+  <a href="/app/" style="color: var(--muted)">l'app d'annotation</a>
+</header>
+<main>
+  <p id="error"></p>
+  <div id="card">
+    <p id="question"></p>
+    <p id="why"></p>
+    <div id="stage">
+      <img id="img" alt="extrait de la carte" draggable="false">
+      <div id="marks"></div>
+      <div id="layer"></div>
+    </div>
+    <div class="row">
+      <button class="verdict" data-v="ok">Juste <kbd>J</kbd></button>
+      <button class="verdict" data-v="ko">Faux <kbd>F</kbd></button>
+      <button class="verdict" data-v="unsure">Je ne sais pas <kbd>S</kbd></button>
+    </div>
+    <div class="row">
+      <input id="note" placeholder="Remarque (facultatif) — Entrée pour valider" autocomplete="off">
+      <button id="toggle">Carte seule / tracé <kbd>Espace</kbd></button>
+      <button id="prev">← Précédente <kbd>←</kbd></button>
+      <button id="next">Suivante → <kbd>→</kbd></button>
+    </div>
+    <p id="hint">Si c'est faux : cliquez sur l'image là où ça cloche (un ou plusieurs endroits, clic sur un rond pour l'enlever), puis <b>F</b>. Une touche suffit pour répondre ; la carte suivante s'affiche aussitôt.</p>
+    <p id="legend"></p>
+  </div>
+  <div id="done"></div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let doc = null, idx = 0, showAgent = true, clicks = [];
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : undefined);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+async function init() {
+  try {
+    const {batches} = await api('/api/review');
+    if (!batches.length) { $('error').textContent = "Aucun lot de cartes. L'agent en prépare un avec : python3 tools/agent.py cards <session>"; $('card').style.display = 'none'; return; }
+    const sel = $('batch');
+    for (const b of batches) {
+      const o = document.createElement('option');
+      o.value = b.batch; o.textContent = `${b.batch} — ${b.done}/${b.total}`;
+      sel.appendChild(o);
+    }
+    const want = new URLSearchParams(location.search).get('batch');
+    sel.value = batches.some(b => b.batch === want) ? want : (batches.find(b => b.done < b.total) || batches[0]).batch;
+    sel.onchange = () => load(sel.value);
+    await load(sel.value);
+  } catch (e) { $('error').textContent = 'Erreur : ' + e.message; }
+}
+
+async function load(batch) {
+  doc = await api('/api/review/' + encodeURIComponent(batch));
+  history.replaceState(null, '', '?batch=' + encodeURIComponent(batch));
+  $('legend').textContent = doc.legend || '';
+  const first = doc.cards.findIndex(c => !c.verdict);
+  idx = first < 0 ? 0 : first;
+  if (first < 0) summary(); else show();
+}
+
+function show() {
+  $('done').style.display = 'none'; $('card').style.display = '';
+  const c = doc.cards[idx];
+  clicks = (c.clicks || []).map(p => p.slice());
+  showAgent = true;
+  $('question').textContent = c.q;
+  $('why').textContent = `Carte ${idx + 1}/${doc.cards.length} · ${c.kind} · ${c.why} · centre (${Math.round((c.bbox[0] + c.bbox[2]) / 2)}, ${Math.round((c.bbox[1] + c.bbox[3]) / 2)})`;
+  $('note').value = c.note || '';
+  paint();
+  for (const b of document.querySelectorAll('.verdict')) b.classList.toggle('on', b.dataset.v === c.verdict);
+  const done = doc.cards.filter(c => c.verdict).length;
+  $('bar').style.width = (100 * done / doc.cards.length) + '%';
+  $('count').textContent = `${done}/${doc.cards.length} répondues`;
+}
+
+function paint() {
+  const c = doc.cards[idx];
+  $('img').src = `/api/review/${encodeURIComponent(doc.batch)}/img/${encodeURIComponent(showAgent ? c.agent : c.clean)}`;
+  $('layer').textContent = showAgent ? 'avec le tracé' : 'carte seule';
+  const m = $('marks'); m.textContent = '';
+  const w = c.bbox[2] - c.bbox[0], h = c.bbox[3] - c.bbox[1];
+  clicks.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'mark'; d.style.left = (100 * (p[0] - c.bbox[0]) / w) + '%'; d.style.top = (100 * (p[1] - c.bbox[1]) / h) + '%';
+    m.appendChild(d);
+  });
+}
+
+$('img').addEventListener('click', ev => {
+  const c = doc.cards[idx], r = $('img').getBoundingClientRect();
+  const x = c.bbox[0] + (ev.clientX - r.left) / r.width * (c.bbox[2] - c.bbox[0]);
+  const y = c.bbox[1] + (ev.clientY - r.top) / r.height * (c.bbox[3] - c.bbox[1]);
+  const near = 14 * (c.bbox[2] - c.bbox[0]) / r.width;           // clic sur un rond existant : on l'enlève
+  const k = clicks.findIndex(p => Math.hypot(p[0] - x, p[1] - y) < near);
+  if (k >= 0) clicks.splice(k, 1); else clicks.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
+  paint();
+});
+
+async function answer(v) {
+  const c = doc.cards[idx];
+  try {
+    await api(`/api/review/${encodeURIComponent(doc.batch)}/${c.id}`, {verdict: v, note: $('note').value, clicks});
+    c.verdict = v; c.note = $('note').value; c.clicks = clicks.map(p => p.slice());
+    const next = doc.cards.findIndex((k, i) => i > idx && !k.verdict);
+    const any = doc.cards.findIndex(k => !k.verdict);
+    if (next >= 0) { idx = next; show(); } else if (any >= 0) { idx = any; show(); } else summary();
+  } catch (e) { $('error').textContent = 'Réponse non enregistrée : ' + e.message; }
+}
+
+function summary() {
+  $('card').style.display = 'none';
+  const kinds = {};
+  for (const c of doc.cards) { const s = kinds[c.kind] = kinds[c.kind] || {ok: 0, ko: 0, unsure: 0}; s[c.verdict]++; }
+  const d = $('done'); d.style.display = 'block'; d.textContent = '';
+  const h = document.createElement('h2'); h.textContent = `Lot terminé — ${doc.cards.length} cartes`; h.style.margin = '0 0 4px'; d.appendChild(h);
+  const p = document.createElement('p'); p.textContent = "Merci. L'agent lit ces réponses avec « agent.py review » et corrige ce qui est faux."; p.style.margin = '0'; d.appendChild(p);
+  const t = document.createElement('table');
+  t.innerHTML = '<tr><th>Type de carte</th><th>Justes</th><th>Fausses</th><th>Pas sûr</th></tr>';
+  for (const [k, s] of Object.entries(kinds)) {
+    const tr = document.createElement('tr');
+    for (const v of [k, s.ok, s.ko, s.unsure]) { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }
+    t.appendChild(tr);
+  }
+  d.appendChild(t);
+  const b = document.createElement('button'); b.textContent = 'Revoir les cartes'; b.style.marginTop = '12px';
+  b.onclick = () => { idx = 0; show(); }; d.appendChild(b);
+  $('bar').style.width = '100%'; $('count').textContent = `${doc.cards.length}/${doc.cards.length} répondues`;
+}
+
+for (const b of document.querySelectorAll('.verdict')) b.onclick = () => answer(b.dataset.v);
+$('toggle').onclick = () => { showAgent = !showAgent; paint(); };
+$('prev').onclick = () => { if (idx > 0) { idx--; show(); } };
+$('next').onclick = () => { if (idx < doc.cards.length - 1) { idx++; show(); } };
+document.addEventListener('keydown', ev => {
+  if (!doc || $('card').style.display === 'none') return;
+  if (ev.target === $('note')) { if (ev.key === 'Enter') $('note').blur(); return; }
+  const k = ev.key.toLowerCase();
+  if (k === 'j') answer('ok'); else if (k === 'f') answer('ko'); else if (k === 's') answer('unsure');
+  else if (k === ' ') { ev.preventDefault(); $('toggle').click(); }
+  else if (k === 'arrowleft') $('prev').click(); else if (k === 'arrowright') $('next').click();
+});
+init();
+</script>
+</body>
+</html>
