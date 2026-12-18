@@ -1174,6 +1174,13 @@ MARK_COLORS = {'culdesac': (198, 40, 40), 'continue': (23, 128, 61), 'carrefour'
 CONF_NAMES = {'sur': 'sûr', 'probable': 'plutôt sûr', 'doute': 'pas sûr'}
 
 
+WAIVED = os.path.join(SESS_DIR, 'marks-waived.json')     # marques que l'humain a reprises : {id de marque: {why, date}}
+
+
+def load_waived():
+    return json.load(open(WAIVED, encoding='utf-8')) if os.path.isfile(WAIVED) else {}
+
+
 def all_marks(map_id):
     """Toutes les marques posées par l'humain sur cette carte, tous lots et toutes sessions confondus, dans l'ordre."""
     out = []
@@ -1223,6 +1230,9 @@ def mark_status(g, m, img=None):
     Avec `img`, une galerie manquante est jugée sur le trait de l'humain recentré par le moteur d'accrochage (son trait
     à main levée est souvent à 4–6 px de l'axe)."""
     t, pts = m['type'], m.get('pts') or []
+    w = load_waived().get(m.get('id'))
+    if w:
+        return 'info', f'écartée le {w["date"]} : {w["why"]}'
     if t == 'note':
         return 'info', ''
     if not g.edges:
@@ -1374,6 +1384,17 @@ def cmd_marks(args):
     marks, elsewhere = session_marks(doc, g)
     if not marks:
         print(f'aucune marque de l\'humain dans la zone de cette session ({len(elsewhere)} ailleurs sur la carte)'); return
+    if args.waive:                                         # l'humain est revenu sur ces marques : elles ne s'imposent plus
+        if not args.why:
+            raise SystemExit('--waive demande --why "la raison, avec qui l\'a dit et quand"')
+        w = load_waived()
+        for spec in args.waive:
+            m = next((m for m in marks + elsewhere if f'H{m["n"]}' == spec), None)
+            if m is None:
+                raise SystemExit(f'marque inconnue : {spec}')
+            w[m['id']] = {'why': args.why, 'date': datetime.date.today().isoformat(), 'mark': describe_mark(m)}
+        json.dump(w, open(WAIVED, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f'{len(args.waive)} marque(s) écartée(s) → {rel(WAIVED)}')
     applied = {}
     if args.apply:                                         # d'abord ce qui retire, puis ce qui ajoute, puis ce qui ferme
         for kind in ('hors', 'mur', 'manquante', 'culdesac'):     # un cul-de-sac ferme souvent la galerie que l'humain vient de dessiner
@@ -1397,7 +1418,7 @@ def cmd_marks(args):
     if args.apply:
         save_session(args.session, doc)
     n = {k: sum(1 for m in marks if mark_status(g, m, img)[0] == k) for k in ('fait', 'à faire', 'info')}
-    print(f'{len(marks)} marque(s) de l\'humain : {n["fait"]} respectées, {n["à faire"]} à faire, {n["info"]} remarque(s)'
+    print(f'{len(marks)} marque(s) de l\'humain : {n["fait"]} respectées, {n["à faire"]} à faire, {n["info"]} remarque(s) ou écartée(s)'
           + ('' if args.all or not n['fait'] else ' (--all pour tout lister)')
           + (f' ; {len(elsewhere)} autre(s) hors de la zone de cette session' if elsewhere else ''))
 
@@ -1626,6 +1647,8 @@ def main():
                    'culs-de-sac et passages fermés, tracer les galeries manquantes depuis le trait de l\'humain')
     p.add_argument('--doubt', action='store_true', help='avec --apply : appliquer aussi les marques « pas sûr »')
     p.add_argument('--render', action='store_true', help='rendre une image par marque à faire')
+    p.add_argument('--waive', nargs='+', metavar='Hn', help='écarter des marques sur lesquelles l\'humain est revenu (avec --why)')
+    p.add_argument('--why', help='avec --waive : la raison')
 
     p = sub.add_parser('export', help='écrire le fichier de zones pour l\'entraînement'); p.set_defaults(fn=cmd_export)
     p.add_argument('session'); p.add_argument('-o', '--out'); p.add_argument('--force', action='store_true')

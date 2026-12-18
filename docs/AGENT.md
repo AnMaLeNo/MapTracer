@@ -177,8 +177,8 @@ $A legend --cards legende-1                 # un lot de cartes à valider, une p
 - **les traits gris très pâles du fond** sont bien le plan des rues en surface, à ignorer (lot `legende-2`) ;
 - **un rond-point** se trace dans sa bande extérieure, pas contre le cercle noir : l'agent s'y était trompé de 5 px
   (le moteur d'accrochage préfère la bande étroite bordée de noir ; `path --tube 3` avec des points serrés). Reste à
-  savoir si l'on entre à l'intérieur du cercle noir : Antoine y dessine un petit anneau, relié par des passages dont
-  il n'est pas sûr ; rien n'y est tracé en attendant.
+  savoir si l'on entre à l'intérieur du cercle noir : Antoine y avait dessiné un petit anneau et des passages, puis a dit
+  qu'il ne savait pas. Rien n'y est tracé, et ces dix marques sont écartées (`marks --waive`, `data/agent/marks-waived.json`).
 
 Les marques d'Antoine sont approximatives, pas au pixel (il l'a précisé) : c'est prévu, `marks` juge avec de la marge
 et le moteur d'accrochage recentre. Lui demander plus de précision seulement si une marque est ambiguë entre deux
