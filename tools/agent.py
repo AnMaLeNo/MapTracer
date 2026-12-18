@@ -866,7 +866,7 @@ def cmd_check(args):
         print(f'  !  {len(soft)} arête(s) franchissent un trait pâle (hachure, symbole, lavis : souvent normal ; --all pour la liste)')
     if not issues:
         print('  aucun défaut mesurable')
-    todo = [m for m in all_marks(doc['map']['id']) if mark_status(g, m, img)[0] == 'à faire']
+    todo = [m for m in session_marks(doc, g)[0] if mark_status(g, m, img)[0] == 'à faire']
     for m in todo:
         print(f'  !! marque de l\'humain   {describe_mark(m)} : {mark_status(g, m, img)[1]}')
     issues += [(2, 'marque', *mark_center(m), describe_mark(m)) for m in todo]
@@ -1038,7 +1038,7 @@ def cmd_export(args):
     issues = [i for i in check_graph(img, g) if i[0] >= 2]
     if issues and not args.force:
         raise SystemExit(f'{len(issues)} défaut(s) « !! » dans `check` : à corriger d\'abord (ou --force)')
-    todo = [m for m in all_marks(doc['map']['id']) if mark_status(g, m, img)[0] == 'à faire']
+    todo = [m for m in session_marks(doc, g)[0] if mark_status(g, m, img)[0] == 'à faire']
     if todo and not args.force:
         raise SystemExit(f'{len(todo)} marque(s) de l\'humain non respectée(s) : `agent.py marks {args.session}` (ou --force)')
     if flags and not args.force:
@@ -1176,6 +1176,18 @@ def all_marks(map_id):
             for m in c.get('marks') or []:
                 out.append(m | {'batch': d['batch'], 'card': c['id'], 'n': len(out) + 1})
     return out
+
+
+def session_marks(doc, g, margin=40.0):
+    """Les marques de l'humain qui concernent cette session : celles qui tombent dans la zone qu'elle couvre (son plan de
+    tuiles, ou l'emprise de son tracé, à `margin` px près). Une marque posée à l'autre bout de la carte est un fait à
+    respecter par la session qui annotera cet endroit, pas par celle-ci. Renvoie (dans la zone, ailleurs)."""
+    boxes = [ev['bbox'] for ev in doc['events'] if ev['t'] == 'plan']
+    if g.nodes:
+        boxes.append(list(g.bbox()))
+    marks = all_marks(doc['map']['id'])
+    inside = lambda m: any(b[0] - margin <= mark_center(m)[0] <= b[2] + margin and b[1] - margin <= mark_center(m)[1] <= b[3] + margin for b in boxes)
+    return [m for m in marks if inside(m)], [m for m in marks if not inside(m)]
 
 
 def mark_center(m):
@@ -1335,9 +1347,9 @@ def cmd_marks(args):
     doc = load_session(args.session)
     img, _ = load_map(doc['map']['id'])
     g, _, _ = replay(doc)
-    marks = all_marks(doc['map']['id'])
+    marks, elsewhere = session_marks(doc, g)
     if not marks:
-        print('aucune marque de l\'humain sur cette carte'); return
+        print(f'aucune marque de l\'humain dans la zone de cette session ({len(elsewhere)} ailleurs sur la carte)'); return
     applied = {}
     if args.apply:                                         # d'abord ce qui retire, puis ce qui ajoute, puis ce qui ferme
         for kind in ('hors', 'mur', 'manquante', 'culdesac'):     # un cul-de-sac ferme souvent la galerie que l'humain vient de dessiner
@@ -1362,7 +1374,8 @@ def cmd_marks(args):
         save_session(args.session, doc)
     n = {k: sum(1 for m in marks if mark_status(g, m, img)[0] == k) for k in ('fait', 'à faire', 'info')}
     print(f'{len(marks)} marque(s) de l\'humain : {n["fait"]} respectées, {n["à faire"]} à faire, {n["info"]} remarque(s)'
-          + ('' if args.all or not n['fait'] else ' (--all pour tout lister)'))
+          + ('' if args.all or not n['fait'] else ' (--all pour tout lister)')
+          + (f' ; {len(elsewhere)} autre(s) hors de la zone de cette session' if elsewhere else ''))
 
 
 def cmd_review(args):
