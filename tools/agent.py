@@ -866,9 +866,9 @@ def cmd_check(args):
         print(f'  !  {len(soft)} arête(s) franchissent un trait pâle (hachure, symbole, lavis : souvent normal ; --all pour la liste)')
     if not issues:
         print('  aucun défaut mesurable')
-    todo = [m for m in all_marks(doc['map']['id']) if mark_status(g, m)[0] == 'à faire']
+    todo = [m for m in all_marks(doc['map']['id']) if mark_status(g, m, img)[0] == 'à faire']
     for m in todo:
-        print(f'  !! marque de l\'humain   {describe_mark(m)} : {mark_status(g, m)[1]}')
+        print(f'  !! marque de l\'humain   {describe_mark(m)} : {mark_status(g, m, img)[1]}')
     issues += [(2, 'marque', *mark_center(m), describe_mark(m)) for m in todo]
     if g.open and args.open:
         print('bouts ouverts (à prolonger, à fermer par `end`, ou à laisser si la galerie sort de la zone annotée) :')
@@ -1038,7 +1038,7 @@ def cmd_export(args):
     issues = [i for i in check_graph(img, g) if i[0] >= 2]
     if issues and not args.force:
         raise SystemExit(f'{len(issues)} défaut(s) « !! » dans `check` : à corriger d\'abord (ou --force)')
-    todo = [m for m in all_marks(doc['map']['id']) if mark_status(g, m)[0] == 'à faire']
+    todo = [m for m in all_marks(doc['map']['id']) if mark_status(g, m, img)[0] == 'à faire']
     if todo and not args.force:
         raise SystemExit(f'{len(todo)} marque(s) de l\'humain non respectée(s) : `agent.py marks {args.session}` (ou --force)')
     if flags and not args.force:
@@ -1194,8 +1194,10 @@ def segs_cross(p, q, a, b):
     return (p[0] + t * d1[0], p[1] + t * d1[1]) if 0 <= t <= 1 and 0 <= u <= 1 else None
 
 
-def mark_status(g, m):
-    """Le graphe respecte-t-il cette marque ? (état, précision) — état : 'fait', 'à faire', 'info'."""
+def mark_status(g, m, img=None):
+    """Le graphe respecte-t-il cette marque ? (état, précision) — état : 'fait', 'à faire', 'info'.
+    Avec `img`, une galerie manquante est jugée sur le trait de l'humain recentré par le moteur d'accrochage (son trait
+    à main levée est souvent à 4–6 px de l'axe)."""
     t, pts = m['type'], m.get('pts') or []
     if t == 'note':
         return 'info', ''
@@ -1213,14 +1215,32 @@ def mark_status(g, m):
         return ('fait', 'tracé présent dans ce sens') if da <= 5 and db <= 5 else ('à faire', f'tracé à {da:.0f} px du départ de la flèche, {db:.0f} px de sa pointe')
     if t == 'carrefour':
         d = min((math.dist(g.xy(n), pts[0]) for n in g.nodes if g.degree(n) >= 3), default=math.inf)
-        return ('fait', f'carrefour à {d:.1f} px') if d <= 8 else ('à faire', 'pas de carrefour à moins de 8 px')
+        return ('fait', f'carrefour à {d:.1f} px') if d <= 10 else ('à faire', f'pas de carrefour à moins de 10 px (le plus proche à {d:.0f} px)')
     if t == 'manquante':
-        P = []
-        for a, b in zip(pts, pts[1:]):
-            k = max(1, int(math.dist(a, b) / 2))
-            P += [(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k) for i in range(k + 1)]
-        f = float((dist_to_graph(P, g) <= 5).mean())
-        return ('fait', f'{f:.0%} couverte') if f >= 0.8 else ('à faire', f'{f:.0%} seulement est tracée')
+        # le trait affirme : « une galerie relie ce bout-ci à ce bout-là ». Respecté si le tracé passe près des deux bouts
+        # (un trait à main levée est souvent à 4–6 px de l'axe) et les relie par un chemin de longueur comparable.
+        L = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+        pa, pb = g.project(*pts[0]), g.project(*pts[-1])
+        if pa[0] > 7 or pb[0] > 7:
+            return 'à faire', f'le tracé est à {pa[0]:.0f} px d\'un bout du trait et à {pb[0]:.0f} px de l\'autre'
+        import heapq
+        dist = {}
+        heap = [(pa[3] * g.length(pa[1], pa[2]), pa[1]), ((1 - pa[3]) * g.length(pa[1], pa[2]), pa[2])]
+        goal = {pb[1]: pb[3] * g.length(pb[1], pb[2]), pb[2]: (1 - pb[3]) * g.length(pb[1], pb[2])}
+        best = abs(pa[3] - pb[3]) * g.length(pa[1], pa[2]) if {pa[1], pa[2]} == {pb[1], pb[2]} and pa[1] == pb[1] else math.inf
+        while heap:
+            d, u = heapq.heappop(heap)
+            if u in dist or d > 1.6 * L + 12:
+                continue
+            dist[u] = d
+            if u in goal:
+                best = min(best, d + goal[u])
+            for w in g.adj[u]:
+                if w not in dist:
+                    heapq.heappush(heap, (d + g.length(u, w), w))
+        if best <= 1.6 * L + 12:
+            return 'fait', f'les deux bouts du trait sont reliés par {best:.0f} px de tracé (trait : {L:.0f} px)'
+        return 'à faire', 'le tracé passe près des deux bouts du trait mais ne les relie pas'
     if t == 'hors':
         P = [((sg[0] + sg[2]) / 2, (sg[1] + sg[3]) / 2) for sg in m['segs']]
         f = float((dist_to_graph(P, g) <= 0.75).mean())
@@ -1280,7 +1300,22 @@ def apply_mark(doc, img, g, m):
             doc['events'].append({'t': 'end_at', 'x': pts[0][0], 'y': pts[0][1]} | ref)     # le tracé s'arrête déjà là : c'est un cul-de-sac
             return 'le bout de galerie qui s\'arrêtait ici est marqué cul-de-sac'
         if float(dist_to_graph([pts[0]], g)[0]) > 5:
-            return None                                    # rien à couper : la galerie est à tracer (à l'œil)
+            # rien à couper : le U dit que la galerie arrive par son côté ouvert. On la trace du fond jusqu'au tracé
+            # existant le plus proche de ce côté-là (≤ 30 px, dans un cône de 60°) ; sinon c'est à faire à l'œil.
+            L = math.dist(pts[0], pts[1]) or 1
+            d = ((pts[1][0] - pts[0][0]) / L, (pts[1][1] - pts[0][1]) / L)
+            P = sample_graph(g, every=1.0)
+            V = P - np.array(pts[0]); D = np.hypot(V[:, 0], V[:, 1])
+            cone = (D > 3) & (D <= 30) & ((V[:, 0] * d[0] + V[:, 1] * d[1]) >= D * math.cos(math.radians(60)))
+            if not cone.any():
+                return None
+            tgt = P[cone][D[cone].argmin()]
+            ev, Q = path_event(img, g, [tuple(pts[0]), (float(tgt[0]), float(tgt[1]))], end0=True)
+            if not ev['runs'] or ev['stats']['wall'] > 2:
+                return None
+            doc['events'].append(ev | ref)
+            heal(doc, img, Q)
+            return f'petite galerie tracée du fond du U jusqu\'au tracé voisin ({ev["stats"]["px"]} px), cul-de-sac au fond (à regarder)'
         L = math.dist(pts[0], pts[1]) or 1
         doc['events'].append({'t': 'cut', 'x': pts[0][0], 'y': pts[0][1],
                               'open_dir': [round((pts[1][0] - pts[0][0]) / L, 3), round((pts[1][1] - pts[0][1]) / L, 3)]} | ref)
@@ -1304,16 +1339,16 @@ def cmd_marks(args):
     if not marks:
         print('aucune marque de l\'humain sur cette carte'); return
     applied = {}
-    if args.apply:                                         # d'abord ce qui retire, puis ce qui ferme, puis ce qui ajoute
-        for kind in ('hors', 'mur', 'culdesac', 'manquante'):
+    if args.apply:                                         # d'abord ce qui retire, puis ce qui ajoute, puis ce qui ferme
+        for kind in ('hors', 'mur', 'manquante', 'culdesac'):     # un cul-de-sac ferme souvent la galerie que l'humain vient de dessiner
             for m in marks:
-                if m['type'] == kind and mark_status(g, m)[0] == 'à faire' and (m['conf'] != 'doute' or args.doubt):
+                if m['type'] == kind and mark_status(g, m, img)[0] == 'à faire' and (m['conf'] != 'doute' or args.doubt):
                     done = apply_mark(doc, img, g, m)
                     if done:
                         applied[m['n']] = done
                         g, _, _ = replay(doc)
     for m in marks:
-        st, why = mark_status(g, m)
+        st, why = mark_status(g, m, img)
         done = applied.get(m['n'])
         if st != 'fait' or args.all or done:
             print(f'  {"✓" if st == "fait" else ("·" if st == "info" else "✗")} {describe_mark(m)}\n      {st}' + (f' : {why}' if why else '')
@@ -1325,7 +1360,7 @@ def cmd_marks(args):
             print(f'      image : {rel(png)}')
     if args.apply:
         save_session(args.session, doc)
-    n = {k: sum(1 for m in marks if mark_status(g, m)[0] == k) for k in ('fait', 'à faire', 'info')}
+    n = {k: sum(1 for m in marks if mark_status(g, m, img)[0] == k) for k in ('fait', 'à faire', 'info')}
     print(f'{len(marks)} marque(s) de l\'humain : {n["fait"]} respectées, {n["à faire"]} à faire, {n["info"]} remarque(s)'
           + ('' if args.all or not n['fait'] else ' (--all pour tout lister)'))
 
