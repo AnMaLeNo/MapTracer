@@ -129,7 +129,8 @@ px carte ; le lot garde aussi le tracé de l'agent tel qu'il était quand la car
 
 Les marques ne sont pas des commentaires sur un lot : ce sont des **faits sur la carte**, que toute session doit
 respecter ensuite. `marks <session>` les confronte au tracé courant, tous lots confondus (`✓` respectée, `✗` à faire) ;
-`--apply` fait ce qui est mécanique (les marques « pas sûr » sont laissées, sauf `--doubt`) ; `--render` rend une image
+`--apply` fait ce qui est mécanique (les marques « pas sûr » sont laissées, sauf `--doubt` ; sur un dessin serré comme
+un rond-point le résultat est à reprendre à la main : `rm --near`, `path --tube 3`, `link`) ; `--render` rend une image
 par marque à faire ; `view --marks` les dessine sur une tuile (étiquettes `H<n>`). `check` signale chaque marque non
 respectée et `export` refuse tant qu'il en reste. Là où l'humain a coupé ou retiré du tracé, plus aucun raccord
 automatique ne s'applique.
@@ -173,8 +174,11 @@ $A legend --cards legende-1                 # un lot de cartes à valider, une p
 - **les encarts d'agrandissement** sont laissés de côté, à annoter séparément plus tard ;
 - **inconnu d'Antoine aussi** : le quadrillage (peut-être des bâtiments en surface), l'aplat et les taches bleu pâle.
   On ne trace pas dedans, c'est tout ce qu'il faut savoir pour l'instant ;
-- **reposé dans le lot `legende-2`** : les traits gris très pâles du fond (mal expliqués la première fois, avec un
-  exemple qui contenait des galeries) et la façon de tracer un rond-point.
+- **les traits gris très pâles du fond** sont bien le plan des rues en surface, à ignorer (lot `legende-2`) ;
+- **un rond-point** se trace dans sa bande extérieure, pas contre le cercle noir : l'agent s'y était trompé de 5 px
+  (le moteur d'accrochage préfère la bande étroite bordée de noir ; `path --tube 3` avec des points serrés). Reste à
+  savoir si l'on entre à l'intérieur du cercle noir : Antoine y dessine un petit anneau, relié par des passages dont
+  il n'est pas sûr ; rien n'y est tracé en attendant.
 
 Les marques d'Antoine sont approximatives, pas au pixel (il l'a précisé) : c'est prévu, `marks` juge avec de la marge
 et le moteur d'accrochage recentre. Lui demander plus de précision seulement si une marque est ambiguë entre deux

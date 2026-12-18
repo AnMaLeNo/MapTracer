@@ -520,7 +520,7 @@ def cmd_view(args):
     print(f'vue {[int(v) for v in bbox]} ×{args.zoom:g} → {rel(name)}')
 
 
-def path_event(img, g, way, end0=False, end1=False, snap=9, raw=False):
+def path_event(img, g, way, end0=False, end1=False, snap=9, raw=False, tube_r=None):
     """Calcule l'événement `path` : chemin accroché, découpé en tronçons nouveaux raccordés au graphe existant."""
     if raw:
         pix = []
@@ -536,7 +536,7 @@ def path_event(img, g, way, end0=False, end1=False, snap=9, raw=False):
                 pr = g.project(*pts[i])
                 if pr and pr[0] <= JOIN_R:
                     pts[i] = g.lerp(pr[1], pr[2], pr[3]); fixed[k] = True
-        res = SN.trace_path(img, pts, snap=snap, fixed=tuple(fixed))
+        res = SN.trace_path(img, pts, snap=snap, fixed=tuple(fixed), tube_r=tube_r)
     P = np.array(res['pixels'], float)
     on = dist_to_graph(P, g) <= ON_TOL if g.edges else np.zeros(len(P), bool)
     runs, i = [], 0
@@ -561,6 +561,8 @@ def path_event(img, g, way, end0=False, end1=False, snap=9, raw=False):
         ev['end1'] = True
     if raw:
         ev['raw'] = True
+    if tube_r is not None:
+        ev['tube'] = tube_r
     return ev, P
 
 
@@ -626,7 +628,7 @@ def cmd_path(args):
     way = [parse_xy(s) for s in args.points]
     if len(way) < 2:
         raise SystemExit('au moins deux points')
-    ev, P = path_event(img, g, way, args.end0, args.end1, args.snap, args.raw)
+    ev, P = path_event(img, g, way, args.end0, args.end1, args.snap, args.raw, args.tube)
     st = ev['stats']
     warn = []
     if not ev['runs']:
@@ -725,6 +727,12 @@ def cmd_rm(args):
         x0, y0, x1, y1 = parse_bbox(args.box)
         nodes = [n for n, p in g.nodes.items() if x0 <= p['x'] <= x1 and y0 <= p['y'] <= y1]
         doc['events'].append({'t': 'rm_box', 'box': [x0, y0, x1, y1]}); print(f'{len(nodes)} nœuds retirés dans {args.box}')
+    elif args.near:
+        pts = [parse_xy(q) for q in args.near]
+        segs = [[a[0], a[1], b[0], b[1]] for a, b in zip(pts, pts[1:])]
+        before = len(g.edges)
+        doc['events'].append({'t': 'rm_near', 'segs': segs, 'r': args.r})
+        print(f'{before - len(replay(doc)[0].edges)} arête(s) retirées le long de la ligne donnée (à ≤ {args.r} px)')
     elif args.between:
         a, b = find_node(g, args.between[0]), find_node(g, args.between[1])
         prev, queue = {a: None}, [a]                      # plus court chemin a→b, on retire ses nœuds intérieurs de degré 2
@@ -784,7 +792,7 @@ def cmd_retrace(args):
         if ev['t'] == 'path':
             g, _, _ = replay(doc)
             way = [tuple(p) for p in ev['way']]
-            new, P = path_event(img, g, way, ev.get('end0', False), ev.get('end1', False), args.snap, ev.get('raw', False))
+            new, P = path_event(img, g, way, ev.get('end0', False), ev.get('end1', False), args.snap, ev.get('raw', False), ev.get('tube'))
             if new['runs']:
                 doc['events'].append(new | {k: ev[k] for k in ('mark', 'batch') if k in ev}); heal(doc, img, P)
             else:
@@ -1206,6 +1214,10 @@ def segs_cross(p, q, a, b):
     return (p[0] + t * d1[0], p[1] + t * d1[1]) if 0 <= t <= 1 and 0 <= u <= 1 else None
 
 
+def is_loop(pts):
+    return len(pts) >= 4 and math.dist(pts[0], pts[-1]) <= 6 and sum(math.dist(a, b) for a, b in zip(pts, pts[1:])) > 30
+
+
 def mark_status(g, m, img=None):
     """Le graphe respecte-t-il cette marque ? (état, précision) — état : 'fait', 'à faire', 'info'.
     Avec `img`, une galerie manquante est jugée sur le trait de l'humain recentré par le moteur d'accrochage (son trait
@@ -1232,6 +1244,13 @@ def mark_status(g, m, img=None):
         # le trait affirme : « une galerie relie ce bout-ci à ce bout-là ». Respecté si le tracé passe près des deux bouts
         # (un trait à main levée est souvent à 4–6 px de l'axe) et les relie par un chemin de longueur comparable.
         L = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+        if is_loop(pts):                                   # une boucle (rond-point) : jugée sur sa couverture, pas sur ses bouts
+            P = []
+            for a, b in zip(pts, pts[1:]):
+                k = max(1, int(math.dist(a, b) / 2))
+                P += [(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k) for i in range(k + 1)]
+            f = float((dist_to_graph(P, g) <= 4).mean())
+            return ('fait', f'boucle tracée à {f:.0%}') if f >= 0.8 else ('à faire', f'{f:.0%} seulement de la boucle a un tracé à moins de 4 px')
         pa, pb = g.project(*pts[0]), g.project(*pts[-1])
         if pa[0] > 7 or pb[0] > 7:
             return 'à faire', f'le tracé est à {pa[0]:.0f} px d\'un bout du trait et à {pb[0]:.0f} px de l\'autre'
@@ -1333,12 +1352,17 @@ def apply_mark(doc, img, g, m):
                               'open_dir': [round((pts[1][0] - pts[0][0]) / L, 3), round((pts[1][1] - pts[0][1]) / L, 3)]} | ref)
         return 'tracé coupé au fond du U ; cul-de-sac posé côté ouvert, l\'autre côté laissé ouvert (à regarder)'
     if t == 'manquante':
-        ev, P = path_event(img, g, [tuple(p) for p in pts])
-        if not ev['runs']:
-            return None
-        doc['events'].append(ev | ref)
-        heal(doc, img, P)
-        return f'galerie tracée depuis le trait de l\'humain ({ev["stats"]["px"]} px, à regarder)'
+        # le trait de l'humain est fiable à 2–3 px : tube serré, pour ne pas glisser dans un couloir voisin. Une boucle
+        # fermée se trace en deux moitiés (un chemin va d'un point à un autre).
+        way = [tuple(p) for p in pts]
+        parts = [way[:len(way) // 2 + 1], way[len(way) // 2:]] if is_loop(pts) else [way]
+        px = 0
+        for part in parts:
+            ev, P = path_event(img, replay(doc)[0], part, tube_r=4.0)
+            if ev['runs']:
+                doc['events'].append(ev | ref); px += ev['stats']['px']
+                heal(doc, img, P)
+        return f'galerie tracée depuis le trait de l\'humain ({px} px, à regarder)' if px else None
     return None
 
 
@@ -1541,6 +1565,7 @@ def main():
     p.add_argument('--end1', action='store_true', help='le dernier point est un cul-de-sac')
     p.add_argument('--snap', type=float, default=9, help='rayon d\'accrochage des bouts (px)')
     p.add_argument('--raw', action='store_true', help='sans accrochage : segments droits entre les points (salle, galerie large)')
+    p.add_argument('--tube', type=float, help='rayon du tube autour des points donnés (défaut 7 px) : plus serré quand les points sont fiables et que deux couloirs se côtoient')
     p.add_argument('--no-view', action='store_true')
     p.add_argument('--no-heal', action='store_true', help='ne pas raccorder automatiquement les bouts qui frôlent un autre tracé')
 
@@ -1550,6 +1575,8 @@ def main():
     p = sub.add_parser('rm', help='retirer des nœuds, une arête, un rectangle, ou un tronçon entre deux nœuds'); p.set_defaults(fn=cmd_rm)
     p.add_argument('session'); p.add_argument('nodes', nargs='*', metavar='nN|x,y')
     p.add_argument('--edge', nargs=2, metavar='N'); p.add_argument('--box'); p.add_argument('--between', nargs=2, metavar='N')
+    p.add_argument('--near', nargs='+', metavar='x,y', help='retirer le tracé couché le long de cette ligne brisée')
+    p.add_argument('--r', type=float, default=2.0, help='avec --near : distance maximale à la ligne (px)')
 
     p = sub.add_parser('link', help='relier deux nœuds par une arête droite'); p.set_defaults(fn=cmd_link)
     p.add_argument('session'); p.add_argument('a'); p.add_argument('b')

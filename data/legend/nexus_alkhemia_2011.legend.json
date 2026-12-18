@@ -1,7 +1,7 @@
 {
  "format": "maptracer-legend/1",
  "map": "nexus_alkhemia_2011",
- "updated": "2026-12-18 (après validation du lot legende-1)",
+ "updated": "2026-12-18 (après les lots legende-1 et legende-2)",
  "note": "La légende telle que l'agent lit la carte. Chaque entrée dit ce qu'il voit, ce qu'il en fait en annotant, d'où il le tient et à quel point il en est sûr. Antoine la valide entrée par entrée (lot de cartes « legende-… ») ; ses réponses se reportent ici (source, confiance).",
  "entries": [
   {
@@ -54,9 +54,9 @@
   {
    "id": "rond-point",
    "nom": "Rond-point",
-   "lecture": "Une galerie en anneau autour d'un pilier rond (le cercle noir épais), où arrivent plusieurs galeries.",
-   "annotation": "Je trace l'anneau, et un carrefour à chaque galerie qui y arrive.",
-   "source": "marques d'Antoine (carte 1)",
+   "lecture": "De l'extérieur vers le centre : une galerie en anneau (la bande claire entre le cercle gris, rayon ≈ 16,5 px, et le bord extérieur, rayon ≈ 22 px), où arrivent les galeries ; puis une bande étroite, un cercle noir épais (rayon ≈ 11 px), et au centre quatre arcs gris autour d'un petit cercle.",
+   "annotation": "Je trace l'anneau dans la bande extérieure (rayon ≈ 19,5 px), avec un carrefour à chaque galerie qui y arrive. Erreur déjà commise : le moteur d'accrochage préfère la bande étroite collée au cercle noir, 5 px trop à l'intérieur ; donner des points serrés et `--tube 3`. Le centre (à l'intérieur du cercle noir) n'est pas tracé tant qu'on ne sait pas si on y entre.",
+   "source": "marques d'Antoine (lots bench-ho2-1 et legende-2) + profil de gris mesuré le long d'un rayon",
    "confiance": "probable",
    "exemples": [
     [
@@ -66,10 +66,11 @@
      2555
     ]
    ],
-   "question": "Voici comment je trace ce rond-point (en magenta, après tes marques) : un anneau autour du pilier, et un carrefour à chaque galerie qui y arrive. Est-ce la bonne façon ? Si ça t'est égal, je garde celle-ci.",
+   "question": "Peut-on entrer à l'intérieur du cercle noir épais ? Je n'y vois aucune ouverture, et le motif du centre ressemble au symbole d'un puits.",
    "validation": {
     "date": "2026-12-18",
-    "verdict": "ne sait pas"
+    "verdict": "à corriger",
+    "note": "Antoine a redessiné l'anneau, ses carrefours, une branche nord et un cul-de-sac (lot legende-2). Il dessine aussi un petit anneau au centre, relié à l'anneau extérieur par quatre passages dont il n'est pas sûr."
    }
   },
   {
@@ -426,7 +427,7 @@
    "nom": "Traits gris très pâles du fond",
    "lecture": "Les traits droits, gris très pâle, qui quadrillent tout le fond de la carte derrière le réseau : je les lis comme le plan de la surface (rues, îlots, bâtiments), en filigrane.",
    "annotation": "Ignoré : ce ne sont pas des murs. Le moteur d'accrochage ne les voit pas (trop pâles).",
-   "source": "annotations existantes",
+   "source": "validé par Antoine le 2026-12-18",
    "confiance": "sûr",
    "exemples": [
     [
@@ -438,10 +439,9 @@
    ],
    "validation": {
     "date": "2026-12-18",
-    "verdict": "pas compris",
-    "note": "Antoine n'a pas compris de quoi je parlais, et mon exemple contenait des galeries (il y a posé deux galeries manquantes et un cul-de-sac). Reposé dans le lot legende-2 avec un autre exemple."
-   },
-   "question": "Ces traits très pâles sont-ils bien le plan des rues en surface, à ignorer ?"
+    "verdict": "juste",
+    "note": "Oui : le plan des rues en surface, à ignorer (lot legende-2)."
+   }
   },
   {
    "id": "epis",
