@@ -1,15 +1,15 @@
 {
  "format": "maptracer-legend/1",
  "map": "nexus_alkhemia_2011",
- "updated": "2026-12-18",
+ "updated": "2026-12-18 (après validation du lot legende-1)",
  "note": "La légende telle que l'agent lit la carte. Chaque entrée dit ce qu'il voit, ce qu'il en fait en annotant, d'où il le tient et à quel point il en est sûr. Antoine la valide entrée par entrée (lot de cartes « legende-… ») ; ses réponses se reportent ici (source, confiance).",
  "entries": [
   {
    "id": "galerie",
-   "nom": "Galerie",
-   "lecture": "Un couloir : intérieur clair entre deux traits gris foncé. C'est le réseau de l'étage courant.",
+   "nom": "Galerie (étage supérieur)",
+   "lecture": "Un couloir : intérieur clair entre deux traits gris foncé. C'est le réseau principal, que la légende imprimée appelle « étage supérieur ».",
    "annotation": "Je la trace, au milieu des deux traits.",
-   "source": "annotations existantes",
+   "source": "annotations existantes ; validé par Antoine le 2026-12-18",
    "confiance": "sûr",
    "exemples": [
     [
@@ -17,15 +17,26 @@
      3230,
      4790,
      3300
+    ],
+    [
+     5530,
+     5870,
+     5660,
+     5930
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste",
+    "note": "Antoine pense qu'il n'y a que deux sortes de galerie : supérieure et inférieure (il n'en est pas sûr)."
+   }
   },
   {
    "id": "carrefour",
    "nom": "Carrefour",
    "lecture": "Deux galeries ou plus se rejoignent : leurs traits s'ouvrent l'un sur l'autre.",
    "annotation": "Un seul point de carrefour, d'où partent toutes les branches.",
-   "source": "annotations existantes",
+   "source": "annotations existantes ; validé par Antoine le 2026-12-18",
    "confiance": "sûr",
    "exemples": [
     [
@@ -34,7 +45,11 @@
      4600,
      3260
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "rond-point",
@@ -51,15 +66,19 @@
      2555
     ]
    ],
-   "question": "L'anneau se trace-t-il bien comme une galerie circulaire, avec un carrefour par branche ?"
+   "question": "Voici comment je trace ce rond-point (en magenta, après tes marques) : un anneau autour du pilier, et un carrefour à chaque galerie qui y arrive. Est-ce la bonne façon ? Si ça t'est égal, je garde celle-ci.",
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "ne sait pas"
+   }
   },
   {
    "id": "niche",
    "nom": "Niche ou renfoncement",
    "lecture": "Un petit décrochement de quelques pixels dans le mur d'une galerie.",
    "annotation": "Une petite galerie en cul-de-sac, tracée jusqu'au fond de la niche.",
-   "source": "marques d'Antoine (carte 1)",
-   "confiance": "probable",
+   "source": "marques d'Antoine (carte 1) ; validé par Antoine le 2026-12-18",
+   "confiance": "sûr",
    "exemples": [
     [
      3905,
@@ -68,14 +87,17 @@
      2600
     ]
    ],
-   "question": "Toutes les niches, même les plus petites (2–3 px), ou seulement celles d'une certaine taille ?"
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "etage-inferieur",
    "nom": "Galerie de l'étage inférieur",
    "lecture": "Une galerie dessinée d'un contour bleu : elle passe à un niveau plus bas, sous le réseau principal.",
    "annotation": "Pas tracée pour l'instant. Décidé par Antoine le 2026-12-18 : à annoter plus tard, comme un tracé distinct de l'étage courant ; pas prioritaire.",
-   "source": "légende imprimée + Antoine",
+   "source": "légende imprimée + Antoine ; validé par Antoine le 2026-12-18",
    "confiance": "sûr",
    "exemples": [
     [
@@ -90,7 +112,11 @@
      5920,
      5950
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "lavis-bleu",
@@ -107,14 +133,18 @@
      2640
     ]
    ],
-   "question": "Que représente l'aplat bleu pâle : l'étage inférieur, de l'eau, autre chose ?"
+   "question": "Que représente l'aplat bleu pâle : l'étage inférieur, de l'eau, autre chose ?",
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "ne sait pas"
+   }
   },
   {
    "id": "taches-bleues",
    "nom": "Taches bleu pâle isolées",
    "lecture": "De petites taches bleu pâle semées entre les galeries, souvent sans lien entre elles. Je ne sais pas ce qu'elles représentent (vides de l'étage inférieur ? fontis ? eau ?).",
    "annotation": "Je les ignore.",
-   "source": "hypothèse",
+   "source": "inconnu d'Antoine aussi",
    "confiance": "doute",
    "exemples": [
     [
@@ -124,31 +154,18 @@
      3420
     ]
    ],
-   "question": "Que sont ces taches ? Faut-il en faire quelque chose ?"
-  },
-  {
-   "id": "etage-superieur",
-   "nom": "Galerie de l'étage supérieur",
-   "lecture": "Une galerie dessinée d'un double trait gris moyen, plus fin et plus pâle que l'étage courant.",
-   "annotation": "Pas tracée : même traitement que l'étage inférieur (un tracé distinct, plus tard).",
-   "source": "légende imprimée",
-   "confiance": "probable",
-   "exemples": [
-    [
-     5530,
-     5870,
-     5660,
-     5930
-    ]
-   ],
-   "question": "Je n'en ai pas encore repéré sur la carte elle-même : où y en a-t-il, et comment la distinguer d'une galerie ordinaire aux traits un peu pâles ?"
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "ne sait pas",
+    "note": "Antoine ne sait pas ce que sont ces taches."
+   }
   },
   {
    "id": "puits-sans-echelons",
    "nom": "Puits sans échelons",
    "lecture": "Double cercle noir.",
    "annotation": "Pas un carrefour ni un obstacle : la galerie qui passe dessous ou à côté se trace normalement. Je ne note pas le puits.",
-   "source": "légende imprimée",
+   "source": "légende imprimée ; validé par Antoine le 2026-12-18",
    "confiance": "sûr",
    "exemples": [
     [
@@ -164,14 +181,17 @@
      2690
     ]
    ],
-   "question": "Faut-il noter les puits (comme des points particuliers du réseau) ?"
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "ancien-puits",
    "nom": "Ancien puits",
    "lecture": "Cercle bleu clair.",
    "annotation": "Comme les autres puits : ignoré pour le tracé.",
-   "source": "légende imprimée",
+   "source": "légende imprimée ; validé par Antoine le 2026-12-18",
    "confiance": "sûr",
    "exemples": [
     [
@@ -180,14 +200,18 @@
      5785,
      5820
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "puits-a-echelons",
    "nom": "Puits à échelons",
    "lecture": "Cercle noir épais à rayons, avec un petit cercle barré d'une croix au centre.",
    "annotation": "Comme les autres puits : ignoré pour le tracé.",
-   "source": "légende imprimée",
+   "source": "légende imprimée ; validé par Antoine le 2026-12-18",
    "confiance": "sûr",
    "exemples": [
     [
@@ -196,15 +220,19 @@
      5885,
      5820
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "passage-etages",
    "nom": "Passage entre deux étages",
-   "lecture": "Un carré barré d'une croix, ou un petit cercle barré d'une croix : un escalier ou un puits relie ici deux niveaux.",
-   "annotation": "La galerie se trace à travers le symbole, sans s'y arrêter. Le passage lui-même n'est pas noté.",
-   "source": "légende imprimée",
-   "confiance": "probable",
+   "lecture": "Un carré barré d'une croix, ou un petit cercle barré d'une croix : on passe ici de l'étage supérieur à l'étage inférieur.",
+   "annotation": "La galerie se trace à travers le symbole, sans s'y arrêter. Le passage est à noter comme un point de liaison entre les deux étages : à faire avec l'annotation de l'étage inférieur (pas encore d'outil pour ça).",
+   "source": "légende imprimée ; validé par Antoine le 2026-12-18",
+   "confiance": "sûr",
    "exemples": [
     [
      5915,
@@ -219,14 +247,18 @@
      2580
     ]
    ],
-   "question": "La galerie continue-t-elle bien sous le carré barré, ou s'y arrête-t-elle ?"
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste",
+    "note": "C'est par là qu'on passe de l'étage supérieur à l'étage inférieur. Il faut noter le passage : c'est ce qui distingue une galerie inférieure qui passe simplement sous une galerie supérieure d'une galerie qui lui est reliée."
+   }
   },
   {
    "id": "escalier-service",
    "nom": "Escalier de service",
    "lecture": "Une roue noire pleine à quatre quartiers.",
    "annotation": "Ignoré pour le tracé.",
-   "source": "légende imprimée",
+   "source": "légende imprimée ; validé par Antoine le 2026-12-18",
    "confiance": "sûr",
    "exemples": [
     [
@@ -235,14 +267,18 @@
      5580,
      5820
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "ossuaire",
    "nom": "Ossuaire",
    "lecture": "Un crâne.",
    "annotation": "Ignoré pour le tracé.",
-   "source": "légende imprimée",
+   "source": "légende imprimée ; validé par Antoine le 2026-12-18",
    "confiance": "sûr",
    "exemples": [
     [
@@ -251,15 +287,19 @@
      5800,
      5920
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "plaque",
    "nom": "Plaque indicative",
    "lecture": "Un petit tiret foncé posé sur le mur d'une galerie : l'emplacement d'une plaque gravée (nom de rue). Le texte de la plaque est l'étiquette écrite à côté.",
    "annotation": "Ce n'est ni un mur ni une fermeture : la galerie continue. Je n'en tiens pas compte.",
-   "source": "cartouche « Détail des plaques indicatives » de la carte",
-   "confiance": "probable",
+   "source": "cartouche « Détail des plaques indicatives » de la carte ; validé par Antoine le 2026-12-18",
+   "confiance": "sûr",
    "exemples": [
     [
      4720,
@@ -274,14 +314,17 @@
      320
     ]
    ],
-   "question": "Je l'avais d'abord lu comme un passage fermé. Est-ce bien une simple plaque, sans effet sur le tracé ?"
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "etiquette",
    "nom": "Étiquette et trait de rappel",
    "lecture": "Un texte (le nom gravé sur une plaque, ou un nom de lieu) relié par un trait noir courbe, parfois fléché, à l'endroit qu'il désigne.",
    "annotation": "Ni le texte ni le trait ne sont des murs. Une galerie qui passe sous une étiquette continue de l'autre côté. Erreur déjà commise : j'ai suivi un trait de rappel comme une galerie, à côté de « escalier ».",
-   "source": "remarque d'Antoine (carte 1)",
+   "source": "remarque d'Antoine (carte 1) ; validé par Antoine le 2026-12-18",
    "confiance": "sûr",
    "exemples": [
     [
@@ -290,15 +333,19 @@
      3840,
      2560
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "rectangle-bleu",
    "nom": "Gros rectangle bleu foncé",
    "lecture": "Un rectangle épais, bleu foncé cerné de noir, plus gros qu'une plaque, souvent en travers de l'entrée d'une galerie. Hypothèse : un passage fermé (mur, comblement).",
-   "annotation": "Je mets un cul-de-sac devant et je ne traverse pas. Fondé sur une seule marque d'Antoine (cul-de-sac en 3918,2528) : fragile.",
-   "source": "hypothèse, d'après une marque d'Antoine",
-   "confiance": "doute",
+   "annotation": "Je mets un cul-de-sac devant et je ne traverse pas.",
+   "source": "Antoine (pas sûr)",
+   "confiance": "probable",
    "exemples": [
     [
      3905,
@@ -307,14 +354,18 @@
      2545
     ]
    ],
-   "question": "Est-ce une fermeture ? Ou une plaque dessinée plus gros, et la galerie s'arrêtait là pour une autre raison ?"
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste",
+    "note": "Antoine pense que c'est un passage fermé, sans en être sûr. Pas une plaque : les plaques sont plus petites, d'une autre couleur, et le plus souvent accompagnées d'un texte."
+   }
   },
   {
    "id": "hachures",
    "nom": "Quadrillage",
-   "lecture": "Un remplissage en grille fine : je le lis comme une masse (remblai, zone non circulable), pas comme un ensemble de petits couloirs.",
+   "lecture": "Un remplissage en grille fine. Sens inconnu (peut-être des bâtiments en surface, d'après Antoine) ; en tout cas pas un ensemble de petits couloirs.",
    "annotation": "Je ne trace jamais dedans. Une galerie qui le traverse est bordée de traits foncés continus.",
-   "source": "hypothèse",
+   "source": "sens inconnu ; règle de tracé validé par Antoine le 2026-12-18",
    "confiance": "probable",
    "exemples": [
     [
@@ -324,15 +375,19 @@
      2580
     ]
    ],
-   "question": "Que représente le quadrillage ?"
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste",
+    "note": "Antoine ne sait pas ce que c'est : peut-être des bâtiments en surface."
+   }
   },
   {
    "id": "masse",
    "nom": "Semis de points",
    "lecture": "Des points noirs semés : la masse calcaire non exploitée, d'après la légende (« les délimitations des masses calcaires et des fronts de taille sont purement indicatives »).",
    "annotation": "Je ne trace pas dedans.",
-   "source": "légende imprimée",
-   "confiance": "probable",
+   "source": "légende imprimée ; validé par Antoine le 2026-12-18",
+   "confiance": "sûr",
    "exemples": [
     [
      6090,
@@ -340,15 +395,19 @@
      6200,
      5800
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "front-de-taille",
    "nom": "Gros trait noir sinueux",
    "lecture": "La limite d'une masse calcaire ou un front de taille : le bord de la carrière.",
    "annotation": "Ce n'est pas un mur de galerie : je ne le suis pas.",
-   "source": "légende imprimée",
-   "confiance": "probable",
+   "source": "légende imprimée ; validé par Antoine le 2026-12-18",
+   "confiance": "sûr",
    "exemples": [
     [
      5990,
@@ -356,31 +415,41 @@
      6100,
      5900
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste"
+   }
   },
   {
    "id": "surface",
-   "nom": "Lignes gris pâle",
-   "lecture": "Le plan de la surface (rues, îlots, bâtiments), en filigrane.",
+   "nom": "Traits gris très pâles du fond",
+   "lecture": "Les traits droits, gris très pâle, qui quadrillent tout le fond de la carte derrière le réseau : je les lis comme le plan de la surface (rues, îlots, bâtiments), en filigrane.",
    "annotation": "Ignoré : ce ne sont pas des murs. Le moteur d'accrochage ne les voit pas (trop pâles).",
    "source": "annotations existantes",
    "confiance": "sûr",
    "exemples": [
     [
-     4830,
-     3380,
-     4930,
-     3460
+     4640,
+     3320,
+     4740,
+     3395
     ]
-   ]
+   ],
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "pas compris",
+    "note": "Antoine n'a pas compris de quoi je parlais, et mon exemple contenait des galeries (il y a posé deux galeries manquantes et un cul-de-sac). Reposé dans le lot legende-2 avec un autre exemple."
+   },
+   "question": "Ces traits très pâles sont-ils bien le plan des rues en surface, à ignorer ?"
   },
   {
    "id": "epis",
-   "nom": "Petits traits bleu clair en épi",
-   "lecture": "De courts traits bleu clair en arête de poisson, le long d'une galerie de l'étage inférieur, là où elle passe sous le réseau principal. Je ne sais pas ce qu'ils signifient (escalier ? pente ? eau qui ruisselle ?).",
-   "annotation": "Je les ignore.",
-   "source": "hypothèse",
-   "confiance": "doute",
+   "nom": "Petits traits bleu clair en épi : galerie inondée",
+   "lecture": "De courts traits bleu clair en arête de poisson le long d'une galerie : elle est inondée. On peut souvent y marcher quand même.",
+   "annotation": "Ça reste une galerie : je la trace comme les autres. L'eau n'est pas notée.",
+   "source": "Antoine",
+   "confiance": "sûr",
    "exemples": [
     [
      3885,
@@ -389,15 +458,19 @@
      2640
     ]
    ],
-   "question": "Que signifient ces épis ?"
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "à corriger",
+    "note": "Ça veut dire que c'est inondé : il y a de l'eau, mais souvent on peut quand même marcher."
+   }
   },
   {
    "id": "gros-points",
-   "nom": "Galerie bordée de gros points noirs",
-   "lecture": "Une galerie dont les murs portent de gros points ou tirets noirs réguliers (Dédale de Montsouris), avec la mention « bas ». Hypothèse : une galerie basse, où l'on ne tient pas debout.",
-   "annotation": "Je la tracerais comme une galerie ordinaire.",
-   "source": "hypothèse",
-   "confiance": "doute",
+   "nom": "Masses noires dans une galerie : piliers",
+   "lecture": "De gros points ou blocs noirs dans une galerie ou une salle : des piliers, des renforcements. Pas des murs qui ferment.",
+   "annotation": "Je trace la galerie normalement, en passant à côté des piliers.",
+   "source": "Antoine",
+   "confiance": "sûr",
    "exemples": [
     [
      5230,
@@ -406,15 +479,19 @@
      5820
     ]
    ],
-   "question": "Que signifient les gros points le long des murs ? Est-ce une galerie comme les autres pour le tracé ?"
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "à corriger",
+    "note": "Les grosses masses noires au milieu de la galerie sont des piliers, des renforcements."
+   }
   },
   {
    "id": "encart",
    "nom": "Encart d'agrandissement",
    "lecture": "Un morceau du réseau redessiné en plus grand dans une marge de la carte (Le Bunker, La Salle Z, Le Cellier…), à une autre échelle et hors de sa position réelle.",
-   "annotation": "Je ne le trace pas avec le reste : ce n'est pas à sa place sur la carte. Utile seulement comme carte à part.",
-   "source": "hypothèse",
-   "confiance": "probable",
+   "annotation": "Laissés de côté pour l'instant ; à annoter séparément plus tard.",
+   "source": "décision d'Antoine",
+   "confiance": "sûr",
    "exemples": [
     [
      600,
@@ -423,7 +500,11 @@
      700
     ]
    ],
-   "question": "Faut-il annoter les encarts (comme des cartes séparées) ou les laisser de côté ?"
+   "validation": {
+    "date": "2026-12-18",
+    "verdict": "juste",
+    "note": "À laisser de côté dans un premier temps ; on pourra les annoter séparément plus tard."
+   }
   }
  ]
 }

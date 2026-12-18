@@ -1444,7 +1444,10 @@ def cmd_legend(args):
         img_dir = os.path.join(REVIEW_DIR, batch)
         os.makedirs(img_dir, exist_ok=True)
         cards = []
+        g = replay(load_session(args.session))[0] if args.session else None      # avec --session : le tracé de l'agent par-dessus
         for en in entries:
+            if args.only and en['id'] not in args.only:
+                continue
             for k, b in enumerate(en['exemples']):
                 i = len(cards) + 1
                 ctx = [int(max(0, b[0] - CTX_MARGIN)), int(max(0, b[1] - CTX_MARGIN)), int(min(img.width, b[2] + CTX_MARGIN)), int(min(img.height, b[3] + CTX_MARGIN))]
@@ -1460,7 +1463,8 @@ def cmd_legend(args):
                    'created': datetime.datetime.now().isoformat(timespec='seconds'),
                    'legend': 'Le cadre pointillé montre un exemple du signe. « Tout est juste » : je lis bien ce signe et j\'en fais ce qu\'il faut. '
                              'Sinon « À corriger », avec une remarque (outil Remarque, ou le champ de la carte) qui dit ce que c\'est vraiment.',
-                   'graph': {'nodes': [], 'edges': []}, 'ref': None, 'cards': cards}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                   'graph': graph_snapshot(g, [c['ctx'] for c in cards]) if g is not None else {'nodes': [], 'edges': []}, 'ref': None,
+                   'cards': cards}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print(f'lot « {batch} » : {len(cards)} carte(s) pour {len(entries)} signes → {out}\n   à valider dans l\'app : /app/review.html?batch={batch}')
     if not args.sheet and not args.cards:
         answers = {}
@@ -1590,6 +1594,8 @@ def main():
     p.set_defaults(fn=cmd_legend)
     p.add_argument('--map'); p.add_argument('--sheet', metavar='PNG', help='rendre la planche des signes')
     p.add_argument('--cards', metavar='LOT', help='créer un lot de cartes à valider, une par exemple')
+    p.add_argument('--only', nargs='+', metavar='ID', help='avec --cards : seulement ces signes')
+    p.add_argument('--session', help='avec --cards : dessiner le tracé de cette session sur les cartes')
 
     p = sub.add_parser('status', help='toutes les sessions'); p.set_defaults(fn=cmd_status)
 
