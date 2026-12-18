@@ -12,7 +12,8 @@ galeries de 3 px. Cet outil lui donne donc une autre prise :
             raccord manqué, bout pendant) ; `audit` fait rejouer l'annotation par un modèle ; `bench` la compare à une
             annotation humaine ;
   demander  `flag` pose une question à l'humain, `cards` tire des fenêtres au hasard : la page app/review.html les
-            montre une par une (une touche par carte), `review` lit les réponses ;
+            montre une par une ; l'humain répond d'une touche ou pose des marques typées (cul-de-sac, galerie
+            manquante, tracé hors galerie…), `review` les lit, `marks` les confronte au tracé et les applique ;
   livrer    `export` écrit un fichier de zones maptracer-zones/1, lu tel quel par oracle.py et trace.py.
 
 Une session est un journal d'événements rejouable (data/agent/<nom>.agent.json), comme un projet de l'app : annuler,
@@ -40,7 +41,7 @@ SESS_DIR = os.path.join(ROOT, 'data', 'agent')
 # page de validation est servie par une autre installation (la production) que celle où l'agent travaille
 REVIEW_DIR = os.environ.get('MAPTRACER_REVIEWS') or os.path.join(SESS_DIR, 'reviews')
 OUT_DIR = os.path.join(ROOT, 'out', 'agent')
-FORMAT, REVIEW_FORMAT = 'maptracer-agent/1', 'maptracer-review/1'
+FORMAT, REVIEW_FORMAT = 'maptracer-agent/1', 'maptracer-review/2'
 
 ON_TOL = 2.0          # un pixel du nouveau chemin à ≤ ON_TOL px du graphe existant est « déjà tracé »
 NODE_TOL = 3.0        # un raccord se fait à ≤ 2·NODE_TOL px du graphe ; un bout se raccorde à un nœud à ≤ NODE_TOL px
@@ -174,6 +175,7 @@ def add_run(g, run):
 def replay(doc, upto=None):
     """Graphe de la session (kinds à jour), questions ouvertes, tuiles. Les nœuds retirés ne reviennent pas."""
     g = G.Graph()
+    g.frozen = []        # points où l'humain a coupé ou retiré du tracé : aucun raccord automatique n'y revient
     ends, flags, tiles = set(), {}, {'plan': None, 'done': []}
     last_ids = []
     for ev in doc['events'][:upto]:
@@ -202,6 +204,46 @@ def replay(doc, upto=None):
                 for m in list(g.adj[n]):
                     g.remove_edge(n, m)
                 del g.nodes[n]; del g.adj[n]; ends.discard(n)
+        elif t == 'rm_near':                               # retire les arêtes couchées sur ces segments (tracé jugé hors galerie)
+            S = np.array(ev['segs'], float).reshape(-1, 4)
+            r = ev.get('r', 1.0)
+
+            def on_segs(p):
+                A, V = S[:, :2], S[:, 2:] - S[:, :2]
+                L2 = np.maximum((V ** 2).sum(1), 1e-9)
+                tt = np.clip(((p - A) * V).sum(1) / L2, 0, 1)
+                return float(np.hypot(*(A + tt[:, None] * V - p).T).min()) <= r
+            for a, b in list(g.edges):
+                pa, pb = np.array(g.xy(a)), np.array(g.xy(b))
+                if len(S) and on_segs(pa) and on_segs(pb) and on_segs((pa + pb) / 2):
+                    g.remove_edge(a, b)
+            g.frozen += [tuple(q) for q in S[:, :2]] + [tuple(q) for q in S[:, 2:]]
+        elif t == 'end_at':                                # le bout de galerie le plus proche de (x, y) est un cul-de-sac
+            c = [n for n in g.nodes if g.degree(n) == 1 and math.dist(g.xy(n), (ev['x'], ev['y'])) <= 6]
+            if c:
+                ends.add(min(c, key=lambda n: math.dist(g.xy(n), (ev['x'], ev['y']))))
+            g.frozen.append((ev['x'], ev['y']))
+        elif t == 'cut':                                   # coupe le tracé en (x, y) : un cul-de-sac d'un côté ou des deux
+            pr = g.project(ev['x'], ev['y'])
+            g.frozen.append((ev['x'], ev['y']))
+            if pr and pr[0] <= 6:
+                _, a, b, tt = pr
+                J = g.lerp(a, b, tt)
+                g.remove_edge(a, b)
+                sides = []
+                for n in (a, b):
+                    d = math.dist(g.xy(n), J)
+                    if d < 1.5:
+                        sides.append(n)
+                    else:
+                        k = 1.0 / d
+                        m = g.add_node(J[0] + (g.xy(n)[0] - J[0]) * k, J[1] + (g.xy(n)[1] - J[1]) * k)
+                        g.add_edge(n, m); sides.append(m)
+                od = ev.get('open_dir')
+                for n, far in zip(sides, (a, b)):
+                    v = (g.xy(far)[0] - J[0], g.xy(far)[1] - J[1])
+                    if od is None or v[0] * od[0] + v[1] * od[1] > 0:      # le côté par où la galerie arrive s'arrête ici
+                        ends.add(n)
         elif t == 'rm_edge':
             if ev['a'] in g.adj and ev['b'] in g.adj:
                 g.remove_edge(ev['a'], ev['b'])
@@ -366,7 +408,7 @@ def draw_graph(dr, T, g, color, zoom, bbox, ids=False, width=1, nodes=True, kind
             dr.text((u + 7, v - 12), str(n), fill=(0, 0, 0), font=fnt, stroke_width=2, stroke_fill=(255, 255, 255))
 
 
-def render(img, bbox, zoom, path, layers=(), marks=(), flags=(), grid=True, ids=False, title=None, frame=None):
+def render(img, bbox, zoom, path, layers=(), marks=(), flags=(), grid=True, ids=False, title=None, frame=None, human=()):
     """Tuile agrandie de la carte, coordonnées carte en marge, croix de repère, calques de graphes.
 
     layers : [(graphe, couleur, {options draw_graph})] ; marks : [(x, y, couleur)] croix (points donnés) ;
@@ -412,6 +454,8 @@ def render(img, bbox, zoom, path, layers=(), marks=(), flags=(), grid=True, ids=
         dr.polygon([(u, v - 9), (u + 8, v + 6), (u - 8, v + 6)], outline=C_FLAG, width=2)
         if text:
             dr.text((u + 10, v - 6), text, fill=C_FLAG, font=f, stroke_width=2, stroke_fill=(255, 255, 255))
+    if human:
+        draw_human(dr, T, human, f)
     if frame:
         dr.rectangle([T(frame[0], frame[1]), T(frame[2], frame[3])], outline=(0, 0, 0), width=1)
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
@@ -471,7 +515,8 @@ def cmd_view(args):
     fl = [] if args.clean else [(f['x'], f['y'], f'?{f["id"]}') for f in flags.values()]
     name = args.out or os.path.join(out_dir(args.session) if doc else OUT_DIR,
                                     f'view_{int(bbox[0])}_{int(bbox[1])}_z{args.zoom:g}{"_clean" if args.clean else ""}.png')
-    render(img, bbox, args.zoom, name, layers, flags=fl, ids=('all' if args.ids == 'all' else bool(args.ids)))
+    human = all_marks(doc['map']['id']) if doc and args.marks and not args.clean else ()
+    render(img, bbox, args.zoom, name, layers, flags=fl, ids=('all' if args.ids == 'all' else bool(args.ids)), human=human)
     print(f'vue {[int(v) for v in bbox]} ×{args.zoom:g} → {rel(name)}')
 
 
@@ -519,17 +564,27 @@ def path_event(img, g, way, end0=False, end1=False, snap=9, raw=False):
     return ev, P
 
 
-def heal(doc, img, reach=6.0):
-    """Raccorde les bouts pendants qui touchent presque un autre tracé (≤ reach px) sans mur entre les deux : c'est le cas
-    quand deux chemins accrochés au même axe se frôlent sans se superposer. Ajoute des événements `join` ; renvoie [(nœud, distance)]."""
+def heal(doc, img, near=None, reach=6.0):
+    """Répare les abords d'un chemin qui vient d'être ajouté (`near` : ses pixels ; None = tout le graphe) : raccorde les
+    bouts pendants qui touchent presque un autre tracé (≤ reach px) sans trait foncé entre les deux, retire les moignons,
+    fusionne les carrefours collés. Ne touche jamais à un point où l'humain a coupé ou retiré du tracé (g.frozen).
+    Ajoute des événements marqués `auto` ; renvoie [(nœud, distance)]."""
     done = []
+    near = np.asarray(near, float).reshape(-1, 2) if near is not None else None
     for _ in range(50):
         g, _, _ = replay(doc)
         if not g.edges:
             break
+        F = np.array(g.frozen, float).reshape(-1, 2)
+
+        def ok(n):
+            p = np.array(g.xy(n))
+            if len(F) and np.hypot(*(F - p).T).min() <= 3.0:
+                return False
+            return near is None or np.hypot(*(near - p).T).min() <= 8.0
         R = SN.Raster(img, g.bbox(), margin=8)
         for n in sorted(g.nodes):
-            if g.degree(n) != 1 or g.nodes[n]['kind'] == 'end':
+            if g.degree(n) != 1 or g.nodes[n]['kind'] == 'end' or not ok(n):
                 continue
             pr = join_target(g, n, reach)
             if pr is None:
@@ -542,13 +597,13 @@ def heal(doc, img, reach=6.0):
         else:
             # moignon : un bout ouvert de moins de STUB px accroché à un carrefour (reste d'un bout de chemin sur lequel
             # un autre chemin est venu se raccorder)
-            stub = next((n for n in sorted(g.nodes) if g.degree(n) == 1 and g.nodes[n]['kind'] != 'end'
+            stub = next((n for n in sorted(g.nodes) if g.degree(n) == 1 and g.nodes[n]['kind'] != 'end' and ok(n)
                          and g.degree(next(iter(g.adj[n]))) >= 3 and g.length(n, next(iter(g.adj[n]))) < STUB), None)
             if stub is not None:
                 doc['events'].append({'t': 'rm', 'nodes': [stub], 'auto': True}); done.append((stub, None))
                 continue
             # deux carrefours collés (un croisement en biais donne deux points de raccord) : un seul carrefour
-            pair = next(((a, b) for a in sorted(g.nodes) if g.degree(a) >= 3 for b in sorted(g.adj[a])
+            pair = next(((a, b) for a in sorted(g.nodes) if g.degree(a) >= 3 and ok(a) for b in sorted(g.adj[a])
                          if b > a and g.degree(b) >= 3 and g.length(a, b) < MERGE_X), None)
             if pair is None:
                 break
@@ -594,7 +649,7 @@ def cmd_path(args):
         if st['px'] > 1.35 * direct + 10:
             warn.append(f'détour : {st["px"]} px pour {direct:.0f} px en ligne brisée')
     doc['events'].append(ev)
-    healed = [] if args.no_heal else heal(doc, img)
+    healed = [] if args.no_heal else heal(doc, img, P)
     save_session(args.session, doc)
     g2, flags, _ = replay(doc)
     new_len = sum(sum(math.dist(a, b) for a, b in zip(r['pts'], r['pts'][1:])) for r in ev['runs'])
@@ -729,9 +784,9 @@ def cmd_retrace(args):
         if ev['t'] == 'path':
             g, _, _ = replay(doc)
             way = [tuple(p) for p in ev['way']]
-            new, _ = path_event(img, g, way, ev.get('end0', False), ev.get('end1', False), args.snap, ev.get('raw', False))
+            new, P = path_event(img, g, way, ev.get('end0', False), ev.get('end1', False), args.snap, ev.get('raw', False))
             if new['runs']:
-                doc['events'].append(new); heal(doc, img)
+                doc['events'].append(new | {k: ev[k] for k in ('mark', 'batch') if k in ev}); heal(doc, img, P)
             else:
                 print(f'   chemin {way[0]} → {way[-1]} : plus rien de nouveau, retiré')
         else:
@@ -811,6 +866,10 @@ def cmd_check(args):
         print(f'  !  {len(soft)} arête(s) franchissent un trait pâle (hachure, symbole, lavis : souvent normal ; --all pour la liste)')
     if not issues:
         print('  aucun défaut mesurable')
+    todo = [m for m in all_marks(doc['map']['id']) if mark_status(g, m)[0] == 'à faire']
+    for m in todo:
+        print(f'  !! marque de l\'humain   {describe_mark(m)} : {mark_status(g, m)[1]}')
+    issues += [(2, 'marque', *mark_center(m), describe_mark(m)) for m in todo]
     if g.open and args.open:
         print('bouts ouverts (à prolonger, à fermer par `end`, ou à laisser si la galerie sort de la zone annotée) :')
         for n in sorted(g.open):
@@ -979,6 +1038,9 @@ def cmd_export(args):
     issues = [i for i in check_graph(img, g) if i[0] >= 2]
     if issues and not args.force:
         raise SystemExit(f'{len(issues)} défaut(s) « !! » dans `check` : à corriger d\'abord (ou --force)')
+    todo = [m for m in all_marks(doc['map']['id']) if mark_status(g, m)[0] == 'à faire']
+    if todo and not args.force:
+        raise SystemExit(f'{len(todo)} marque(s) de l\'humain non respectée(s) : `agent.py marks {args.session}` (ou --force)')
     if flags and not args.force:
         raise SystemExit(f'{len(flags)} question(s) à l\'humain encore ouvertes (`cards` puis `review`, ou --force)')
     zd = zones_doc(doc, g, flags)
@@ -1021,6 +1083,18 @@ def review_summary(session):
     return out
 
 
+CTX_MARGIN = 110      # px carte montrés autour du cadre d'une carte de validation (l'humain peut s'y déplacer)
+
+
+def graph_snapshot(g, boxes):
+    """Graphe réduit aux nœuds situés dans l'une des boîtes : ce que la page de validation dessine et laisse sélectionner."""
+    keep = {n for n, p in g.nodes.items() if any(b[0] <= p['x'] <= b[2] and b[1] <= p['y'] <= b[3] for b in boxes)}
+    opn = getattr(g, 'open', set())
+    return {'nodes': [{'id': n, 'x': round(g.nodes[n]['x'], 2), 'y': round(g.nodes[n]['y'], 2),
+                       'kind': 'intersection' if g.degree(n) >= 3 else g.nodes[n].get('kind', 'normal'), 'open': n in opn} for n in sorted(keep)],
+            'edges': [[a, b] for a, b in g.edges if a in keep and b in keep]}
+
+
 def cmd_cards(args):
     doc = load_session(args.session)
     img, _ = load_map(doc['map']['id'])
@@ -1030,23 +1104,21 @@ def cmd_cards(args):
     img_dir = os.path.join(REVIEW_DIR, batch)          # les images du lot vont avec lui : le serveur les sert par /api/review
     os.makedirs(img_dir, exist_ok=True)
     w, h = [int(v) for v in args.size.lower().split('x')]
-    cards = []
+    cards, ref = [], None
 
-    def add(kind, cx, cy, q, why, extra_flags=(), ref=None, size=None):
+    def add(kind, cx, cy, q, why, flag=None, size=None):
         i = len(cards) + 1
         cw, ch = size or (w, h)
-        zoom = min(args.zoom, max(2.0, round(960 / cw, 1)))
-        bbox = [cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2]
-        bbox = [max(0, bbox[0]), max(0, bbox[1]), min(img.width, bbox[2]), min(img.height, bbox[3])]
-        clean = os.path.join(img_dir, f'{i:03d}_clean.png'); over = os.path.join(img_dir, f'{i:03d}_agent.png')
-        render(img, bbox, zoom, clean, grid=False)
-        layers = ([(ref, C_REF, {'width': 2, 'kinds': False})] if ref is not None else []) + [(g, C_AGENT, {'width': 2})]
-        render(img, bbox, zoom, over, layers, flags=list(extra_flags), grid=False)
-        cards.append({'id': i, 'kind': kind, 'bbox': [round(float(v), 1) for v in bbox], 'zoom': zoom, 'q': q, 'why': why,
-                      'clean': os.path.basename(clean), 'agent': os.path.basename(over), 'verdict': None, 'note': '', 'clicks': []})
+        clip = lambda b: [max(0, b[0]), max(0, b[1]), min(img.width, b[2]), min(img.height, b[3])]
+        bbox = clip([cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2])
+        ctx = [int(v) for v in clip([bbox[0] - CTX_MARGIN, bbox[1] - CTX_MARGIN, bbox[2] + CTX_MARGIN, bbox[3] + CTX_MARGIN])]
+        name = f'{i:03d}.png'
+        img.crop(tuple(ctx)).save(os.path.join(img_dir, name))        # l'extrait brut : le tracé est dessiné par la page
+        cards.append({'id': i, 'kind': kind, 'bbox': [round(float(v), 1) for v in bbox], 'ctx': ctx, 'img': name, 'q': q, 'why': why,
+                      'verdict': None, 'note': '', 'marks': []} | ({'flag': [round(flag[0], 1), round(flag[1], 1)]} if flag else {}))
 
     for f in flags.values():                                   # 1. les questions que l'agent se pose
-        add('question', f['x'], f['y'], f['q'], 'question de l\'agent', [(f['x'], f['y'], '')])
+        add('question', f['x'], f['y'], f['q'], 'question de l\'agent (triangle violet)', flag=(f['x'], f['y']))
     if args.bench:                                             # 2. les désaccords avec une annotation humaine (bench.json)
         rep = json.load(open(args.bench, encoding='utf-8'))
         ref = load_ref(os.path.join(ROOT, rep['ref']))
@@ -1056,7 +1128,7 @@ def cmd_cards(args):
             for c in [c for c in rep[key] if c['px'] >= mn][:args.bench_top]:
                 bw, bh = c['bbox'][2] - c['bbox'][0] + 50, c['bbox'][3] - c['bbox'][1] + 50
                 sc = min(1.0, 240 / bw, 180 / bh)                # un grand paquet : on montre son centre
-                add(kind, c['x'], c['y'], q, f'{c["px"]} px de désaccord avec {os.path.basename(rep["ref"])}', ref=ref,
+                add(kind, c['x'], c['y'], q, f'{c["px"]} px de désaccord avec {os.path.basename(rep["ref"])}',
                     size=(max(w, bw * sc), max(h, bh * sc)))
     if args.issues:                                            # 3. ce que les contrôles automatiques ont relevé
         for sev, kind, x, y, text in check_graph(img, g)[:args.issues]:
@@ -1068,19 +1140,194 @@ def cmd_cards(args):
     for cx, cy in cells[:args.sample]:
         Q = P[(P[:, 0] // (w * 0.6) == cx) & (P[:, 1] // (h * 0.6) == cy)]
         add('fenêtre', float(Q[:, 0].mean()), float(Q[:, 1].mean()),
-            'Dans ce cadre, le tracé magenta est-il juste : sur des galeries réelles, bien raccordé, sans galerie oubliée ?', 'tirage au hasard')
+            'Dans le cadre pointillé, le tracé magenta est-il juste : sur des galeries réelles, bien raccordé, sans galerie oubliée ?', 'tirage au hasard')
+    boxes = [c['ctx'] for c in cards]
     os.makedirs(REVIEW_DIR, exist_ok=True)
     out = os.path.join(REVIEW_DIR, f'{batch}.review.json')
     json.dump({'format': REVIEW_FORMAT, 'batch': batch, 'session': doc['name'], 'map': doc['map']['id'],
                'created': datetime.datetime.now().isoformat(timespec='seconds'), 'events': len(doc['events']),
-               'legend': 'magenta = tracé de l\'agent · bleu = annotation humaine (si présente) · cercle orange = carrefour · '
-                         'carré rouge = cul-de-sac · cercle bleu clair = bout laissé ouvert (la galerie continue) · triangle violet = question',
+               'legend': 'magenta = tracé de l\'agent · bleu = annotation humaine de référence (si présente) · cercle orange = carrefour · '
+                         'carré rouge = cul-de-sac · cercle bleu clair = bout laissé ouvert (la galerie continue) · triangle violet = question · '
+                         'cadre pointillé = ce sur quoi porte la question',
+               'graph': graph_snapshot(g, boxes), 'ref': graph_snapshot(ref, boxes) if ref is not None else None,
                'cards': cards}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     kinds = {}
     for c in cards:
         kinds[c['kind']] = kinds.get(c['kind'], 0) + 1
     print(f'lot « {batch} » : {len(cards)} carte(s) ({", ".join(f"{v} {k}" for k, v in kinds.items())}) → {out}\n'
           f'   à valider dans l\'app : /app/review.html?batch={batch}')
+
+
+# ---- les marques de l'humain : des faits sur la carte, à respecter par toute annotation ------------------------------
+MARK_NAMES = {'culdesac': 'cul-de-sac', 'continue': 'ça continue', 'carrefour': 'carrefour', 'manquante': 'galerie manquante',
+              'hors': 'tracé hors galerie', 'mur': 'passage fermé', 'note': 'remarque'}
+MARK_COLORS = {'culdesac': (198, 40, 40), 'continue': (23, 128, 61), 'carrefour': (224, 122, 0), 'manquante': (23, 128, 61),
+               'hors': (198, 40, 40), 'mur': (122, 31, 31), 'note': (124, 58, 237)}
+CONF_NAMES = {'sur': 'sûr', 'probable': 'plutôt sûr', 'doute': 'pas sûr'}
+
+
+def all_marks(map_id):
+    """Toutes les marques posées par l'humain sur cette carte, tous lots et toutes sessions confondus, dans l'ordre."""
+    out = []
+    for _, d in review_files(None):
+        if d.get('map') != map_id:
+            continue
+        for c in d['cards']:
+            for m in c.get('marks') or []:
+                out.append(m | {'batch': d['batch'], 'card': c['id'], 'n': len(out) + 1})
+    return out
+
+
+def mark_center(m):
+    P = np.array([[sg[0], sg[1]] for sg in m['segs']] + [[sg[2], sg[3]] for sg in m['segs']] if m['type'] == 'hors' else m['pts'], float)
+    return float(P[:, 0].mean()), float(P[:, 1].mean())
+
+
+def segs_cross(p, q, a, b):
+    """Point d'intersection des segments p-q et a-b, ou None."""
+    d1, d2 = (q[0] - p[0], q[1] - p[1]), (b[0] - a[0], b[1] - a[1])
+    den = d1[0] * d2[1] - d1[1] * d2[0]
+    if abs(den) < 1e-9:
+        return None
+    t = ((a[0] - p[0]) * d2[1] - (a[1] - p[1]) * d2[0]) / den
+    u = ((a[0] - p[0]) * d1[1] - (a[1] - p[1]) * d1[0]) / den
+    return (p[0] + t * d1[0], p[1] + t * d1[1]) if 0 <= t <= 1 and 0 <= u <= 1 else None
+
+
+def mark_status(g, m):
+    """Le graphe respecte-t-il cette marque ? (état, précision) — état : 'fait', 'à faire', 'info'."""
+    t, pts = m['type'], m.get('pts') or []
+    if t == 'note':
+        return 'info', ''
+    if not g.edges:
+        return ('fait', 'rien de tracé ici') if t in ('hors', 'mur') else ('à faire', 'rien de tracé')
+    if t == 'culdesac':
+        ends = [n for n in g.nodes if g.nodes[n]['kind'] == 'end']
+        d = min((math.dist(g.xy(n), pts[0]) for n in ends), default=math.inf)
+        if d <= 6:
+            return 'fait', f'cul-de-sac posé à {d:.1f} px'
+        dg = float(dist_to_graph([pts[0]], g)[0])
+        return 'à faire', ('le tracé passe ici sans s\'arrêter' if dg <= 5 else f'aucun tracé ici (le plus proche à {dg:.0f} px) : la galerie qui arrive par le côté ouvert reste à tracer')
+    if t == 'continue':
+        da, db = dist_to_graph(pts, g)
+        return ('fait', 'tracé présent dans ce sens') if da <= 5 and db <= 5 else ('à faire', f'tracé à {da:.0f} px du départ de la flèche, {db:.0f} px de sa pointe')
+    if t == 'carrefour':
+        d = min((math.dist(g.xy(n), pts[0]) for n in g.nodes if g.degree(n) >= 3), default=math.inf)
+        return ('fait', f'carrefour à {d:.1f} px') if d <= 8 else ('à faire', 'pas de carrefour à moins de 8 px')
+    if t == 'manquante':
+        P = []
+        for a, b in zip(pts, pts[1:]):
+            k = max(1, int(math.dist(a, b) / 2))
+            P += [(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k) for i in range(k + 1)]
+        f = float((dist_to_graph(P, g) <= 5).mean())
+        return ('fait', f'{f:.0%} couverte') if f >= 0.8 else ('à faire', f'{f:.0%} seulement est tracée')
+    if t == 'hors':
+        P = [((sg[0] + sg[2]) / 2, (sg[1] + sg[3]) / 2) for sg in m['segs']]
+        f = float((dist_to_graph(P, g) <= 0.75).mean())
+        return ('fait', 'retiré') if f < 0.2 else ('à faire', f'{f:.0%} de ce tracé est encore là')
+    if t == 'mur':
+        hits = [e for e in g.edges if segs_cross(pts[0], pts[1], g.xy(e[0]), g.xy(e[1]))]
+        return ('fait', 'aucun tracé ne franchit ce trait') if not hits else ('à faire', f'{len(hits)} arête(s) franchissent ce trait')
+    return 'info', ''
+
+
+def describe_mark(m):
+    cx, cy = mark_center(m)
+    return (f'H{m["n"]} {MARK_NAMES[m["type"]]} ({cx:.0f},{cy:.0f}), {CONF_NAMES[m["conf"]]}'
+            + (f' — « {m["text"]} »' if m.get('text') else '') + f'  [{m["batch"]} #{m["card"]}]')
+
+
+def draw_human(dr, T, marks, fnt):
+    """Les marques de l'humain sur une tuile : même géométrie que sur la page de validation, étiquette H<n>."""
+    for m in marks:
+        c, pts = MARK_COLORS[m['type']], m.get('pts') or []
+        if m['type'] == 'hors':
+            for sg in m['segs']:
+                dr.line([T(sg[0], sg[1]), T(sg[2], sg[3])], fill=c, width=5)
+        elif m['type'] == 'culdesac':
+            f, o = pts
+            L = max(4.0, math.dist(f, o)); d = ((o[0] - f[0]) / (math.dist(f, o) or 1), (o[1] - f[1]) / (math.dist(f, o) or 1))
+            n, hw = (-d[1], d[0]), m.get('w', 6) / 2
+            U = [(f[0] + n[0] * hw + d[0] * L, f[1] + n[1] * hw + d[1] * L), (f[0] + n[0] * hw, f[1] + n[1] * hw),
+                 (f[0] - n[0] * hw, f[1] - n[1] * hw), (f[0] - n[0] * hw + d[0] * L, f[1] - n[1] * hw + d[1] * L)]
+            dr.line([T(*p) for p in U], fill=c, width=3)
+        elif len(pts) == 1:
+            u, v = T(*pts[0]); dr.ellipse([u - 9, v - 9, u + 9, v + 9], outline=c, width=3)
+        else:
+            dr.line([T(*p) for p in pts], fill=c, width=3)
+            if m['type'] == 'continue':
+                u, v = T(*pts[1]); dr.ellipse([u - 4, v - 4, u + 4, v + 4], fill=c)
+        u, v = T(*mark_center(m))
+        dr.text((u + 10, v + 4), f'H{m["n"]} {MARK_NAMES[m["type"]]}' + ('' if m['conf'] == 'sur' else f' ({CONF_NAMES[m["conf"]]})'),
+                fill=c, font=fnt, stroke_width=2, stroke_fill=(255, 255, 255))
+
+
+def apply_mark(doc, img, g, m):
+    """Applique une marque de façon mécanique quand c'est possible. Renvoie ce qui a été fait, ou None."""
+    t, pts = m['type'], m.get('pts') or []
+    ref = {'mark': m['id'], 'batch': m['batch']}
+    if t == 'hors':
+        doc['events'].append({'t': 'rm_near', 'segs': m['segs'], 'r': 1.0} | ref)
+        return f'{len(m["segs"])} arête(s) retirées'
+    if t == 'mur':
+        cuts = [segs_cross(pts[0], pts[1], g.xy(a), g.xy(b)) for a, b in g.edges]
+        cuts = [c for c in cuts if c]
+        for x, y in cuts:
+            doc['events'].append({'t': 'cut', 'x': round(x, 2), 'y': round(y, 2), 'open_dir': None} | ref)
+        return f'tracé coupé en {len(cuts)} endroit(s), cul-de-sac de chaque côté' if cuts else None
+    if t == 'culdesac':
+        if any(g.degree(n) == 1 and math.dist(g.xy(n), pts[0]) <= 6 for n in g.nodes):
+            doc['events'].append({'t': 'end_at', 'x': pts[0][0], 'y': pts[0][1]} | ref)     # le tracé s'arrête déjà là : c'est un cul-de-sac
+            return 'le bout de galerie qui s\'arrêtait ici est marqué cul-de-sac'
+        if float(dist_to_graph([pts[0]], g)[0]) > 5:
+            return None                                    # rien à couper : la galerie est à tracer (à l'œil)
+        L = math.dist(pts[0], pts[1]) or 1
+        doc['events'].append({'t': 'cut', 'x': pts[0][0], 'y': pts[0][1],
+                              'open_dir': [round((pts[1][0] - pts[0][0]) / L, 3), round((pts[1][1] - pts[0][1]) / L, 3)]} | ref)
+        return 'tracé coupé au fond du U ; cul-de-sac posé côté ouvert, l\'autre côté laissé ouvert (à regarder)'
+    if t == 'manquante':
+        ev, P = path_event(img, g, [tuple(p) for p in pts])
+        if not ev['runs']:
+            return None
+        doc['events'].append(ev | ref)
+        heal(doc, img, P)
+        return f'galerie tracée depuis le trait de l\'humain ({ev["stats"]["px"]} px, à regarder)'
+    return None
+
+
+def cmd_marks(args):
+    """Les marques de l'humain confrontées au tracé de la session : ce qui est respecté, ce qui reste à faire."""
+    doc = load_session(args.session)
+    img, _ = load_map(doc['map']['id'])
+    g, _, _ = replay(doc)
+    marks = all_marks(doc['map']['id'])
+    if not marks:
+        print('aucune marque de l\'humain sur cette carte'); return
+    applied = {}
+    if args.apply:                                         # d'abord ce qui retire, puis ce qui ferme, puis ce qui ajoute
+        for kind in ('hors', 'mur', 'culdesac', 'manquante'):
+            for m in marks:
+                if m['type'] == kind and mark_status(g, m)[0] == 'à faire' and (m['conf'] != 'doute' or args.doubt):
+                    done = apply_mark(doc, img, g, m)
+                    if done:
+                        applied[m['n']] = done
+                        g, _, _ = replay(doc)
+    for m in marks:
+        st, why = mark_status(g, m)
+        done = applied.get(m['n'])
+        if st != 'fait' or args.all or done:
+            print(f'  {"✓" if st == "fait" else ("·" if st == "info" else "✗")} {describe_mark(m)}\n      {st}' + (f' : {why}' if why else '')
+                  + (f'\n      appliqué : {done}' if done else ''))
+        if args.render and st == 'à faire':
+            cx, cy = mark_center(m)
+            png = os.path.join(out_dir(args.session), f'mark_H{m["n"]}.png')
+            render(img, [cx - 70, cy - 50, cx + 70, cy + 50], 7, png, [(g, C_AGENT, {})], human=[m], ids=True)
+            print(f'      image : {rel(png)}')
+    if args.apply:
+        save_session(args.session, doc)
+    n = {k: sum(1 for m in marks if mark_status(g, m)[0] == k) for k in ('fait', 'à faire', 'info')}
+    print(f'{len(marks)} marque(s) de l\'humain : {n["fait"]} respectées, {n["à faire"]} à faire, {n["info"]} remarque(s)'
+          + ('' if args.all or not n['fait'] else ' (--all pour tout lister)'))
 
 
 def cmd_review(args):
@@ -1090,18 +1337,22 @@ def cmd_review(args):
     for path, d in files:
         cs = d['cards']
         done = [c for c in cs if c.get('verdict')]
-        print(f'lot « {d["batch"]} » : {len(done)}/{len(cs)} cartes répondues')
+        print(f'lot « {d["batch"]} » : {len(done)}/{len(cs)} cartes répondues, {sum(len(c.get("marks") or []) for c in cs)} marque(s)')
         for c in cs:
-            if c.get('verdict') in ('ko', 'unsure') or (c['kind'] == 'question' and c.get('verdict')):
+            marks = c.get('marks') or []
+            if c.get('verdict') in ('ko', 'unsure') or marks or c.get('note') or (c['kind'] == 'question' and c.get('verdict')):
                 cx, cy = (c['bbox'][0] + c['bbox'][2]) / 2, (c['bbox'][1] + c['bbox'][3]) / 2
-                clicks = ' ; clics ' + ' '.join(f'({x:.0f},{y:.0f})' for x, y in c['clicks']) if c.get('clicks') else ''
-                print(f'  #{c["id"]} {c["kind"]:9s} {c["verdict"]:6s} ({cx:.0f},{cy:.0f}) « {c["q"]} »'
-                      + (f' — réponse : {c["note"]}' if c.get('note') else '') + clicks)
+                print(f'  #{c["id"]} {c["kind"]:9s} {c.get("verdict") or "—":6s} ({cx:.0f},{cy:.0f}) « {c["q"]} »'
+                      + (f'\n      remarque générale : {c["note"]}' if c.get('note') else ''))
+                for m in marks:
+                    mx, my = mark_center(m)
+                    print(f'      · {MARK_NAMES[m["type"]]} ({mx:.0f},{my:.0f}), {CONF_NAMES[m["conf"]]}' + (f' — « {m["text"]} »' if m.get('text') else ''))
     summ = review_summary(args.session)
     for kind, s in summ.items():
         n = s['ok'] + s['ko']
         ci = f' ; taux d\'erreur {s["ko"] / n:.0%} (IC 95 % {s["error_rate_95"][0]:.0%}–{s["error_rate_95"][1]:.0%})' if n else ''
-        print(f'{kind} : {s["ok"]} justes, {s["ko"]} fausses, {s["unsure"]} pas sûr, {s["pending"]} en attente{ci}')
+        print(f'{kind} : {s["ok"]} justes, {s["ko"]} à corriger, {s["unsure"]} pas sûr, {s["pending"]} en attente{ci}')
+    print('les marques confrontées au tracé courant : `agent.py marks <session>`')
 
 
 def cmd_status(args):
@@ -1139,6 +1390,7 @@ def main():
     p = sub.add_parser('view', help='rendre une tuile (session « - » : la carte seule)'); p.set_defaults(fn=cmd_view)
     p.add_argument('session'); view_opts(p); p.add_argument('--map')
     p.add_argument('--clean', action='store_true', help='la carte seule, sans aucun tracé')
+    p.add_argument('--marks', action='store_true', help='dessiner les marques de l\'humain (H<n>)')
     p.add_argument('--ids', nargs='?', const=True, help='numéros des nœuds remarquables (« all » : tous)')
     p.add_argument('-o', '--out')
 
@@ -1194,11 +1446,18 @@ def main():
     p.add_argument('--issues', type=int, default=0, help='ajouter les N premiers défauts de `check`')
     p.add_argument('--bench', help='bench.json : ajouter les désaccords avec l\'annotation de référence')
     p.add_argument('--bench-top', type=int, default=8, help='désaccords les plus gros à montrer, par sens')
-    p.add_argument('--size', default='150x110'); p.add_argument('--zoom', type=float, default=6); p.add_argument('--rng', type=int, default=0)
+    p.add_argument('--size', default='150x110', help='cadre d\'une carte en px carte'); p.add_argument('--rng', type=int, default=0)
     p.add_argument('--name')
 
     p = sub.add_parser('review', help='lire les réponses de l\'humain'); p.set_defaults(fn=cmd_review)
     p.add_argument('session')
+
+    p = sub.add_parser('marks', help='les marques de l\'humain confrontées au tracé : respectées, à faire'); p.set_defaults(fn=cmd_marks)
+    p.add_argument('session'); p.add_argument('--all', action='store_true', help='lister aussi celles qui sont respectées')
+    p.add_argument('--apply', action='store_true', help='appliquer ce qui est mécanique : retirer le tracé hors galerie, couper aux '
+                   'culs-de-sac et passages fermés, tracer les galeries manquantes depuis le trait de l\'humain')
+    p.add_argument('--doubt', action='store_true', help='avec --apply : appliquer aussi les marques « pas sûr »')
+    p.add_argument('--render', action='store_true', help='rendre une image par marque à faire')
 
     p = sub.add_parser('export', help='écrire le fichier de zones pour l\'entraînement'); p.set_defaults(fn=cmd_export)
     p.add_argument('session'); p.add_argument('-o', '--out'); p.add_argument('--force', action='store_true')

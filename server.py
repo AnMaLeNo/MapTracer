@@ -17,9 +17,10 @@ l'avancement puis {anomalies, stats} ; POST /api/audit/<job>/stop l'interrompt.
 
 Validation de l'annotation d'un agent (tools/agent.py, page app/review.html) : GET /api/review liste les lots de cartes,
 GET /api/review/<lot> en donne un, GET /api/review/<lot>/img/<nom>.png une image de carte, POST /api/review/<lot>/<carte>
-{verdict, note, clicks} enregistre une réponse dans <dossier des lots>/<lot>.review.json. Le dossier des lots est
+{verdict, note, marks} enregistre une réponse (marks : marques typées posées sur l'image, voir clean_marks ; GET
+/api/marks?map=<id> les rend toutes, tous lots confondus) dans <dossier des lots>/<lot>.review.json. Le dossier des lots est
 data/agent/reviews, ou celui que désigne la variable MAPTRACER_REVIEWS. --host choisit l'adresse d'écoute (défaut 0.0.0.0)."""
-import argparse, http.server, importlib, importlib.util, json, os, subprocess, sys, threading, time
+import argparse, http.server, importlib, importlib.util, json, os, subprocess, sys, threading, time, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -272,8 +273,37 @@ def review_list():
     return out
 
 
+MARK_TYPES = {'culdesac': 2, 'continue': 2, 'carrefour': 1, 'manquante': None, 'hors': None, 'mur': 2, 'note': 1}   # type → nombre de points
+
+
+def clean_marks(marks):
+    """Marques posées par l'humain sur une carte, ramenées à leur forme : type, points (px carte), confiance, commentaire,
+    largeur du U (cul-de-sac), arêtes et segments du tracé de l'agent sélectionnés (hors galerie)."""
+    out = []
+    num = lambda v: round(float(v), 1)
+    for m in (marks or [])[:200]:
+        t = m.get('type')
+        if t not in MARK_TYPES:
+            continue
+        pts = [[num(x), num(y)] for x, y in (m.get('pts') or [])][:400]
+        if not pts or (MARK_TYPES[t] and len(pts) != MARK_TYPES[t]):
+            continue
+        c = {'id': str(m.get('id') or '')[:40], 'type': t, 'pts': pts,
+             'conf': m.get('conf') if m.get('conf') in ('sur', 'probable', 'doute') else 'sur', 'text': str(m.get('text') or '')[:2000]}
+        if t == 'culdesac':
+            c['w'] = max(1.0, min(80.0, num(m.get('w') or 6)))
+        if t == 'hors':
+            c['edges'] = [[int(a), int(b)] for a, b in (m.get('edges') or [])][:2000]
+            c['segs'] = [[num(v) for v in sg[:4]] for sg in (m.get('segs') or []) if len(sg) >= 4][:2000]
+            if not c['segs']:
+                continue
+        out.append(c)
+    return out
+
+
 def review_answer(batch, card_id, req):
-    """Enregistre la réponse de l'humain à une carte : verdict ok / ko / unsure (None pour l'effacer), note, clics (px carte)."""
+    """Enregistre la réponse de l'humain à une carte : verdict ok / ko / unsure (None : pas encore), remarque générale,
+    marques (clean_marks)."""
     p = review_path(batch)
     if p is None:
         return None
@@ -285,12 +315,27 @@ def review_answer(batch, card_id, req):
         v = req.get('verdict')
         c['verdict'] = v if v in ('ok', 'ko', 'unsure') else None
         c['note'] = str(req.get('note') or '')[:2000]
-        c['clicks'] = [[round(float(x), 1), round(float(y), 1)] for x, y in (req.get('clicks') or [])][:50]
+        c['marks'] = clean_marks(req.get('marks'))
         c['ts'] = time.strftime('%Y-%m-%dT%H:%M:%S')
         tmp = p + '.tmp'
         json.dump(d, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         os.replace(tmp, p)
     return {'ok': True, 'done': sum(1 for c in d['cards'] if c.get('verdict')), 'total': len(d['cards'])}
+
+
+def review_marks(map_id):
+    """Toutes les marques de l'humain sur une carte géographique, tous lots confondus : ce qu'il a déjà dit ailleurs
+    s'affiche sur les cartes suivantes."""
+    out = []
+    if os.path.isdir(REVIEW_DIR):
+        for f in sorted(os.listdir(REVIEW_DIR)):
+            if f.endswith('.review.json'):
+                d = json.load(open(os.path.join(REVIEW_DIR, f), encoding='utf-8'))
+                if map_id and d.get('map') != map_id:
+                    continue
+                for c in d['cards']:
+                    out += [m | {'batch': d['batch'], 'card': c['id']} for m in c.get('marks') or []]
+    return out
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -321,6 +366,9 @@ class H(http.server.SimpleHTTPRequestHandler):
             return self.reply(200, audit_view(job) if 'anomalies' in job else job_view(job))
         if path == '/api/review':
             return self.reply(200, {'batches': review_list()})
+        if path == '/api/marks':
+            q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            return self.reply(200, {'marks': review_marks((q.get('map') or [''])[0])})
         if path == '/':
             self.send_response(302); self.send_header('Location', '/app/review.html' if review_list() else '/app/')
             self.send_header('Content-Length', '0'); self.end_headers()
