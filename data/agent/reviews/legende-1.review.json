@@ -1,0 +1,761 @@
+{
+ "format": "maptracer-review/2",
+ "batch": "legende-1",
+ "session": "légende:nexus_alkhemia_2011",
+ "map": "nexus_alkhemia_2011",
+ "created": "2026-12-18T14:07:17",
+ "legend": "Le cadre pointillé montre un exemple du signe. « Tout est juste » : je lis bien ce signe et j'en fais ce qu'il faut. Sinon « À corriger », avec une remarque (outil Remarque, ou le champ de la carte) qui dit ce que c'est vraiment.",
+ "graph": {
+  "nodes": [],
+  "edges": []
+ },
+ "ref": null,
+ "cards": [
+  {
+   "id": 1,
+   "kind": "légende",
+   "entry": "galerie",
+   "bbox": [
+    4700.0,
+    3230.0,
+    4790.0,
+    3300.0
+   ],
+   "ctx": [
+    4590,
+    3120,
+    4900,
+    3410
+   ],
+   "img": "001.png",
+   "q": "Galerie — je lis : Un couloir : intérieur clair entre deux traits gris foncé. C'est le réseau de l'étage courant. Ce que j'en fais : Je la trace, au milieu des deux traits.",
+   "why": "signe 1/24 · je le tiens de : annotations existantes · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:15:52"
+  },
+  {
+   "id": 2,
+   "kind": "légende",
+   "entry": "carrefour",
+   "bbox": [
+    4510.0,
+    3190.0,
+    4600.0,
+    3260.0
+   ],
+   "ctx": [
+    4400,
+    3080,
+    4710,
+    3370
+   ],
+   "img": "002.png",
+   "q": "Carrefour — je lis : Deux galeries ou plus se rejoignent : leurs traits s'ouvrent l'un sur l'autre. Ce que j'en fais : Un seul point de carrefour, d'où partent toutes les branches.",
+   "why": "signe 2/24 · je le tiens de : annotations existantes · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:16:03"
+  },
+  {
+   "id": 3,
+   "kind": "légende",
+   "entry": "rond-point",
+   "bbox": [
+    3915.0,
+    2475.0,
+    3995.0,
+    2555.0
+   ],
+   "ctx": [
+    3805,
+    2365,
+    4105,
+    2665
+   ],
+   "img": "003.png",
+   "q": "Rond-point — je lis : Une galerie en anneau autour d'un pilier rond (le cercle noir épais), où arrivent plusieurs galeries. Ce que j'en fais : Je trace l'anneau, et un carrefour à chaque galerie qui y arrive. Ma question : L'anneau se trace-t-il bien comme une galerie circulaire, avec un carrefour par branche ?",
+   "why": "signe 3/24 · je le tiens de : marques d'Antoine (carte 1) · je suis : probable",
+   "verdict": "unsure",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:16:09"
+  },
+  {
+   "id": 4,
+   "kind": "légende",
+   "entry": "niche",
+   "bbox": [
+    3905.0,
+    2550.0,
+    3965.0,
+    2600.0
+   ],
+   "ctx": [
+    3795,
+    2440,
+    4075,
+    2710
+   ],
+   "img": "004.png",
+   "q": "Niche ou renfoncement — je lis : Un petit décrochement de quelques pixels dans le mur d'une galerie. Ce que j'en fais : Une petite galerie en cul-de-sac, tracée jusqu'au fond de la niche. Ma question : Toutes les niches, même les plus petites (2–3 px), ou seulement celles d'une certaine taille ?",
+   "why": "signe 4/24 · je le tiens de : marques d'Antoine (carte 1) · je suis : probable",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:16:53"
+  },
+  {
+   "id": 5,
+   "kind": "légende",
+   "entry": "etage-inferieur",
+   "bbox": [
+    3690.0,
+    2600.0,
+    3770.0,
+    2700.0
+   ],
+   "ctx": [
+    3580,
+    2490,
+    3880,
+    2810
+   ],
+   "img": "005.png",
+   "q": "Galerie de l'étage inférieur — je lis : Une galerie dessinée d'un contour bleu : elle passe à un niveau plus bas, sous le réseau principal. Ce que j'en fais : Pas tracée pour l'instant. Décidé par Antoine le 2026-12-18 : à annoter plus tard, comme un tracé distinct de l'étage courant ; pas prioritaire.",
+   "why": "signe 5/24, exemple 1/2 · je le tiens de : légende imprimée + Antoine · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:17:06"
+  },
+  {
+   "id": 6,
+   "kind": "légende",
+   "entry": "etage-inferieur",
+   "bbox": [
+    5820.0,
+    5870.0,
+    5920.0,
+    5950.0
+   ],
+   "ctx": [
+    5710,
+    5760,
+    6030,
+    6060
+   ],
+   "img": "006.png",
+   "q": "Galerie de l'étage inférieur — je lis : Une galerie dessinée d'un contour bleu : elle passe à un niveau plus bas, sous le réseau principal. Ce que j'en fais : Pas tracée pour l'instant. Décidé par Antoine le 2026-12-18 : à annoter plus tard, comme un tracé distinct de l'étage courant ; pas prioritaire.",
+   "why": "signe 5/24, exemple 2/2 · je le tiens de : légende imprimée + Antoine · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:17:35"
+  },
+  {
+   "id": 7,
+   "kind": "légende",
+   "entry": "lavis-bleu",
+   "bbox": [
+    3640.0,
+    2560.0,
+    3760.0,
+    2640.0
+   ],
+   "ctx": [
+    3530,
+    2450,
+    3870,
+    2750
+   ],
+   "img": "007.png",
+   "q": "Aplat bleu pâle — je lis : Une zone teintée de bleu pâle, sans contour foncé : je la lis comme l'emprise de l'étage inférieur (c'est là qu'est écrit « Galerie inf. basse »), pas comme de l'eau ni comme un mur. Ce que j'en fais : Je n'en tiens pas compte pour tracer l'étage courant : une galerie peut la traverser. Ma question : Que représente l'aplat bleu pâle : l'étage inférieur, de l'eau, autre chose ?",
+   "why": "signe 6/24 · je le tiens de : hypothèse · je suis : doute",
+   "verdict": "unsure",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:18:14"
+  },
+  {
+   "id": 8,
+   "kind": "légende",
+   "entry": "taches-bleues",
+   "bbox": [
+    4770.0,
+    3340.0,
+    4870.0,
+    3420.0
+   ],
+   "ctx": [
+    4660,
+    3230,
+    4980,
+    3530
+   ],
+   "img": "008.png",
+   "q": "Taches bleu pâle isolées — je lis : De petites taches bleu pâle semées entre les galeries, souvent sans lien entre elles. Je ne sais pas ce qu'elles représentent (vides de l'étage inférieur ? fontis ? eau ?). Ce que j'en fais : Je les ignore. Ma question : Que sont ces taches ? Faut-il en faire quelque chose ?",
+   "why": "signe 7/24 · je le tiens de : hypothèse · je suis : doute",
+   "verdict": "unsure",
+   "note": "je ne sais pas se que sont c'est tache",
+   "marks": [],
+   "ts": "2026-12-18T14:18:45"
+  },
+  {
+   "id": 9,
+   "kind": "légende",
+   "entry": "etage-superieur",
+   "bbox": [
+    5530.0,
+    5870.0,
+    5660.0,
+    5930.0
+   ],
+   "ctx": [
+    5420,
+    5760,
+    5770,
+    6040
+   ],
+   "img": "009.png",
+   "q": "Galerie de l'étage supérieur — je lis : Une galerie dessinée d'un double trait gris moyen, plus fin et plus pâle que l'étage courant. Ce que j'en fais : Pas tracée : même traitement que l'étage inférieur (un tracé distinct, plus tard). Ma question : Je n'en ai pas encore repéré sur la carte elle-même : où y en a-t-il, et comment la distinguer d'une galerie ordinaire aux traits un peu pâles ?",
+   "why": "signe 8/24 · je le tiens de : légende imprimée · je suis : probable",
+   "verdict": "ok",
+   "note": "en vrai je ne suis pas sur qu'il y est une diference entre \"Galerie de l'étage supérieur\" et \"Galerie\", je pense jus que il y  aunes 2 type de galerie : supérieur et inférieur.",
+   "marks": [],
+   "ts": "2026-12-18T14:19:42"
+  },
+  {
+   "id": 10,
+   "kind": "légende",
+   "entry": "puits-sans-echelons",
+   "bbox": [
+    5620.0,
+    5770.0,
+    5680.0,
+    5820.0
+   ],
+   "ctx": [
+    5510,
+    5660,
+    5790,
+    5930
+   ],
+   "img": "010.png",
+   "q": "Puits sans échelons — je lis : Double cercle noir. Ce que j'en fais : Pas un carrefour ni un obstacle : la galerie qui passe dessous ou à côté se trace normalement. Je ne note pas le puits. Ma question : Faut-il noter les puits (comme des points particuliers du réseau) ?",
+   "why": "signe 9/24, exemple 1/2 · je le tiens de : légende imprimée · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:19:45"
+  },
+  {
+   "id": 11,
+   "kind": "légende",
+   "entry": "puits-sans-echelons",
+   "bbox": [
+    3545.0,
+    2640.0,
+    3605.0,
+    2690.0
+   ],
+   "ctx": [
+    3435,
+    2530,
+    3715,
+    2800
+   ],
+   "img": "011.png",
+   "q": "Puits sans échelons — je lis : Double cercle noir. Ce que j'en fais : Pas un carrefour ni un obstacle : la galerie qui passe dessous ou à côté se trace normalement. Je ne note pas le puits.",
+   "why": "signe 9/24, exemple 2/2 · je le tiens de : légende imprimée · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:20:07"
+  },
+  {
+   "id": 12,
+   "kind": "légende",
+   "entry": "ancien-puits",
+   "bbox": [
+    5725.0,
+    5770.0,
+    5785.0,
+    5820.0
+   ],
+   "ctx": [
+    5615,
+    5660,
+    5895,
+    5930
+   ],
+   "img": "012.png",
+   "q": "Ancien puits — je lis : Cercle bleu clair. Ce que j'en fais : Comme les autres puits : ignoré pour le tracé.",
+   "why": "signe 10/24 · je le tiens de : légende imprimée · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:20:23"
+  },
+  {
+   "id": 13,
+   "kind": "légende",
+   "entry": "puits-a-echelons",
+   "bbox": [
+    5825.0,
+    5770.0,
+    5885.0,
+    5820.0
+   ],
+   "ctx": [
+    5715,
+    5660,
+    5995,
+    5930
+   ],
+   "img": "013.png",
+   "q": "Puits à échelons — je lis : Cercle noir épais à rayons, avec un petit cercle barré d'une croix au centre. Ce que j'en fais : Comme les autres puits : ignoré pour le tracé.",
+   "why": "signe 11/24 · je le tiens de : légende imprimée · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:20:26"
+  },
+  {
+   "id": 14,
+   "kind": "légende",
+   "entry": "passage-etages",
+   "bbox": [
+    5915.0,
+    5765.0,
+    5990.0,
+    5820.0
+   ],
+   "ctx": [
+    5805,
+    5655,
+    6100,
+    5930
+   ],
+   "img": "014.png",
+   "q": "Passage entre deux étages — je lis : Un carré barré d'une croix, ou un petit cercle barré d'une croix : un escalier ou un puits relie ici deux niveaux. Ce que j'en fais : La galerie se trace à travers le symbole, sans s'y arrêter. Le passage lui-même n'est pas noté. Ma question : La galerie continue-t-elle bien sous le carré barré, ou s'y arrête-t-elle ?",
+   "why": "signe 12/24, exemple 1/2 · je le tiens de : légende imprimée · je suis : probable",
+   "verdict": "ok",
+   "note": "je pense que du coup c'est de la que l'on peux passer d'un étage supérieur a inférieur",
+   "marks": [],
+   "ts": "2026-12-18T14:21:00"
+  },
+  {
+   "id": 15,
+   "kind": "légende",
+   "entry": "passage-etages",
+   "bbox": [
+    3800.0,
+    2520.0,
+    3860.0,
+    2580.0
+   ],
+   "ctx": [
+    3690,
+    2410,
+    3970,
+    2690
+   ],
+   "img": "015.png",
+   "q": "Passage entre deux étages — je lis : Un carré barré d'une croix, ou un petit cercle barré d'une croix : un escalier ou un puits relie ici deux niveaux. Ce que j'en fais : La galerie se trace à travers le symbole, sans s'y arrêter. Le passage lui-même n'est pas noté.",
+   "why": "signe 12/24, exemple 2/2 · je le tiens de : légende imprimée · je suis : probable",
+   "verdict": "ok",
+   "note": "en vrai on peux noter le passage, comme ca on est sur que fair la distinction entre une galerie inférieur qui passe sous une galerie supérieur ou si elle sont relier",
+   "marks": [],
+   "ts": "2026-12-18T14:22:06"
+  },
+  {
+   "id": 16,
+   "kind": "légende",
+   "entry": "escalier-service",
+   "bbox": [
+    5510.0,
+    5770.0,
+    5580.0,
+    5820.0
+   ],
+   "ctx": [
+    5400,
+    5660,
+    5690,
+    5930
+   ],
+   "img": "016.png",
+   "q": "Escalier de service — je lis : Une roue noire pleine à quatre quartiers. Ce que j'en fais : Ignoré pour le tracé.",
+   "why": "signe 13/24 · je le tiens de : légende imprimée · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:22:19"
+  },
+  {
+   "id": 17,
+   "kind": "légende",
+   "entry": "ossuaire",
+   "bbox": [
+    5710.0,
+    5850.0,
+    5800.0,
+    5920.0
+   ],
+   "ctx": [
+    5600,
+    5740,
+    5910,
+    6030
+   ],
+   "img": "017.png",
+   "q": "Ossuaire — je lis : Un crâne. Ce que j'en fais : Ignoré pour le tracé.",
+   "why": "signe 14/24 · je le tiens de : légende imprimée · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:22:36"
+  },
+  {
+   "id": 18,
+   "kind": "légende",
+   "entry": "plaque",
+   "bbox": [
+    4720.0,
+    3225.0,
+    4790.0,
+    3275.0
+   ],
+   "ctx": [
+    4610,
+    3115,
+    4900,
+    3385
+   ],
+   "img": "018.png",
+   "q": "Plaque indicative — je lis : Un petit tiret foncé posé sur le mur d'une galerie : l'emplacement d'une plaque gravée (nom de rue). Le texte de la plaque est l'étiquette écrite à côté. Ce que j'en fais : Ce n'est ni un mur ni une fermeture : la galerie continue. Je n'en tiens pas compte. Ma question : Je l'avais d'abord lu comme un passage fermé. Est-ce bien une simple plaque, sans effet sur le tracé ?",
+   "why": "signe 15/24, exemple 1/2 · je le tiens de : cartouche « Détail des plaques indicatives » de la carte · je suis : probable",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:22:56"
+  },
+  {
+   "id": 19,
+   "kind": "légende",
+   "entry": "plaque",
+   "bbox": [
+    5950.0,
+    200.0,
+    6110.0,
+    320.0
+   ],
+   "ctx": [
+    5840,
+    90,
+    6220,
+    430
+   ],
+   "img": "019.png",
+   "q": "Plaque indicative — je lis : Un petit tiret foncé posé sur le mur d'une galerie : l'emplacement d'une plaque gravée (nom de rue). Le texte de la plaque est l'étiquette écrite à côté. Ce que j'en fais : Ce n'est ni un mur ni une fermeture : la galerie continue. Je n'en tiens pas compte.",
+   "why": "signe 15/24, exemple 2/2 · je le tiens de : cartouche « Détail des plaques indicatives » de la carte · je suis : probable",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:23:24"
+  },
+  {
+   "id": 20,
+   "kind": "légende",
+   "entry": "etiquette",
+   "bbox": [
+    3740.0,
+    2490.0,
+    3840.0,
+    2560.0
+   ],
+   "ctx": [
+    3630,
+    2380,
+    3950,
+    2670
+   ],
+   "img": "020.png",
+   "q": "Étiquette et trait de rappel — je lis : Un texte (le nom gravé sur une plaque, ou un nom de lieu) relié par un trait noir courbe, parfois fléché, à l'endroit qu'il désigne. Ce que j'en fais : Ni le texte ni le trait ne sont des murs. Une galerie qui passe sous une étiquette continue de l'autre côté. Erreur déjà commise : j'ai suivi un trait de rappel comme une galerie, à côté de « escalier ».",
+   "why": "signe 16/24 · je le tiens de : remarque d'Antoine (carte 1) · je suis : sûr",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:24:17"
+  },
+  {
+   "id": 21,
+   "kind": "légende",
+   "entry": "rectangle-bleu",
+   "bbox": [
+    3905.0,
+    2505.0,
+    3965.0,
+    2545.0
+   ],
+   "ctx": [
+    3795,
+    2395,
+    4075,
+    2655
+   ],
+   "img": "021.png",
+   "q": "Gros rectangle bleu foncé — je lis : Un rectangle épais, bleu foncé cerné de noir, plus gros qu'une plaque, souvent en travers de l'entrée d'une galerie. Hypothèse : un passage fermé (mur, comblement). Ce que j'en fais : Je mets un cul-de-sac devant et je ne traverse pas. Fondé sur une seule marque d'Antoine (cul-de-sac en 3918,2528) : fragile. Ma question : Est-ce une fermeture ? Ou une plaque dessinée plus gros, et la galerie s'arrêtait là pour une autre raison ?",
+   "why": "signe 17/24 · je le tiens de : hypothèse, d'après une marque d'Antoine · je suis : doute",
+   "verdict": "ok",
+   "note": "je pense que c'est \"un passage fermé (mur, comblement)\" mais je ne suis pas sur, je pense que ce n'est pas une plaque car pouvait les place sons plus petit et la composition de couleur pas la meme et souvent elle sont annoter d'un texte",
+   "marks": [],
+   "ts": "2026-12-18T14:26:14"
+  },
+  {
+   "id": 22,
+   "kind": "légende",
+   "entry": "hachures",
+   "bbox": [
+    3600.0,
+    2520.0,
+    3680.0,
+    2580.0
+   ],
+   "ctx": [
+    3490,
+    2410,
+    3790,
+    2690
+   ],
+   "img": "022.png",
+   "q": "Quadrillage — je lis : Un remplissage en grille fine : je le lis comme une masse (remblai, zone non circulable), pas comme un ensemble de petits couloirs. Ce que j'en fais : Je ne trace jamais dedans. Une galerie qui le traverse est bordée de traits foncés continus. Ma question : Que représente le quadrillage ?",
+   "why": "signe 18/24 · je le tiens de : hypothèse · je suis : probable",
+   "verdict": "ok",
+   "note": "je ne sais pas se que c'est, peut aitre que ca représente a battement qui se trouve a la surface...",
+   "marks": [],
+   "ts": "2026-12-18T14:26:58"
+  },
+  {
+   "id": 23,
+   "kind": "légende",
+   "entry": "masse",
+   "bbox": [
+    6090.0,
+    5700.0,
+    6200.0,
+    5800.0
+   ],
+   "ctx": [
+    5980,
+    5590,
+    6307,
+    5910
+   ],
+   "img": "023.png",
+   "q": "Semis de points — je lis : Des points noirs semés : la masse calcaire non exploitée, d'après la légende (« les délimitations des masses calcaires et des fronts de taille sont purement indicatives »). Ce que j'en fais : Je ne trace pas dedans.",
+   "why": "signe 19/24 · je le tiens de : légende imprimée · je suis : probable",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:27:14"
+  },
+  {
+   "id": 24,
+   "kind": "légende",
+   "entry": "front-de-taille",
+   "bbox": [
+    5990.0,
+    5800.0,
+    6100.0,
+    5900.0
+   ],
+   "ctx": [
+    5880,
+    5690,
+    6210,
+    6010
+   ],
+   "img": "024.png",
+   "q": "Gros trait noir sinueux — je lis : La limite d'une masse calcaire ou un front de taille : le bord de la carrière. Ce que j'en fais : Ce n'est pas un mur de galerie : je ne le suis pas.",
+   "why": "signe 20/24 · je le tiens de : légende imprimée · je suis : probable",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T14:27:16"
+  },
+  {
+   "id": 25,
+   "kind": "légende",
+   "entry": "surface",
+   "bbox": [
+    4830.0,
+    3380.0,
+    4930.0,
+    3460.0
+   ],
+   "ctx": [
+    4720,
+    3270,
+    5040,
+    3570
+   ],
+   "img": "025.png",
+   "q": "Lignes gris pâle — je lis : Le plan de la surface (rues, îlots, bâtiments), en filigrane. Ce que j'en fais : Ignoré : ce ne sont pas des murs. Le moteur d'accrochage ne les voit pas (trop pâles).",
+   "why": "signe 21/24 · je le tiens de : annotations existantes · je suis : sûr",
+   "verdict": "unsure",
+   "note": "je ne suis pas sur d'avoir compris de quoi tu parle.",
+   "marks": [
+    {
+     "id": "mmxt0xva95tx",
+     "type": "manquante",
+     "pts": [
+      [
+       4882.0,
+       3376.8
+      ],
+      [
+       4866.3,
+       3405.1
+      ],
+      [
+       4862.1,
+       3420.7
+      ],
+      [
+       4859.6,
+       3440.0
+      ],
+      [
+       4851.5,
+       3439.6
+      ],
+      [
+       4848.6,
+       3448.4
+      ],
+      [
+       4844.2,
+       3461.0
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt0y1el2bp",
+     "type": "manquante",
+     "pts": [
+      [
+       4852.1,
+       3407.8
+      ],
+      [
+       4856.1,
+       3401.6
+      ],
+      [
+       4865.4,
+       3405.2
+      ]
+     ],
+     "conf": "sur",
+     "text": ""
+    },
+    {
+     "id": "mmxt0y6m210g",
+     "type": "culdesac",
+     "pts": [
+      [
+       4851.6,
+       3409.8
+      ],
+      [
+       4852.5,
+       3408.1
+      ]
+     ],
+     "conf": "sur",
+     "text": "",
+     "w": 3.0
+    }
+   ],
+   "ts": "2026-12-18T14:29:27"
+  },
+  {
+   "id": 26,
+   "kind": "légende",
+   "entry": "epis",
+   "bbox": [
+    3885.0,
+    2585.0,
+    3935.0,
+    2640.0
+   ],
+   "ctx": [
+    3775,
+    2475,
+    4045,
+    2750
+   ],
+   "img": "026.png",
+   "q": "Petits traits bleu clair en épi — je lis : De courts traits bleu clair en arête de poisson, le long d'une galerie de l'étage inférieur, là où elle passe sous le réseau principal. Je ne sais pas ce qu'ils signifient (escalier ? pente ? eau qui ruisselle ?). Ce que j'en fais : Je les ignore. Ma question : Que signifient ces épis ?",
+   "why": "signe 22/24 · je le tiens de : hypothèse · je suis : doute",
+   "verdict": "ko",
+   "note": "en fait ca veux dire que c'est inonder, que il ya de l'eau, mais souvent on peux quand meme marcher.",
+   "marks": [],
+   "ts": "2026-12-18T14:30:09"
+  },
+  {
+   "id": 27,
+   "kind": "légende",
+   "entry": "gros-points",
+   "bbox": [
+    5230.0,
+    5740.0,
+    5330.0,
+    5820.0
+   ],
+   "ctx": [
+    5120,
+    5630,
+    5440,
+    5930
+   ],
+   "img": "027.png",
+   "q": "Galerie bordée de gros points noirs — je lis : Une galerie dont les murs portent de gros points ou tirets noirs réguliers (Dédale de Montsouris), avec la mention « bas ». Hypothèse : une galerie basse, où l'on ne tient pas debout. Ce que j'en fais : Je la tracerais comme une galerie ordinaire. Ma question : Que signifient les gros points le long des murs ? Est-ce une galerie comme les autres pour le tracé ?",
+   "why": "signe 23/24 · je le tiens de : hypothèse · je suis : doute",
+   "verdict": "ko",
+   "note": "le gros masse noir en plein milieux de la galerie en fait c'est juste des pilier, des renforcement, des truc comme ca.",
+   "marks": [],
+   "ts": "2026-12-18T14:30:54"
+  },
+  {
+   "id": 28,
+   "kind": "légende",
+   "entry": "encart",
+   "bbox": [
+    600.0,
+    480.0,
+    900.0,
+    700.0
+   ],
+   "ctx": [
+    490,
+    370,
+    1010,
+    810
+   ],
+   "img": "028.png",
+   "q": "Encart d'agrandissement — je lis : Un morceau du réseau redessiné en plus grand dans une marge de la carte (Le Bunker, La Salle Z, Le Cellier…), à une autre échelle et hors de sa position réelle. Ce que j'en fais : Je ne le trace pas avec le reste : ce n'est pas à sa place sur la carte. Utile seulement comme carte à part. Ma question : Faut-il annoter les encarts (comme des cartes séparées) ou les laisser de côté ?",
+   "why": "signe 24/24 · je le tiens de : hypothèse · je suis : probable",
+   "verdict": "ok",
+   "note": "on peux les laisser de côter dans un premier temps, on pourra les annoter séparément plus tard",
+   "marks": [],
+   "ts": "2026-12-18T14:31:53"
+  }
+ ]
+}

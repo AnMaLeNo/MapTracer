@@ -156,20 +156,25 @@ $A legend --sheet out/agent/legende.png     # une planche d'images, à lire d'un
 $A legend --cards legende-1                 # un lot de cartes à valider, une par exemple
 ```
 
-État au 2026-12-18 (24 signes, lot `legende-1` en attente) :
+État au 2026-12-18, après la validation du lot `legende-1` par Antoine (23 signes : 18 sûrs, 3 probables, 2 en doute) :
 
-- **acquis** : galerie, carrefour, puits et symboles de la légende imprimée, étiquette et son trait de rappel (un trait
-  noir courbe qui part d'un texte n'est pas un mur : l'agent en a suivi un sur 50 px à côté de « escalier »), lignes
-  gris pâle de la surface ;
-- **décidé par Antoine** : un contour bleu est une galerie de l'étage inférieur (y compris en (3874,2594) et
-  (4020,2619), que l'agent avait pris pour du lavis). Il faudra les annoter, comme un tracé **distinct** de l'étage
-  courant ; ce n'est pas prioritaire et demandera sans doute un traitement à part. Une niche est une petite galerie en
-  cul-de-sac ;
-- **corrigé en relisant la carte** : le petit tiret foncé sur un mur est une **plaque indicative** (cartouche « Détail
-  des plaques indicatives », en haut à droite de la carte), pas une fermeture. L'agent avait conclu trop vite, d'un
-  seul cul-de-sac posé par Antoine en (3918,2528), que « le tiret ferme le passage » ;
-- **hypothèses à confirmer** : le gros rectangle bleu foncé en travers d'une galerie (fermeture ?), l'aplat et les
-  taches bleu pâle, le quadrillage, les épis bleu clair, les galeries bordées de gros points noirs, les encarts.
+- **il n'y a que deux étages** (Antoine, sans en être tout à fait sûr) : la galerie ordinaire *est* l'« étage supérieur »
+  de la légende imprimée ; le contour bleu est l'étage inférieur, à annoter plus tard comme un tracé **distinct**, pas
+  prioritaire ;
+- **le passage entre deux étages** (carré ou cercle barré d'une croix) est à **noter** quand on annotera l'étage
+  inférieur : c'est lui qui distingue une galerie inférieure qui passe sous une autre d'une galerie qui lui est reliée ;
+- **le petit tiret foncé sur un mur est une plaque indicative**, sans effet sur le tracé ; **le gros rectangle bleu
+  foncé en travers d'une galerie est probablement un passage fermé** (Antoine le pense sans en être sûr : plus gros
+  qu'une plaque, autre couleur, sans texte) : cul-de-sac devant ;
+- **les petits traits bleu clair en épi = galerie inondée** (on y marche souvent quand même) : elle se trace ;
+- **les masses noires dans une galerie = des piliers**, pas des murs : la galerie se trace en passant à côté ;
+- **un trait noir courbe qui part d'un texte** est un trait de rappel, pas un mur (l'agent en a suivi un sur 50 px à
+  côté de « escalier ») ; une niche est une petite galerie en cul-de-sac ;
+- **les encarts d'agrandissement** sont laissés de côté, à annoter séparément plus tard ;
+- **inconnu d'Antoine aussi** : le quadrillage (peut-être des bâtiments en surface), l'aplat et les taches bleu pâle.
+  On ne trace pas dedans, c'est tout ce qu'il faut savoir pour l'instant ;
+- **reposé dans le lot `legende-2`** : les traits gris très pâles du fond (mal expliqués la première fois, avec un
+  exemple qui contenait des galeries) et la façon de tracer un rond-point.
 
 Les marques d'Antoine sont approximatives, pas au pixel (il l'a précisé) : c'est prévu, `marks` juge avec de la marge
 et le moteur d'accrochage recentre. Lui demander plus de précision seulement si une marque est ambiguë entre deux
