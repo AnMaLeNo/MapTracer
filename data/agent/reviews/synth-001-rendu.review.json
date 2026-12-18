@@ -1,0 +1,3970 @@
+{
+ "format": "maptracer-review/2",
+ "batch": "synth-001-rendu",
+ "session": "synth:synth-001",
+ "map": "synth-001",
+ "legend": "magenta = la vérité du programme (ce qu'il a voulu dessiner) · cercle orange = carrefour · carré rouge = cul-de-sac · cercle bleu clair = galerie qui sort de la carte",
+ "graph": {
+  "nodes": [
+   {
+    "id": 3,
+    "x": 535.41,
+    "y": 196.54,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 4,
+    "x": 478.77,
+    "y": 222.98,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 8,
+    "x": 639.69,
+    "y": 298.02,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 11,
+    "x": 358.61,
+    "y": 669.07,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 18,
+    "x": 1114.34,
+    "y": 954.82,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 19,
+    "x": 1214.19,
+    "y": 1016.97,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 25,
+    "x": 923.91,
+    "y": 316.16,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 26,
+    "x": 867.19,
+    "y": 404.11,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 27,
+    "x": 768.06,
+    "y": 557.78,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 28,
+    "x": 718.73,
+    "y": 634.26,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 29,
+    "x": 611.59,
+    "y": 800.38,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 30,
+    "x": 546.69,
+    "y": 900.99,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 31,
+    "x": 460.17,
+    "y": 1035.14,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 37,
+    "x": 611.38,
+    "y": 585.72,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 38,
+    "x": 1088.24,
+    "y": 801.34,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 39,
+    "x": 1194.12,
+    "y": 849.21,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 40,
+    "x": 1269.14,
+    "y": 883.13,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 43,
+    "x": 1357.61,
+    "y": 632.81,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 44,
+    "x": 1056.53,
+    "y": 1031.34,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 52,
+    "x": 508.1,
+    "y": 236.65,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 57,
+    "x": 1306.4,
+    "y": 1030.09,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 68,
+    "x": 477.0,
+    "y": 415.81,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 70,
+    "x": 800.1,
+    "y": 573.41,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 72,
+    "x": 1440.26,
+    "y": 671.35,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 73,
+    "x": 1229.48,
+    "y": 993.59,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 76,
+    "x": 1072.99,
+    "y": 577.63,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 77,
+    "x": 1094.01,
+    "y": 587.22,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 83,
+    "x": 1177.2,
+    "y": 425.26,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 84,
+    "x": 1113.2,
+    "y": 518.83,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 89,
+    "x": 876.65,
+    "y": 295.81,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 90,
+    "x": 1203.92,
+    "y": 436.78,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 92,
+    "x": 767.92,
+    "y": 357.82,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 93,
+    "x": 1238.33,
+    "y": 577.19,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 97,
+    "x": 1192.42,
+    "y": 976.0,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 103,
+    "x": 783.89,
+    "y": 334.57,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 104,
+    "x": 599.89,
+    "y": 602.44,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 105,
+    "x": 542.42,
+    "y": 426.43,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 106,
+    "x": 518.87,
+    "y": 457.52,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 107,
+    "x": 513.12,
+    "y": 433.43,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 108,
+    "x": 548.17,
+    "y": 450.52,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 109,
+    "x": 511.14,
+    "y": 441.98,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 110,
+    "x": 515.7,
+    "y": 429.44,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 111,
+    "x": 520.89,
+    "y": 425.09,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 112,
+    "x": 527.26,
+    "y": 422.77,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 113,
+    "x": 534.03,
+    "y": 422.77,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 114,
+    "x": 545.58,
+    "y": 429.44,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 115,
+    "x": 548.97,
+    "y": 435.31,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 116,
+    "x": 550.14,
+    "y": 441.98,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 117,
+    "x": 545.58,
+    "y": 454.51,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 118,
+    "x": 540.39,
+    "y": 458.86,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 119,
+    "x": 534.03,
+    "y": 461.18,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 120,
+    "x": 527.26,
+    "y": 461.18,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 121,
+    "x": 515.7,
+    "y": 454.51,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 122,
+    "x": 512.32,
+    "y": 448.65,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 123,
+    "x": 647.55,
+    "y": 499.0,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 124,
+    "x": 682.6,
+    "y": 516.1,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 125,
+    "x": 676.12,
+    "y": 491.47,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 126,
+    "x": 654.04,
+    "y": 523.62,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 127,
+    "x": 645.58,
+    "y": 507.55,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 128,
+    "x": 650.14,
+    "y": 495.01,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 129,
+    "x": 655.33,
+    "y": 490.66,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 130,
+    "x": 661.69,
+    "y": 488.34,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 131,
+    "x": 668.46,
+    "y": 488.34,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 132,
+    "x": 680.01,
+    "y": 495.01,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 133,
+    "x": 683.4,
+    "y": 500.88,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 134,
+    "x": 684.58,
+    "y": 507.55,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 135,
+    "x": 680.01,
+    "y": 520.08,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 136,
+    "x": 674.83,
+    "y": 524.44,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 137,
+    "x": 668.46,
+    "y": 526.75,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 138,
+    "x": 661.69,
+    "y": 526.75,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 139,
+    "x": 650.14,
+    "y": 520.08,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 140,
+    "x": 646.75,
+    "y": 514.22,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 141,
+    "x": 811.41,
+    "y": 378.1,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 142,
+    "x": 806.88,
+    "y": 375.98,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 145,
+    "x": 715.05,
+    "y": 198.54,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 146,
+    "x": 712.03,
+    "y": 202.52,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 156,
+    "x": 565.82,
+    "y": 180.47,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 157,
+    "x": 507.61,
+    "y": 210.87,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 164,
+    "x": 337.12,
+    "y": 695.34,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 165,
+    "x": 316.62,
+    "y": 722.36,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 166,
+    "x": 297.04,
+    "y": 750.09,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 174,
+    "x": 1138.13,
+    "y": 972.23,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 175,
+    "x": 1164.29,
+    "y": 985.85,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 176,
+    "x": 1189.0,
+    "y": 1001.8,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 177,
+    "x": 1237.81,
+    "y": 1032.43,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 178,
+    "x": 1262.74,
+    "y": 1045.81,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 187,
+    "x": 1005.33,
+    "y": 191.07,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 188,
+    "x": 985.01,
+    "y": 222.37,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 189,
+    "x": 964.89,
+    "y": 253.79,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 190,
+    "x": 944.35,
+    "y": 284.94,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 191,
+    "x": 904.54,
+    "y": 345.18,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 192,
+    "x": 887.89,
+    "y": 375.95,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 193,
+    "x": 847.68,
+    "y": 435.04,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 194,
+    "x": 826.96,
+    "y": 465.21,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 195,
+    "x": 806.3,
+    "y": 495.4,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 196,
+    "x": 788.22,
+    "y": 527.26,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 197,
+    "x": 751.49,
+    "y": 583.19,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 198,
+    "x": 735.37,
+    "y": 608.89,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 199,
+    "x": 594.32,
+    "y": 824.86,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 200,
+    "x": 579.9,
+    "y": 851.18,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 201,
+    "x": 563.32,
+    "y": 876.1,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 202,
+    "x": 528.49,
+    "y": 927.24,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 203,
+    "x": 511.97,
+    "y": 954.58,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 204,
+    "x": 496.4,
+    "y": 982.53,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 205,
+    "x": 477.0,
+    "y": 1008.0,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 215,
+    "x": 498.22,
+    "y": 534.98,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 216,
+    "x": 526.44,
+    "y": 547.82,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 217,
+    "x": 554.97,
+    "y": 559.97,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 218,
+    "x": 583.55,
+    "y": 572.02,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 219,
+    "x": 691.9,
+    "y": 622.12,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 220,
+    "x": 664.72,
+    "y": 610.74,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 221,
+    "x": 638.07,
+    "y": 598.18,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 222,
+    "x": 753.03,
+    "y": 647.89,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 223,
+    "x": 785.99,
+    "y": 664.48,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 224,
+    "x": 819.31,
+    "y": 680.28,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 225,
+    "x": 853.52,
+    "y": 694.09,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 226,
+    "x": 886.37,
+    "y": 710.91,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 227,
+    "x": 920.05,
+    "y": 725.92,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 228,
+    "x": 953.7,
+    "y": 740.96,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 229,
+    "x": 986.89,
+    "y": 757.04,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 231,
+    "x": 1054.4,
+    "y": 786.68,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 232,
+    "x": 1114.91,
+    "y": 812.86,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 233,
+    "x": 1140.49,
+    "y": 826.8,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 234,
+    "x": 1167.5,
+    "y": 837.58,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 235,
+    "x": 1218.66,
+    "y": 861.55,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 236,
+    "x": 1245.21,
+    "y": 869.45,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 240,
+    "x": 1516.22,
+    "y": 423.62,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 241,
+    "x": 1493.38,
+    "y": 453.37,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 242,
+    "x": 1471.01,
+    "y": 483.46,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 243,
+    "x": 1448.86,
+    "y": 513.74,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 244,
+    "x": 1424.82,
+    "y": 542.58,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 245,
+    "x": 1403.2,
+    "y": 573.25,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 246,
+    "x": 1379.84,
+    "y": 602.6,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 247,
+    "x": 1134.47,
+    "y": 928.56,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 248,
+    "x": 1155.85,
+    "y": 903.24,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 249,
+    "x": 1173.05,
+    "y": 874.77,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 250,
+    "x": 1094.8,
+    "y": 980.12,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 251,
+    "x": 1075.47,
+    "y": 1005.59,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 316,
+    "x": 1340.93,
+    "y": 222.49,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 317,
+    "x": 1374.54,
+    "y": 240.03,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 324,
+    "x": 1420.93,
+    "y": 700.53,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 325,
+    "x": 1401.67,
+    "y": 729.77,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 326,
+    "x": 1382.8,
+    "y": 759.25,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 327,
+    "x": 1364.59,
+    "y": 789.17,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 328,
+    "x": 1344.65,
+    "y": 817.95,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 329,
+    "x": 1324.65,
+    "y": 846.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 330,
+    "x": 1305.46,
+    "y": 875.98,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 331,
+    "x": 1287.47,
+    "y": 906.03,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 332,
+    "x": 1269.64,
+    "y": 936.2,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 333,
+    "x": 1247.54,
+    "y": 963.57,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 356,
+    "x": 294.21,
+    "y": 864.98,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 357,
+    "x": 320.75,
+    "y": 886.55,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 358,
+    "x": 341.38,
+    "y": 913.83,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 359,
+    "x": 366.03,
+    "y": 937.24,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 360,
+    "x": 390.82,
+    "y": 960.5,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 361,
+    "x": 413.25,
+    "y": 986.04,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 362,
+    "x": 437.5,
+    "y": 1009.83,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 363,
+    "x": 1154.5,
+    "y": 455.52,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 364,
+    "x": 1135.57,
+    "y": 488.35,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 365,
+    "x": 1092.96,
+    "y": 548.14,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 376,
+    "x": 389.84,
+    "y": 686.24,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 377,
+    "x": 422.13,
+    "y": 701.38,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 378,
+    "x": 453.12,
+    "y": 719.0,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 379,
+    "x": 485.11,
+    "y": 734.72,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 380,
+    "x": 517.32,
+    "y": 749.99,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 381,
+    "x": 548.63,
+    "y": 767.01,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 382,
+    "x": 580.01,
+    "y": 783.88,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 394,
+    "x": 899.84,
+    "y": 307.02,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 395,
+    "x": 955.5,
+    "y": 329.97,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 396,
+    "x": 987.45,
+    "y": 342.92,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 397,
+    "x": 1019.46,
+    "y": 355.77,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 398,
+    "x": 1050.64,
+    "y": 370.52,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 399,
+    "x": 1081.45,
+    "y": 386.12,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 400,
+    "x": 1113.91,
+    "y": 397.91,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 401,
+    "x": 1145.75,
+    "y": 411.14,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 405,
+    "x": 606.5,
+    "y": 283.31,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 406,
+    "x": 573.52,
+    "y": 268.13,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 407,
+    "x": 539.73,
+    "y": 254.71,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 408,
+    "x": 671.46,
+    "y": 313.58,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 409,
+    "x": 704.08,
+    "y": 327.33,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 410,
+    "x": 735.92,
+    "y": 342.75,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 411,
+    "x": 897.51,
+    "y": 419.35,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 412,
+    "x": 928.12,
+    "y": 434.01,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 413,
+    "x": 960.38,
+    "y": 445.12,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 414,
+    "x": 990.58,
+    "y": 460.64,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 415,
+    "x": 1020.76,
+    "y": 476.22,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 416,
+    "x": 1051.26,
+    "y": 491.09,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 417,
+    "x": 1082.47,
+    "y": 504.45,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 418,
+    "x": 1144.63,
+    "y": 533.1,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 419,
+    "x": 1175.29,
+    "y": 549.03,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 420,
+    "x": 1206.71,
+    "y": 563.33,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 421,
+    "x": 1327.77,
+    "y": 618.95,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 422,
+    "x": 1298.19,
+    "y": 604.52,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 423,
+    "x": 1268.1,
+    "y": 591.19,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 424,
+    "x": 1384.5,
+    "y": 647.06,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 425,
+    "x": 1412.89,
+    "y": 658.1,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 428,
+    "x": 1381.63,
+    "y": 361.48,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 429,
+    "x": 1362.19,
+    "y": 392.99,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 430,
+    "x": 1341.7,
+    "y": 423.79,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 431,
+    "x": 1320.55,
+    "y": 454.15,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 432,
+    "x": 1300.23,
+    "y": 485.07,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 433,
+    "x": 1280.7,
+    "y": 516.51,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 434,
+    "x": 1257.61,
+    "y": 545.57,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 435,
+    "x": 1106.81,
+    "y": 773.19,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 436,
+    "x": 1125.04,
+    "y": 744.81,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 437,
+    "x": 1145.48,
+    "y": 717.92,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 438,
+    "x": 1162.51,
+    "y": 688.74,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 439,
+    "x": 1183.33,
+    "y": 662.1,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 440,
+    "x": 1199.37,
+    "y": 632.26,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 441,
+    "x": 1218.35,
+    "y": 604.38,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 442,
+    "x": 1067.21,
+    "y": 831.4,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 443,
+    "x": 1049.53,
+    "y": 863.72,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 448,
+    "x": 1279.22,
+    "y": 1021.17,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 449,
+    "x": 1255.11,
+    "y": 1005.78,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 453,
+    "x": 310.97,
+    "y": 791.54,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 454,
+    "x": 344.24,
+    "y": 808.06,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 455,
+    "x": 378.72,
+    "y": 821.93,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 456,
+    "x": 411.15,
+    "y": 840.28,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 457,
+    "x": 445.27,
+    "y": 854.96,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 458,
+    "x": 479.77,
+    "y": 868.78,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 459,
+    "x": 512.08,
+    "y": 887.41,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 460,
+    "x": 578.75,
+    "y": 916.27,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 461,
+    "x": 611.53,
+    "y": 929.96,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 462,
+    "x": 643.44,
+    "y": 945.54,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 463,
+    "x": 676.01,
+    "y": 959.7,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 464,
+    "x": 707.4,
+    "y": 976.43,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 473,
+    "x": 621.25,
+    "y": 324.47,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 474,
+    "x": 601.12,
+    "y": 349.64,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 475,
+    "x": 582.89,
+    "y": 376.25,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 476,
+    "x": 562.29,
+    "y": 401.07,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 477,
+    "x": 487.24,
+    "y": 501.06,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 478,
+    "x": 502.36,
+    "y": 478.77,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 479,
+    "x": 581.58,
+    "y": 466.1,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 480,
+    "x": 614.72,
+    "y": 482.22,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 481,
+    "x": 739.39,
+    "y": 544.26,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 482,
+    "x": 711.63,
+    "y": 528.88,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 483,
+    "x": 750.54,
+    "y": 385.22,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 484,
+    "x": 731.79,
+    "y": 411.69,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 485,
+    "x": 712.3,
+    "y": 437.64,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 486,
+    "x": 694.56,
+    "y": 464.8,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 487,
+    "x": 630.79,
+    "y": 553.36,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 488,
+    "x": 838.16,
+    "y": 393.54,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 495,
+    "x": 736.07,
+    "y": 172.67,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 496,
+    "x": 656.13,
+    "y": 272.9,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 497,
+    "x": 677.37,
+    "y": 251.42,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 498,
+    "x": 693.18,
+    "y": 225.81,
+    "kind": "normal",
+    "open": false
+   },
+   {
+    "id": 500,
+    "x": 331.92,
+    "y": 801.95,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 501,
+    "x": 328.45,
+    "y": 808.94,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 506,
+    "x": 591.7,
+    "y": 921.68,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 507,
+    "x": 594.5,
+    "y": 914.97,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 518,
+    "x": 1479.79,
+    "y": 471.65,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 519,
+    "x": 1484.81,
+    "y": 475.38,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 520,
+    "x": 1240.64,
+    "y": 975.04,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 521,
+    "x": 1234.9,
+    "y": 971.59,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 522,
+    "x": 1060.89,
+    "y": 842.95,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 523,
+    "x": 1065.95,
+    "y": 845.71,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 524,
+    "x": 1086.96,
+    "y": 557.0,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 525,
+    "x": 1081.04,
+    "y": 553.0,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 532,
+    "x": 869.64,
+    "y": 702.34,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 533,
+    "x": 873.22,
+    "y": 695.35,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 534,
+    "x": 1098.62,
+    "y": 785.61,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 535,
+    "x": 1103.52,
+    "y": 788.85,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 536,
+    "x": 1375.3,
+    "y": 771.57,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 537,
+    "x": 1368.29,
+    "y": 767.3,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 542,
+    "x": 1105.18,
+    "y": 966.68,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 543,
+    "x": 1098.77,
+    "y": 961.73,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 544,
+    "x": 1368.38,
+    "y": 382.96,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 545,
+    "x": 1375.07,
+    "y": 387.09,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 550,
+    "x": 1319.24,
+    "y": 1037.0,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 551,
+    "x": 1316.21,
+    "y": 1042.63,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 552,
+    "x": 617.44,
+    "y": 575.61,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 553,
+    "x": 622.85,
+    "y": 578.86,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 554,
+    "x": 1163.84,
+    "y": 890.0,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 555,
+    "x": 1158.48,
+    "y": 886.76,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 558,
+    "x": 1129.95,
+    "y": 404.57,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 559,
+    "x": 1127.53,
+    "y": 410.4,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 564,
+    "x": 938.5,
+    "y": 734.17,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 565,
+    "x": 941.65,
+    "y": 727.12,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 566,
+    "x": 1006.06,
+    "y": 350.39,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 567,
+    "x": 1008.18,
+    "y": 345.13,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 570,
+    "x": 637.07,
+    "y": 545.32,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 571,
+    "x": 642.15,
+    "y": 549.29,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 574,
+    "x": 486.15,
+    "y": 529.34,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 575,
+    "x": 488.59,
+    "y": 524.12,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 576,
+    "x": 428.65,
+    "y": 1001.16,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 577,
+    "x": 433.69,
+    "y": 996.02,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 578,
+    "x": 490.18,
+    "y": 874.78,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 579,
+    "x": 493.68,
+    "y": 868.71,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 582,
+    "x": 744.62,
+    "y": 393.59,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 583,
+    "x": 738.12,
+    "y": 388.98,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 584,
+    "x": 1418.21,
+    "y": 551.96,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 585,
+    "x": 1423.39,
+    "y": 555.62,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 586,
+    "x": 1212.6,
+    "y": 612.82,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 587,
+    "x": 1217.82,
+    "y": 616.37,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 588,
+    "x": 630.34,
+    "y": 311.43,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 589,
+    "x": 635.15,
+    "y": 314.78,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 596,
+    "x": 543.54,
+    "y": 184.21,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 597,
+    "x": 538.04,
+    "y": 180.59,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 600,
+    "x": 600.25,
+    "y": 475.18,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 601,
+    "x": 602.78,
+    "y": 469.98,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 608,
+    "x": 1103.61,
+    "y": 394.16,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 609,
+    "x": 1100.81,
+    "y": 401.87,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 610,
+    "x": 425.1,
+    "y": 846.29,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 611,
+    "x": 427.34,
+    "y": 841.08,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 612,
+    "x": 1148.52,
+    "y": 465.89,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 613,
+    "x": 1153.85,
+    "y": 468.96,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 620,
+    "x": 1291.7,
+    "y": 498.81,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 621,
+    "x": 1297.95,
+    "y": 502.69,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 628,
+    "x": 1312.32,
+    "y": 865.52,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 629,
+    "x": 1307.42,
+    "y": 862.31,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 630,
+    "x": 535.06,
+    "y": 896.43,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 631,
+    "x": 537.8,
+    "y": 889.45,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 634,
+    "x": 515.02,
+    "y": 226.49,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 635,
+    "x": 520.5,
+    "y": 230.23,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 636,
+    "x": 1073.49,
+    "y": 822.42,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 637,
+    "x": 1079.13,
+    "y": 826.36,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 640,
+    "x": 1355.4,
+    "y": 802.43,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 641,
+    "x": 1350.75,
+    "y": 799.2,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 642,
+    "x": 1162.86,
+    "y": 444.37,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 643,
+    "x": 1169.21,
+    "y": 449.13,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 646,
+    "x": 401.08,
+    "y": 834.59,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 647,
+    "x": 397.19,
+    "y": 841.47,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 648,
+    "x": 527.54,
+    "y": 208.1,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 649,
+    "x": 532.35,
+    "y": 211.37,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 650,
+    "x": 1408.23,
+    "y": 719.81,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 651,
+    "x": 1414.77,
+    "y": 724.12,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 654,
+    "x": 748.48,
+    "y": 548.55,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 655,
+    "x": 745.35,
+    "y": 555.2,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 660,
+    "x": 1169.89,
+    "y": 679.29,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 661,
+    "x": 1175.82,
+    "y": 683.92,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 662,
+    "x": 1151.72,
+    "y": 707.23,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 663,
+    "x": 1158.78,
+    "y": 711.36,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 664,
+    "x": 574.08,
+    "y": 568.03,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 665,
+    "x": 576.78,
+    "y": 561.64,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 666,
+    "x": 1184.56,
+    "y": 860.81,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 667,
+    "x": 1189.72,
+    "y": 865.07,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 676,
+    "x": 730.38,
+    "y": 638.89,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 677,
+    "x": 727.89,
+    "y": 645.16,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 684,
+    "x": 1211.63,
+    "y": 985.12,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 685,
+    "x": 1208.58,
+    "y": 991.54,
+    "kind": "end",
+    "open": false
+   },
+   {
+    "id": 686,
+    "x": 358.69,
+    "y": 930.27,
+    "kind": "intersection",
+    "open": false
+   },
+   {
+    "id": 687,
+    "x": 364.51,
+    "y": 924.15,
+    "kind": "end",
+    "open": false
+   }
+  ],
+  "edges": [
+   [
+    3,
+    648
+   ],
+   [
+    3,
+    156
+   ],
+   [
+    3,
+    157
+   ],
+   [
+    3,
+    596
+   ],
+   [
+    4,
+    52
+   ],
+   [
+    4,
+    157
+   ],
+   [
+    8,
+    408
+   ],
+   [
+    8,
+    496
+   ],
+   [
+    8,
+    588
+   ],
+   [
+    8,
+    405
+   ],
+   [
+    11,
+    376
+   ],
+   [
+    11,
+    164
+   ],
+   [
+    18,
+    542
+   ],
+   [
+    18,
+    174
+   ],
+   [
+    18,
+    247
+   ],
+   [
+    19,
+    176
+   ],
+   [
+    19,
+    73
+   ],
+   [
+    19,
+    177
+   ],
+   [
+    25,
+    394
+   ],
+   [
+    25,
+    395
+   ],
+   [
+    25,
+    190
+   ],
+   [
+    25,
+    191
+   ],
+   [
+    26,
+    192
+   ],
+   [
+    26,
+    193
+   ],
+   [
+    26,
+    411
+   ],
+   [
+    26,
+    488
+   ],
+   [
+    27,
+    654
+   ],
+   [
+    27,
+    196
+   ],
+   [
+    27,
+    197
+   ],
+   [
+    27,
+    70
+   ],
+   [
+    28,
+    219
+   ],
+   [
+    28,
+    676
+   ],
+   [
+    28,
+    198
+   ],
+   [
+    29,
+    382
+   ],
+   [
+    29,
+    199
+   ],
+   [
+    30,
+    201
+   ],
+   [
+    30,
+    202
+   ],
+   [
+    30,
+    460
+   ],
+   [
+    30,
+    630
+   ],
+   [
+    31,
+    362
+   ],
+   [
+    31,
+    205
+   ],
+   [
+    37,
+    104
+   ],
+   [
+    37,
+    218
+   ],
+   [
+    37,
+    552
+   ],
+   [
+    37,
+    221
+   ],
+   [
+    38,
+    232
+   ],
+   [
+    38,
+    636
+   ],
+   [
+    38,
+    534
+   ],
+   [
+    38,
+    231
+   ],
+   [
+    39,
+    234
+   ],
+   [
+    39,
+    235
+   ],
+   [
+    39,
+    666
+   ],
+   [
+    40,
+    236
+   ],
+   [
+    43,
+    424
+   ],
+   [
+    43,
+    421
+   ],
+   [
+    43,
+    246
+   ],
+   [
+    44,
+    251
+   ],
+   [
+    52,
+    634
+   ],
+   [
+    52,
+    407
+   ],
+   [
+    57,
+    448
+   ],
+   [
+    57,
+    550
+   ],
+   [
+    68,
+    107
+   ],
+   [
+    72,
+    425
+   ],
+   [
+    72,
+    324
+   ],
+   [
+    73,
+    520
+   ],
+   [
+    73,
+    449
+   ],
+   [
+    73,
+    684
+   ],
+   [
+    76,
+    524
+   ],
+   [
+    76,
+    77
+   ],
+   [
+    83,
+    401
+   ],
+   [
+    83,
+    90
+   ],
+   [
+    83,
+    642
+   ],
+   [
+    84,
+    417
+   ],
+   [
+    84,
+    418
+   ],
+   [
+    84,
+    364
+   ],
+   [
+    84,
+    365
+   ],
+   [
+    89,
+    394
+   ],
+   [
+    92,
+    410
+   ],
+   [
+    92,
+    483
+   ],
+   [
+    92,
+    142
+   ],
+   [
+    92,
+    103
+   ],
+   [
+    93,
+    441
+   ],
+   [
+    93,
+    434
+   ],
+   [
+    93,
+    420
+   ],
+   [
+    93,
+    423
+   ],
+   [
+    97,
+    684
+   ],
+   [
+    105,
+    113
+   ],
+   [
+    105,
+    114
+   ],
+   [
+    105,
+    476
+   ],
+   [
+    106,
+    120
+   ],
+   [
+    106,
+    121
+   ],
+   [
+    106,
+    478
+   ],
+   [
+    107,
+    109
+   ],
+   [
+    107,
+    110
+   ],
+   [
+    108,
+    116
+   ],
+   [
+    108,
+    117
+   ],
+   [
+    108,
+    479
+   ],
+   [
+    109,
+    122
+   ],
+   [
+    110,
+    111
+   ],
+   [
+    111,
+    112
+   ],
+   [
+    112,
+    113
+   ],
+   [
+    114,
+    115
+   ],
+   [
+    115,
+    116
+   ],
+   [
+    117,
+    118
+   ],
+   [
+    118,
+    119
+   ],
+   [
+    119,
+    120
+   ],
+   [
+    121,
+    122
+   ],
+   [
+    123,
+    128
+   ],
+   [
+    123,
+    480
+   ],
+   [
+    123,
+    127
+   ],
+   [
+    124,
+    482
+   ],
+   [
+    124,
+    134
+   ],
+   [
+    124,
+    135
+   ],
+   [
+    125,
+    131
+   ],
+   [
+    125,
+    132
+   ],
+   [
+    125,
+    486
+   ],
+   [
+    126,
+    138
+   ],
+   [
+    126,
+    139
+   ],
+   [
+    126,
+    570
+   ],
+   [
+    127,
+    140
+   ],
+   [
+    128,
+    129
+   ],
+   [
+    129,
+    130
+   ],
+   [
+    130,
+    131
+   ],
+   [
+    132,
+    133
+   ],
+   [
+    133,
+    134
+   ],
+   [
+    135,
+    136
+   ],
+   [
+    136,
+    137
+   ],
+   [
+    137,
+    138
+   ],
+   [
+    139,
+    140
+   ],
+   [
+    141,
+    488
+   ],
+   [
+    145,
+    495
+   ],
+   [
+    146,
+    498
+   ],
+   [
+    164,
+    165
+   ],
+   [
+    165,
+    166
+   ],
+   [
+    174,
+    175
+   ],
+   [
+    175,
+    176
+   ],
+   [
+    177,
+    178
+   ],
+   [
+    187,
+    188
+   ],
+   [
+    188,
+    189
+   ],
+   [
+    189,
+    190
+   ],
+   [
+    191,
+    192
+   ],
+   [
+    193,
+    194
+   ],
+   [
+    194,
+    195
+   ],
+   [
+    195,
+    196
+   ],
+   [
+    197,
+    198
+   ],
+   [
+    199,
+    200
+   ],
+   [
+    200,
+    201
+   ],
+   [
+    202,
+    203
+   ],
+   [
+    203,
+    204
+   ],
+   [
+    204,
+    205
+   ],
+   [
+    215,
+    216
+   ],
+   [
+    215,
+    574
+   ],
+   [
+    217,
+    664
+   ],
+   [
+    218,
+    664
+   ],
+   [
+    219,
+    220
+   ],
+   [
+    220,
+    221
+   ],
+   [
+    222,
+    676
+   ],
+   [
+    222,
+    223
+   ],
+   [
+    223,
+    224
+   ],
+   [
+    224,
+    225
+   ],
+   [
+    225,
+    532
+   ],
+   [
+    226,
+    227
+   ],
+   [
+    226,
+    532
+   ],
+   [
+    227,
+    564
+   ],
+   [
+    228,
+    564
+   ],
+   [
+    228,
+    229
+   ],
+   [
+    232,
+    233
+   ],
+   [
+    233,
+    234
+   ],
+   [
+    235,
+    236
+   ],
+   [
+    240,
+    241
+   ],
+   [
+    241,
+    518
+   ],
+   [
+    242,
+    243
+   ],
+   [
+    242,
+    518
+   ],
+   [
+    243,
+    244
+   ],
+   [
+    244,
+    584
+   ],
+   [
+    245,
+    584
+   ],
+   [
+    245,
+    246
+   ],
+   [
+    247,
+    248
+   ],
+   [
+    248,
+    554
+   ],
+   [
+    249,
+    554
+   ],
+   [
+    249,
+    666
+   ],
+   [
+    250,
+    251
+   ],
+   [
+    250,
+    542
+   ],
+   [
+    316,
+    317
+   ],
+   [
+    324,
+    650
+   ],
+   [
+    325,
+    650
+   ],
+   [
+    325,
+    326
+   ],
+   [
+    326,
+    536
+   ],
+   [
+    327,
+    536
+   ],
+   [
+    327,
+    640
+   ],
+   [
+    328,
+    640
+   ],
+   [
+    328,
+    329
+   ],
+   [
+    329,
+    628
+   ],
+   [
+    330,
+    331
+   ],
+   [
+    330,
+    628
+   ],
+   [
+    331,
+    332
+   ],
+   [
+    332,
+    333
+   ],
+   [
+    333,
+    520
+   ],
+   [
+    356,
+    357
+   ],
+   [
+    357,
+    358
+   ],
+   [
+    358,
+    686
+   ],
+   [
+    359,
+    360
+   ],
+   [
+    359,
+    686
+   ],
+   [
+    360,
+    361
+   ],
+   [
+    361,
+    576
+   ],
+   [
+    362,
+    576
+   ],
+   [
+    363,
+    642
+   ],
+   [
+    363,
+    612
+   ],
+   [
+    364,
+    612
+   ],
+   [
+    365,
+    524
+   ],
+   [
+    376,
+    377
+   ],
+   [
+    377,
+    378
+   ],
+   [
+    378,
+    379
+   ],
+   [
+    379,
+    380
+   ],
+   [
+    380,
+    381
+   ],
+   [
+    381,
+    382
+   ],
+   [
+    395,
+    396
+   ],
+   [
+    396,
+    566
+   ],
+   [
+    397,
+    566
+   ],
+   [
+    397,
+    398
+   ],
+   [
+    398,
+    399
+   ],
+   [
+    399,
+    608
+   ],
+   [
+    400,
+    608
+   ],
+   [
+    400,
+    558
+   ],
+   [
+    401,
+    558
+   ],
+   [
+    405,
+    406
+   ],
+   [
+    406,
+    407
+   ],
+   [
+    408,
+    409
+   ],
+   [
+    409,
+    410
+   ],
+   [
+    411,
+    412
+   ],
+   [
+    412,
+    413
+   ],
+   [
+    413,
+    414
+   ],
+   [
+    414,
+    415
+   ],
+   [
+    415,
+    416
+   ],
+   [
+    416,
+    417
+   ],
+   [
+    418,
+    419
+   ],
+   [
+    419,
+    420
+   ],
+   [
+    421,
+    422
+   ],
+   [
+    422,
+    423
+   ],
+   [
+    424,
+    425
+   ],
+   [
+    428,
+    544
+   ],
+   [
+    429,
+    544
+   ],
+   [
+    429,
+    430
+   ],
+   [
+    430,
+    431
+   ],
+   [
+    431,
+    432
+   ],
+   [
+    432,
+    620
+   ],
+   [
+    433,
+    434
+   ],
+   [
+    433,
+    620
+   ],
+   [
+    435,
+    436
+   ],
+   [
+    435,
+    534
+   ],
+   [
+    436,
+    437
+   ],
+   [
+    437,
+    662
+   ],
+   [
+    438,
+    660
+   ],
+   [
+    438,
+    662
+   ],
+   [
+    439,
+    440
+   ],
+   [
+    439,
+    660
+   ],
+   [
+    440,
+    586
+   ],
+   [
+    441,
+    586
+   ],
+   [
+    442,
+    522
+   ],
+   [
+    442,
+    636
+   ],
+   [
+    443,
+    522
+   ],
+   [
+    448,
+    449
+   ],
+   [
+    453,
+    500
+   ],
+   [
+    454,
+    500
+   ],
+   [
+    454,
+    455
+   ],
+   [
+    455,
+    646
+   ],
+   [
+    456,
+    610
+   ],
+   [
+    456,
+    646
+   ],
+   [
+    457,
+    458
+   ],
+   [
+    457,
+    610
+   ],
+   [
+    458,
+    578
+   ],
+   [
+    459,
+    578
+   ],
+   [
+    459,
+    630
+   ],
+   [
+    460,
+    506
+   ],
+   [
+    461,
+    506
+   ],
+   [
+    461,
+    462
+   ],
+   [
+    462,
+    463
+   ],
+   [
+    463,
+    464
+   ],
+   [
+    473,
+    474
+   ],
+   [
+    473,
+    588
+   ],
+   [
+    474,
+    475
+   ],
+   [
+    475,
+    476
+   ],
+   [
+    477,
+    478
+   ],
+   [
+    479,
+    600
+   ],
+   [
+    480,
+    600
+   ],
+   [
+    481,
+    482
+   ],
+   [
+    481,
+    654
+   ],
+   [
+    483,
+    582
+   ],
+   [
+    484,
+    485
+   ],
+   [
+    484,
+    582
+   ],
+   [
+    485,
+    486
+   ],
+   [
+    487,
+    552
+   ],
+   [
+    487,
+    570
+   ],
+   [
+    496,
+    497
+   ],
+   [
+    497,
+    498
+   ],
+   [
+    500,
+    501
+   ],
+   [
+    506,
+    507
+   ],
+   [
+    518,
+    519
+   ],
+   [
+    520,
+    521
+   ],
+   [
+    522,
+    523
+   ],
+   [
+    524,
+    525
+   ],
+   [
+    532,
+    533
+   ],
+   [
+    534,
+    535
+   ],
+   [
+    536,
+    537
+   ],
+   [
+    542,
+    543
+   ],
+   [
+    544,
+    545
+   ],
+   [
+    550,
+    551
+   ],
+   [
+    552,
+    553
+   ],
+   [
+    554,
+    555
+   ],
+   [
+    558,
+    559
+   ],
+   [
+    564,
+    565
+   ],
+   [
+    566,
+    567
+   ],
+   [
+    570,
+    571
+   ],
+   [
+    574,
+    575
+   ],
+   [
+    576,
+    577
+   ],
+   [
+    578,
+    579
+   ],
+   [
+    582,
+    583
+   ],
+   [
+    584,
+    585
+   ],
+   [
+    586,
+    587
+   ],
+   [
+    588,
+    589
+   ],
+   [
+    596,
+    597
+   ],
+   [
+    600,
+    601
+   ],
+   [
+    608,
+    609
+   ],
+   [
+    610,
+    611
+   ],
+   [
+    612,
+    613
+   ],
+   [
+    620,
+    621
+   ],
+   [
+    628,
+    629
+   ],
+   [
+    630,
+    631
+   ],
+   [
+    634,
+    648
+   ],
+   [
+    634,
+    635
+   ],
+   [
+    636,
+    637
+   ],
+   [
+    640,
+    641
+   ],
+   [
+    642,
+    643
+   ],
+   [
+    646,
+    647
+   ],
+   [
+    648,
+    649
+   ],
+   [
+    650,
+    651
+   ],
+   [
+    654,
+    655
+   ],
+   [
+    660,
+    661
+   ],
+   [
+    662,
+    663
+   ],
+   [
+    664,
+    665
+   ],
+   [
+    666,
+    667
+   ],
+   [
+    676,
+    677
+   ],
+   [
+    684,
+    685
+   ],
+   [
+    686,
+    687
+   ]
+  ]
+ },
+ "ref": null,
+ "cards": [
+  {
+   "id": 1,
+   "kind": "fausse carte",
+   "bbox": [
+    1151.5,
+    778.0,
+    1371.5,
+    938.0
+   ],
+   "ctx": [
+    1041,
+    667,
+    1481,
+    1047
+   ],
+   "img": "001.png",
+   "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
+   "why": "Carte synthétique (graine 1) · fenêtre au hasard",
+   "verdict": "ko",
+   "note": "ca vas mais c'est trop simple dans le sans ou le font de la carte est presque uniforme et que c'est pratiquement que des ligner droite, c'est pas assez sinueux",
+   "marks": [],
+   "ts": "2026-12-18T16:13:56"
+  },
+  {
+   "id": 2,
+   "kind": "fausse carte",
+   "bbox": [
+    583.6,
+    278.9,
+    803.6,
+    438.9
+   ],
+   "ctx": [
+    473,
+    168,
+    913,
+    548
+   ],
+   "img": "002.png",
+   "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
+   "why": "Carte synthétique (graine 1) · fenêtre au hasard",
+   "verdict": "ko",
+   "note": "c'est vraiment pas mal, par contre les plaque ne sont pas bien positionné, j'ait l'impressique qu'elle sont perpendiculaires au mur a la place d'aitre parallèle",
+   "marks": [],
+   "ts": "2026-12-18T16:15:27"
+  },
+  {
+   "id": 3,
+   "kind": "fausse carte",
+   "bbox": [
+    705.1,
+    424.9,
+    925.1,
+    584.9
+   ],
+   "ctx": [
+    595,
+    314,
+    1035,
+    694
+   ],
+   "img": "003.png",
+   "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
+   "why": "Carte synthétique (graine 1) · fenêtre au hasard",
+   "verdict": "ko",
+   "note": "c'est vraiment pas mal, par contre les plaque ne sont pas bien positionné, j'ait l'impressique qu'elle sont perpendiculaires au mur a la place d'aitre parallèle.\n\na propos des text c'est bien, cu de sac, intersection c'est bien",
+   "marks": [],
+   "ts": "2026-12-18T16:16:23"
+  },
+  {
+   "id": 4,
+   "kind": "fausse carte",
+   "bbox": [
+    1070.3,
+    323.3,
+    1290.3,
+    483.3
+   ],
+   "ctx": [
+    960,
+    213,
+    1400,
+    593
+   ],
+   "img": "004.png",
+   "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
+   "why": "Carte synthétique (graine 1) · fenêtre au hasard",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T16:16:30"
+  },
+  {
+   "id": 5,
+   "kind": "fausse carte",
+   "bbox": [
+    658.6,
+    603.4,
+    878.6,
+    763.4
+   ],
+   "ctx": [
+    548,
+    493,
+    988,
+    873
+   ],
+   "img": "005.png",
+   "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
+   "why": "Carte synthétique (graine 1) · fenêtre au hasard",
+   "verdict": "ok",
+   "note": "",
+   "marks": [],
+   "ts": "2026-12-18T16:16:35"
+  },
+  {
+   "id": 6,
+   "kind": "fausse carte",
+   "bbox": [
+    1236.9,
+    524.7,
+    1456.9,
+    684.7
+   ],
+   "ctx": [
+    1126,
+    414,
+    1566,
+    794
+   ],
+   "img": "006.png",
+   "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
+   "why": "Carte synthétique (graine 1) · fenêtre au hasard",
+   "verdict": "ko",
+   "note": "c'est vraiment pas mal, par contre les plaque ne sont pas bien positionné, j'ait l'impressique qu'elle sont perpendiculaires au mur a la place d'aitre parallèle.\n\nle reste c'est bien",
+   "marks": [],
+   "ts": "2026-12-18T16:17:06"
+  },
+  {
+   "id": 7,
+   "kind": "fausse carte",
+   "bbox": [
+    397.7,
+    775.8,
+    617.7,
+    935.8
+   ],
+   "ctx": [
+    287,
+    665,
+    727,
+    1045
+   ],
+   "img": "007.png",
+   "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
+   "why": "Carte synthétique (graine 1) · fenêtre au hasard",
+   "verdict": "ko",
+   "note": "c'est vraiment pas mal, par contre les plaque ne sont pas bien positionné, j'ait l'impressique qu'elle sont perpendiculaires au mur a la place d'aitre parallèle\n\nle reste c'est bien, mise a part le font qui est trop uniforme / parfait, en mode c'est comme si c'était beaucoup plus facile a lire que la vrait carte",
+   "marks": [],
+   "ts": "2026-12-18T16:17:54"
+  },
+  {
+   "id": 8,
+   "kind": "fausse carte",
+   "bbox": [
+    848.6,
+    270.5,
+    1068.6,
+    430.5
+   ],
+   "ctx": [
+    738,
+    160,
+    1178,
+    540
+   ],
+   "img": "008.png",
+   "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
+   "why": "Carte synthétique (graine 1) · fenêtre au hasard",
+   "verdict": "ok",
+   "note": "c'est vraiment pas mal, par contre les plaque ne sont pas bien positionné, j'ait l'impressique qu'elle sont perpendiculaires au mur a la place d'aitre parallèle.",
+   "marks": [],
+   "ts": "2026-12-18T16:18:10"
+  }
+ ]
+}

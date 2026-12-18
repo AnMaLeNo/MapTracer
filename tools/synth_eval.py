@@ -100,6 +100,7 @@ class Truth:
         self.labels, self.hatch, self.plaques = by('étiquette'), by('quadrillage'), by('plaque')
         self.puits, self.closures, self.rounds = by('puits'), by('passage fermé'), by('rond-point')
         self.boxes, self.cross, self.niches = by('passage entre étages'), by('croisement des étages'), by('niche')
+        self.holes = by('trou')
         # échantillons de la vérité, un par px, avec l'arête dont ils viennent
         pts, eid = [], []
         self.edges = list(self.upper.edges)
@@ -139,7 +140,7 @@ def cause_false(T, Q, dT):
     if near_any(Q, T.closures, 'xy', 5.0).any():
         return 'passage fermé franchi'
     if float(np.median(dT)) <= 7.5:
-        return 'longe la galerie, hors de son axe'
+        return 'sortie par un trou du mur' if near_any(Q, T.holes, 'xy', 4.0).any() else 'longe la galerie, hors de son axe'
     if T.labels and frac(np.any([(Q[:, 0] >= o['box'][0]) & (Q[:, 0] <= o['box'][2]) & (Q[:, 1] >= o['box'][1]) & (Q[:, 1] <= o['box'][3]) for o in T.labels], 0)) >= 0.5:
         return 'dans une étiquette'
     if T.surface and frac(np.min([poly_dist(Q, o['pts']) for o in T.surface], 0) <= 2) >= 0.5:
