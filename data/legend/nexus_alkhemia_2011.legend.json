@@ -55,7 +55,7 @@
    "id": "rond-point",
    "nom": "Rond-point",
    "lecture": "De l'extérieur vers le centre : une galerie en anneau (la bande claire entre le cercle gris, rayon ≈ 16,5 px, et le bord extérieur, rayon ≈ 22 px), où arrivent les galeries ; puis une bande étroite, un cercle noir épais (rayon ≈ 11 px), et au centre quatre arcs gris autour d'un petit cercle.",
-   "annotation": "Je trace l'anneau dans la bande extérieure (rayon ≈ 19,5 px), avec un carrefour à chaque galerie qui y arrive. Erreur déjà commise : le moteur d'accrochage préfère la bande étroite collée au cercle noir, 5 px trop à l'intérieur ; donner des points serrés et `--tube 3`. Le centre (à l'intérieur du cercle noir) n'est pas tracé tant qu'on ne sait pas si on y entre.",
+   "annotation": "Je trace l'anneau dans la bande extérieure (rayon ≈ 19,5 px), avec un carrefour à chaque galerie qui y arrive. Erreur déjà commise : le moteur d'accrochage préfère la bande étroite collée au cercle noir, 5 px trop à l'intérieur ; donner des points serrés et `--tube 3`. Le centre (à l'intérieur du cercle noir) n'est pas tracé : ni Antoine ni l'agent ne savent si l'on y entre.",
    "source": "marques d'Antoine (lots bench-ho2-1 et legende-2) + profil de gris mesuré le long d'un rayon",
    "confiance": "probable",
    "exemples": [
@@ -66,11 +66,10 @@
      2555
     ]
    ],
-   "question": "Peut-on entrer à l'intérieur du cercle noir épais ? Je n'y vois aucune ouverture, et le motif du centre ressemble au symbole d'un puits.",
    "validation": {
     "date": "2026-12-18",
     "verdict": "à corriger",
-    "note": "Antoine a redessiné l'anneau, ses carrefours, une branche nord et un cul-de-sac (lot legende-2). Il dessine aussi un petit anneau au centre, relié à l'anneau extérieur par quatre passages dont il n'est pas sûr."
+    "note": "Antoine a redessiné l'anneau, ses carrefours, une branche nord et un cul-de-sac (lot legende-2). Il dessine aussi un petit anneau au centre, relié à l'anneau extérieur par quatre passages dont il n'est pas sûr. Sur l'intérieur du cercle noir, il a dit ensuite qu'il ne savait pas si l'on y entre ; il a jugé le tracé repris « beaucoup mieux »."
    }
   },
   {
