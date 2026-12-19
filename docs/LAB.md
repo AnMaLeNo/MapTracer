@@ -111,7 +111,8 @@ Sur la zone complète de la vraie carte : rappel 96,4 %, précision 93,2 %, 20 c
 tort dans la zone de texte (1 863 px au départ). Sur les trois jeux de fausses cartes mises de côté : plus de 99,98 %
 en rappel comme en précision. Le mélange a donc donné la précision du double trait sans en payer le rappel.
 
-REPLIQUE
+Le même entraînement refait avec un autre tirage (`axe-v1b`) donne 96,2 % de rappel, 92,2 % de précision, 21 carrefours
+sur 21 et 88 px dans la zone de texte : le résultat tient, à un point de précision près.
 
 Le modèle est versionné dans `models/axe-v1/` (27 Mo, recette et limites dans son `NOTES.md`). Le lot `axe-1` de la
 page de validation présente douze fenêtres de la vraie carte prises au hasard avec son tracé : les marques qu'Antoine y

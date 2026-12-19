@@ -28,7 +28,8 @@ python3 tools/seg.py predict models/axe-v1/model.pt maps/nexus_alkhemia_2011.jpg
 Sur la même zone de la vraie carte, le suiveur `v6-ft` (entraîné sur la vraie carte) en boucle : rappel 90,2 %,
 précision 91,6 %, 18 carrefours sur 21, 8 en plus.
 
-REPLIQUE
+Le même entraînement refait avec un autre tirage : rappel 96,2 %, précision 92,2 %, 21 carrefours sur 21, 88 px dans la
+zone de texte. Le résultat tient, à un point de précision près.
 
 ## Limites
 
