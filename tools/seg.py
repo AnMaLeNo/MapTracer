@@ -154,7 +154,7 @@ def load(path, dev=None):
     import torch
     dev = dev or torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     ck = torch.load(path, map_location='cpu', weights_only=False)
-    net = build_net(); net.load_state_dict(ck['model']); net.to(dev).eval()
+    net = build_net(); net.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in ck['model'].items()}); net.to(dev).eval()
     return net, ck['meta'], dev
 
 
@@ -247,8 +247,16 @@ def to_graph(sk, off=(0, 0), prune=3.0, simplify=0.6, min_len=14.0):
             nid[p] = len(nodes) + 1; nodes.append({'id': nid[p], 'x': float(p[0]), 'y': float(p[1]), 'kind': 'normal'})
         return nid[p]
     sys.setrecursionlimit(100000)
+    def smooth(pts, k=2):                                # moyenne glissante : un squelette avance en escalier, pas une galerie
+        if len(pts) < 5:
+            return pts
+        out = [pts[0]]
+        for i in range(1, len(pts) - 1):
+            w = pts[max(0, i - k):i + k + 1] if k <= i < len(pts) - k else pts[max(0, i - min(i, len(pts) - 1 - i)):i + min(i, len(pts) - 1 - i) + 1]
+            out.append((sum(q[0] for q in w) / len(w), sum(q[1] for q in w) / len(w)))
+        return out + [pts[-1]]
     for c in keep:
-        pts = dp([P[i] for i in c], simplify)
+        pts = dp(smooth([P[i] for i in c]), simplify)
         ids = [node(p) for p in pts]
         edges += [[u, v] for u, v in zip(ids, ids[1:]) if u != v]
     d = {}
@@ -305,6 +313,16 @@ def cmd_predict(a):
     view.save(os.path.join(a.out, 'view.jpg'), quality=90)
     print(f'{arr.shape[1]}×{arr.shape[0]} px en {time.time() - t0:.1f} s : {len(g["nodes"])} nœuds, {len(g["edges"])} arêtes, '
           f'{sum(n["kind"] == "intersection" for n in g["nodes"])} carrefours, {sum(n["kind"] == "end" for n in g["nodes"])} bouts → {a.out}/ (heat.png, graph.mapzones.json, view.jpg)')
+
+
+def cmd_export(a):
+    """Copie un modèle en demi-précision (deux fois moins lourd, mêmes prédictions à l'arrondi près), pour le versionner."""
+    import torch
+    ck = torch.load(a.model, map_location='cpu', weights_only=False)
+    ck['model'] = {k: v.half() if v.is_floating_point() else v for k, v in ck['model'].items()}
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    torch.save(ck, a.out)
+    print(f'{a.out} : {os.path.getsize(a.out) / 2 ** 20:.0f} Mo')
 
 
 def cmd_cards(a):
@@ -476,6 +494,7 @@ def main():
     p = sp.add_parser('cards'); p.add_argument('model'); p.add_argument('lot'); p.add_argument('--image', default=REAL_MAP); p.add_argument('--map-id', default='nexus_alkhemia_2011')
     p.add_argument('-n', type=int, default=10); p.add_argument('--bbox'); p.add_argument('--seed', type=int, default=0); p.add_argument('--thr', type=float, default=0.5)
     p.add_argument('--min-px', type=int, default=120); p.set_defaults(f=cmd_cards)
+    p = sp.add_parser('export'); p.add_argument('model'); p.add_argument('out'); p.set_defaults(f=cmd_export)
     p = sp.add_parser('evalgraph'); p.add_argument('graph'); p.add_argument('--view'); p.set_defaults(f=cmd_evalgraph)
     a = ap.parse_args(); a.f(a)
 
