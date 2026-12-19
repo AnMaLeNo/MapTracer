@@ -97,6 +97,10 @@ dessin) ou des `variants`, un rayon `r`, et éventuellement un `label`.
 | `crossing` | là où deux réseaux se croisent | `layer`, `with`, `prob` |
 | `free` | n'importe où | `count` |
 
+Sur un ancrage `on`, `end`, `node` ou `crossing`, `aside: {"prob": 0.5, "gap": 4.5}` pose le signe, une fois sur deux,
+contre la voie plutôt que dessus. Des `variants` (chacune avec sa `shape` et un `weight`) font varier le dessin d'un
+signe ou d'un rond-point ; le choix ne dépend que de l'endroit, il ne déplace rien d'autre sur la carte.
+
 Une `shape` est une liste de formes simples dans le repère du signe (`u` le long de la voie, `v` en travers), en pixels :
 `{"rect": [long, épais]}`, `{"circle": r}`, `{"line": [[u, v], [u, v]]}`, `{"poly": […]}`, avec `fill`, `color` ou
 `outline`, `width` ou `ow`, et `at: [u, v]` pour décaler. Une longueur peut valoir `"full+3.5"` (largeur totale de la
@@ -302,6 +306,12 @@ carte n'est pas totalement homogène, et des fois il y a de petits trous »).
 | un puits qui n'est pas au-dessus d'un passage n'existe pas | le puits est centré sur le bout de la galerie (ou sur un carrefour), plus à côté |
 
 Et sa demande d'ensemble : un générateur générique, qui serve à d'autres types de cartes.
+
+**Troisième version** (lot `nexus-rendu-3` : 7 cartes justes, 1 « pas sûr ») : puits, plaque, passage fermé et rond-point
+jugés justes. Deux précisions, reprises dans le profil `nexus` : le signe de passage entre étages n'est pas toujours
+pile au milieu de la galerie, il peut être à côté, collé contre elle (`aside`) ; et un rond-point n'a pas forcément un
+cercle noir au centre (trois `variants`). Antoine n'est sûr d'aucune des deux : ce sont des variations, pas des règles.
+Les mesures ci-dessus datent d'avant cet ajustement : même réseau, mais plaques et étiquettes placées autrement.
 
 ## Ce qui manque encore
 
