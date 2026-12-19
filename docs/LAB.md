@@ -70,7 +70,7 @@ Tout est mesuré à 3 px près. « Zone complète » : la seule zone de la vraie
 | pipeline « axe », profil `nexus` version 3, 8 000 pas (`run1`) | non | 96,5 % | 88,6 % | 21 / 21 | 31, dont 4 hors niches |
 | **pipeline « axe », modèle final `axe-v1`** | non | **96,4 %** | **93,2 %** | 20 / 21 | 19, dont 3 hors niches |
 
-La pipeline « axe » trace toute la vraie carte (6 307 × 6 307 px) en 11 secondes. Sur les fausses cartes mises de côté,
+La pipeline « axe » trace toute la vraie carte (6 307 × 6 307 px) en une dizaine de secondes. Sur les fausses cartes mises de côté,
 elle retrouve plus de 99,9 % du réseau avec plus de 99,9 % de précision ; convertie en graphe et passée à
 `synth_eval.py` sur une carte : 75 carrefours ordinaires sur 75, 7 de rond-point sur 7, 74 de niche sur 91, 102
 culs-de-sac sur 107, 1 carrefour inventé. Tout l'écart restant est donc entre les fausses cartes et la vraie : c'est le
