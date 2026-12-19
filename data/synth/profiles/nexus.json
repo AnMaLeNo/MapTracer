@@ -30,8 +30,11 @@
              "holes": {"name": "trou dans le mur", "every": 320, "length": [1.0, 2.2]}},
    "features": [
     {"type": "roundabout", "name": "rond-point", "max": 2, "r": 19.5, "max_width": 5, "ring": {"w": 3.0, "wall": 1.3, "color": 140},
-     "shape": [{"circle": 16.6, "color": 150, "width": 1.2}, {"circle": 11.2, "color": [12, 12, 16], "width": 2.2},
-               {"circle": 8.0, "color": 190, "width": 0.9}, {"circle": 3.6, "color": 175, "width": 1.0}]},
+     "variants": [
+      {"name": "cercle noir", "weight": 2, "shape": [{"circle": 16.6, "color": 150, "width": 1.2}, {"circle": 11.2, "color": [12, 12, 16], "width": 2.2},
+                                                    {"circle": 8.0, "color": 190, "width": 0.9}, {"circle": 3.6, "color": 175, "width": 1.0}]},
+      {"name": "cercles gris", "weight": 1, "shape": [{"circle": 16.6, "color": 150, "width": 1.2}, {"circle": 10.0, "color": 165, "width": 1.0}]},
+      {"name": "nu", "weight": 1, "shape": [{"circle": 16.6, "color": 150, "width": 1.2}]}]},
     {"type": "closure", "name": "passage fermé", "count": 4, "half_gap": 2.5,
      "shape": [{"rect": ["full", 5.0], "fill": "wall"},
                {"rect": ["full+3.5", 3.6], "fill": [26, 52, 170], "outline": [10, 12, 30], "ow": 0.8}]},
@@ -40,10 +43,14 @@
  ],
  "signs": [
   {"name": "passage entre étages", "r": 10,
-   "anchor": {"type": "crossing", "layer": "étage supérieur", "with": "étage inférieur", "prob": 0.4},
-   "shape": [{"rect": [11, 11], "fill": [255, 255, 255], "outline": [10, 10, 14], "ow": 1.7},
-             {"line": [[-5.5, -5.5], [5.5, 5.5]], "color": [10, 10, 14], "width": 1.4},
-             {"line": [[-5.5, 5.5], [5.5, -5.5]], "color": [10, 10, 14], "width": 1.4}]},
+   "anchor": {"type": "crossing", "layer": "étage supérieur", "with": "étage inférieur", "prob": 0.4, "aside": {"prob": 0.5, "gap": 4.5}},
+   "variants": [
+    {"name": "carré barré", "weight": 2, "shape": [{"rect": [11, 11], "fill": [255, 255, 255], "outline": [10, 10, 14], "ow": 1.7},
+                                                  {"line": [[-5.5, -5.5], [5.5, 5.5]], "color": [10, 10, 14], "width": 1.4},
+                                                  {"line": [[-5.5, 5.5], [5.5, -5.5]], "color": [10, 10, 14], "width": 1.4}]},
+    {"name": "cercle barré", "weight": 1, "shape": [{"circle": 5.6, "color": [10, 10, 14], "width": 1.7, "fill": [255, 255, 255]},
+                                                   {"line": [[-3.6, -3.6], [3.6, 3.6]], "color": [10, 10, 14], "width": 1.3},
+                                                   {"line": [[-3.6, 3.6], [3.6, -3.6]], "color": [10, 10, 14], "width": 1.3}]}]},
   {"name": "puits", "r": 8,
    "anchor": {"type": "end", "layer": "étage supérieur", "prob": 0.2, "offset": [0.0, 2.5]},
    "variants": [

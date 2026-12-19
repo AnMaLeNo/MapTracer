@@ -10291,9 +10291,10 @@
    "img": "001.png",
    "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
    "why": "Carte synthétique « nexus » (graine 1) · fenêtre centrée sur : passage entre étages",
-   "verdict": null,
-   "note": "",
-   "marks": []
+   "verdict": "unsure",
+   "note": "Ça me paraît bien, ça me paraît correct. C'est juste à propos du passage entre deux étages. Donc là en l'occurrence, celle que je vois c'est le carré avec une croix. Là dans les deux exemples elle est pile au milieu d'un passage. Donc je dis pas que c'est faux, mais je pense que, à vérifier, mais je pense que dans la map originale elle peut être à côté, tu vois ce que je veux dire ? Donc voilà. Je précise juste ça. Elle peut être un peu à côté du passage, mais tout en étant collé-collé. Genre en mode comme s'il y a une partie qui était reliée quoi. Mais pas forcément tout le temps au milieu quoi. Pas pile au milieu du passage. Voilà, c'est pas forcément le cas. Du moins je pense",
+   "marks": [],
+   "ts": "2026-12-19T01:19:46"
   },
   {
    "id": 2,
@@ -10313,9 +10314,10 @@
    "img": "002.png",
    "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
    "why": "Carte synthétique « nexus » (graine 1) · fenêtre centrée sur : puits",
-   "verdict": null,
+   "verdict": "ok",
    "note": "",
-   "marks": []
+   "marks": [],
+   "ts": "2026-12-19T01:20:01"
   },
   {
    "id": 3,
@@ -10335,9 +10337,10 @@
    "img": "003.png",
    "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
    "why": "Carte synthétique « nexus » (graine 1) · fenêtre centrée sur : plaque",
-   "verdict": null,
+   "verdict": "ok",
    "note": "",
-   "marks": []
+   "marks": [],
+   "ts": "2026-12-19T01:20:07"
   },
   {
    "id": 4,
@@ -10357,9 +10360,10 @@
    "img": "004.png",
    "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
    "why": "Carte synthétique « nexus » (graine 1) · fenêtre centrée sur : passage fermé",
-   "verdict": null,
+   "verdict": "ok",
    "note": "",
-   "marks": []
+   "marks": [],
+   "ts": "2026-12-19T01:20:14"
   },
   {
    "id": 5,
@@ -10379,9 +10383,10 @@
    "img": "005.png",
    "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
    "why": "Carte synthétique « nexus » (graine 1) · fenêtre centrée sur : rond-point",
-   "verdict": null,
-   "note": "",
-   "marks": []
+   "verdict": "ok",
+   "note": "Eh bien, juste je te précise les sortes de carrefour comme ça, enfin les sortes de ronds-points. C'est pas forcément dit que dans tous les cas il y ait un cercle noir au milieu. Je précise juste, c'est pas sûr à 100% que ça veuille dire ça. Mais le dessin que t'as fait n'est pas faux. Je dis juste ça dans la généralité. Soit s'il y a un besoin de faire quelque chose de varié, voilà. Je te dis juste",
+   "marks": [],
+   "ts": "2026-12-19T01:21:10"
   },
   {
    "id": 6,
@@ -10401,9 +10406,10 @@
    "img": "006.png",
    "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
    "why": "Carte synthétique « nexus » (graine 1) · fenêtre au hasard",
-   "verdict": null,
+   "verdict": "ok",
    "note": "",
-   "marks": []
+   "marks": [],
+   "ts": "2026-12-19T01:21:33"
   },
   {
    "id": 7,
@@ -10423,9 +10429,10 @@
    "img": "007.png",
    "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
    "why": "Carte synthétique « nexus » (graine 1) · fenêtre au hasard",
-   "verdict": null,
+   "verdict": "ok",
    "note": "",
-   "marks": []
+   "marks": [],
+   "ts": "2026-12-19T01:21:44"
   },
   {
    "id": 8,
@@ -10445,9 +10452,10 @@
    "img": "008.png",
    "q": "Ceci est une FAUSSE carte, dessinée par programme. Ressemble-t-elle à la vraie ? Le tracé magenta est la vérité du programme (Espace pour le masquer). Marque ce qui cloche : un signe mal dessiné, un tracé qui ne correspond pas au dessin, quelque chose qui n'existe jamais sur la vraie carte.",
    "why": "Carte synthétique « nexus » (graine 1) · fenêtre au hasard",
-   "verdict": null,
+   "verdict": "ok",
    "note": "",
-   "marks": []
+   "marks": [],
+   "ts": "2026-12-19T01:21:48"
   }
  ]
 }

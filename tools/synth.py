@@ -529,7 +529,8 @@ def feat_roundabout(rng, g, f, W, H, objects, scale):
             g.edge(a, b, **rat)
         done.append(c)
         objects.append({'type': f.get('name', 'rond-point'), 'role': 'anneau', 'src': 'feature', 'xy': [round(cx, 1), round(cy, 1)], 'r': R,
-                        '_shape': f.get('shape', []), '_dir': (1.0, 0.0)})
+                        '_shape': local_rng((cx, cy), 'rp').choices(f['variants'], [v.get('weight', 1) for v in f['variants']])[0].get('shape', [])
+                        if f.get('variants') else f.get('shape', []), '_dir': (1.0, 0.0)})
 
 
 def feat_closure(rng, g, f, W, H, objects, scale):
@@ -657,6 +658,11 @@ def draw_shape(cv, rng, shape, c, d, env=None):
             cv.line([loc(*p) for p in s['line']], color(s.get('color', 0)), s.get('width', 1.0))
         elif 'poly' in s:
             cv.poly([loc(*p) for p in s['poly']], color(s.get('fill')), color(s.get('outline')), s.get('ow', 1.0))
+
+
+def local_rng(c, salt=''):
+    """Un tirage qui ne dépend que de l'endroit : choisir la variante d'un signe ne déplace rien d'autre sur la carte."""
+    return random.Random(f'{salt}:{round(c[0], 1)}:{round(c[1], 1)}')
 
 
 def style_sampler(rng, st):
@@ -927,6 +933,13 @@ def anchors(rng, an, nets, W, H, objects, scale):
                                 ((g.xy[b][0] - g.xy[a][0]) / L, (g.xy[b][1] - g.xy[a][1]) / L), None, {'at': at}))
     else:
         sys.exit(f'signe : ancrage inconnu {t!r} (connus : free, beside, on, end, node, crossing)')
+    sd = an.get('aside')
+    if sd:                                              # parfois posé contre la voie plutôt que dessus (remarque d'Antoine)
+        for i, (c, d, side, ctx) in enumerate(out):
+            lr = local_rng(c, 'aside')
+            if lr.random() < sd.get('prob', 0.5):
+                at = ctx.get('at') or {}; k = lr.choice((-1, 1)) * (at.get('w', 0) / 2 + at.get('wall', 0) + sd.get('gap', 4.0))
+                out[i] = ((c[0] - d[1] * k, c[1] + d[0] * k), d, side, ctx)
     return out
 
 
@@ -1057,7 +1070,7 @@ def generate(profile, seed, W, H):
     labels = Labels(cv, rng, nets, targets, profile.get('fonts'))
     for sg in profile.get('signs', []):                 # 4. les signes et leurs étiquettes
         for c, d, side, ctx in anchors(rng, sg.get('anchor', {}), nets, W, H, objects, scale):
-            v = rng.choice(sg['variants']) if sg.get('variants') else sg
+            v = local_rng(c, sg['name']).choices(sg['variants'], [x.get('weight', 1) for x in sg['variants']])[0] if sg.get('variants') else sg
             at = ctx.get('at') or {}
             draw_shape(cv, rng, v.get('shape', []), c, d, {'full': at.get('w', 0) + 2 * at.get('wall', 0), 'w': at.get('w', 0), 'wall_color': at.get('color')})
             if v.get('shape'):
