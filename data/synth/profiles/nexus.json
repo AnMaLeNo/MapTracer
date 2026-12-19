@@ -2,80 +2,1004 @@
  "format": "maptracer-synth-profile/1",
  "name": "nexus",
  "title": "Galeries à double trait fin sur fond chargé (carte Nexus des catacombes, 2011)",
- "notes": "Écrit d'après la légende validée par Antoine (data/legend/nexus_alkhemia_2011.legend.json) et réglé sur les mesures de la vraie carte (tools/synth.py --measure) : dessin net, sans bruit, JPEG presque sans perte.",
- "size": [1600, 1200],
- "paper": [255, 255, 255],
- "fonts": ["LiberationSansNarrow-Regular", "DejaVuSansCondensed"],
+ "notes": "Écrit d'après la légende validée par Antoine (data/legend/nexus_alkhemia_2011.legend.json) et réglé sur les mesures de la vraie carte (tools/synth.py --measure) : dessin net, sans bruit, JPEG presque sans perte. Quatrième version (2026-12-19) : paragraphes de petit texte (gain mesuré, docs/LAB.md), étiquettes penchées et polices variées, puits posés aussi sur une galerie.",
+ "size": [
+  1600,
+  1200
+ ],
+ "paper": [
+  255,
+  255,
+  255
+ ],
+ "fonts": [
+  "LiberationSansNarrow-Regular",
+  "DejaVuSansCondensed"
+ ],
  "background": [
-  {"type": "lines", "name": "ligne de surface", "count": [70, 110], "length": [150.0, 900.0], "width": 1.3, "color": {"gray": [222, 236]}, "grid": 0.67, "truth": "ligne"},
-  {"type": "rects", "count": [160, 240], "length": [14.0, 110.0], "thick": [10.0, 70.0], "outline": {"gray": [214, 234]}, "ow": [1.0, 1.7]},
-  {"type": "blobs", "name": "aplat bleu", "count": [3, 6], "r": [40.0, 150.0], "fill": [224, 238, 245], "truth": "décor"},
-  {"type": "blobs", "count": [120, 220], "r": [3.0, 12.0], "k": 9, "fill": [214, 232, 242], "outline": [196, 214, 226]},
-  {"type": "hatch", "name": "quadrillage", "count": [5, 9], "r": [50.0, 170.0], "step": [4.6, 5.6], "color": 186, "border": 170, "truth": "zone"},
-  {"type": "front", "name": "front de taille", "color": [18, 22, 48], "width": 2.6, "dots": {"per": 9000, "r": 0.9, "color": 90}, "truth": "ligne"}
+  {
+   "type": "lines",
+   "name": "ligne de surface",
+   "count": [
+    70,
+    110
+   ],
+   "length": [
+    150.0,
+    900.0
+   ],
+   "width": 1.3,
+   "color": {
+    "gray": [
+     222,
+     236
+    ]
+   },
+   "grid": 0.67,
+   "truth": "ligne"
+  },
+  {
+   "type": "rects",
+   "count": [
+    160,
+    240
+   ],
+   "length": [
+    14.0,
+    110.0
+   ],
+   "thick": [
+    10.0,
+    70.0
+   ],
+   "outline": {
+    "gray": [
+     214,
+     234
+    ]
+   },
+   "ow": [
+    1.0,
+    1.7
+   ]
+  },
+  {
+   "type": "blobs",
+   "name": "aplat bleu",
+   "count": [
+    3,
+    6
+   ],
+   "r": [
+    40.0,
+    150.0
+   ],
+   "fill": [
+    224,
+    238,
+    245
+   ],
+   "truth": "décor"
+  },
+  {
+   "type": "blobs",
+   "count": [
+    120,
+    220
+   ],
+   "r": [
+    3.0,
+    12.0
+   ],
+   "k": 9,
+   "fill": [
+    214,
+    232,
+    242
+   ],
+   "outline": [
+    196,
+    214,
+    226
+   ]
+  },
+  {
+   "type": "hatch",
+   "name": "quadrillage",
+   "count": [
+    5,
+    9
+   ],
+   "r": [
+    50.0,
+    170.0
+   ],
+   "step": [
+    4.6,
+    5.6
+   ],
+   "color": 186,
+   "border": 170,
+   "truth": "zone"
+  },
+  {
+   "type": "front",
+   "name": "front de taille",
+   "color": [
+    18,
+    22,
+    48
+   ],
+   "width": 2.6,
+   "dots": {
+    "per": 9000,
+    "r": 0.9,
+    "color": 90
+   },
+   "truth": "ligne"
+  }
  ],
  "layers": [
-  {"name": "étage inférieur", "role": "leurre",
-   "layout": {"type": "meanders", "count": [2, 4], "step": 22, "steps": [12, 34], "turn": 0.28, "margin": 20},
-   "style": {"type": "double", "width": 3.2, "wall": 1.1, "wall_color": [104, 136, 176], "fill": [232, 241, 248], "rough": true, "end_cap": "square",
-             "ticks": {"street": 0.4, "prob": 0.7, "color": [120, 196, 228], "length": 6.5, "width": 1.6}}},
-  {"name": "étage supérieur", "role": "cible",
-   "layout": {"type": "streets", "tries": 440, "step": 18, "main_dirs": 0.8, "sinuous": 0.5, "drift": 0.05, "bend": 0.22, "bend_angle": [0.35, 1.1],
-              "straight_drift": 0.012, "straight_bend": 0.05, "straight_bend_angle": [0.2, 0.7], "length": [200.0, 1400.0],
-              "node_gap": 28, "parallel_gap": 16, "drop": 0.06, "min_component": 400, "stub": 12,
-              "near_miss": "join", "dead_end_gap": 26},
-   "style": {"type": "double", "width": {"choice": [2.0, 2.8, 4.5, 7.0], "weights": [0.65, 0.22, 0.09, 0.04]}, "wall": [1.0, 1.4],
-             "wall_color": {"gray": [112, 152]}, "fill": [255, 255, 255],
-             "rough": {"thickness": [0.8, 1.25], "gray": 14, "every": 7}, "end_cap": "square",
-             "holes": {"name": "trou dans le mur", "every": 320, "length": [1.0, 2.2]}},
+  {
+   "name": "étage inférieur",
+   "role": "leurre",
+   "layout": {
+    "type": "meanders",
+    "count": [
+     2,
+     4
+    ],
+    "step": 22,
+    "steps": [
+     12,
+     34
+    ],
+    "turn": 0.28,
+    "margin": 20
+   },
+   "style": {
+    "type": "double",
+    "width": 3.2,
+    "wall": 1.1,
+    "wall_color": [
+     104,
+     136,
+     176
+    ],
+    "fill": [
+     232,
+     241,
+     248
+    ],
+    "rough": true,
+    "end_cap": "square",
+    "ticks": {
+     "street": 0.4,
+     "prob": 0.7,
+     "color": [
+      120,
+      196,
+      228
+     ],
+     "length": 6.5,
+     "width": 1.6
+    }
+   }
+  },
+  {
+   "name": "étage supérieur",
+   "role": "cible",
+   "layout": {
+    "type": "streets",
+    "tries": 440,
+    "step": 18,
+    "main_dirs": 0.8,
+    "sinuous": 0.5,
+    "drift": 0.05,
+    "bend": 0.22,
+    "bend_angle": [
+     0.35,
+     1.1
+    ],
+    "straight_drift": 0.012,
+    "straight_bend": 0.05,
+    "straight_bend_angle": [
+     0.2,
+     0.7
+    ],
+    "length": [
+     200.0,
+     1400.0
+    ],
+    "node_gap": 28,
+    "parallel_gap": 16,
+    "drop": 0.06,
+    "min_component": 400,
+    "stub": 12,
+    "near_miss": "join",
+    "dead_end_gap": 26
+   },
+   "style": {
+    "type": "double",
+    "width": {
+     "choice": [
+      2.0,
+      2.8,
+      4.5,
+      7.0
+     ],
+     "weights": [
+      0.65,
+      0.22,
+      0.09,
+      0.04
+     ]
+    },
+    "wall": [
+     1.0,
+     1.4
+    ],
+    "wall_color": {
+     "gray": [
+      112,
+      152
+     ]
+    },
+    "fill": [
+     255,
+     255,
+     255
+    ],
+    "rough": {
+     "thickness": [
+      0.8,
+      1.25
+     ],
+     "gray": 14,
+     "every": 7
+    },
+    "end_cap": "square",
+    "holes": {
+     "name": "trou dans le mur",
+     "every": 320,
+     "length": [
+      1.0,
+      2.2
+     ]
+    }
+   },
    "features": [
-    {"type": "roundabout", "name": "rond-point", "max": 2, "r": 19.5, "max_width": 5, "ring": {"w": 3.0, "wall": 1.3, "color": 140},
+    {
+     "type": "roundabout",
+     "name": "rond-point",
+     "max": 2,
+     "r": 19.5,
+     "max_width": 5,
+     "ring": {
+      "w": 3.0,
+      "wall": 1.3,
+      "color": 140
+     },
      "variants": [
-      {"name": "cercle noir", "weight": 2, "shape": [{"circle": 16.6, "color": 150, "width": 1.2}, {"circle": 11.2, "color": [12, 12, 16], "width": 2.2},
-                                                    {"circle": 8.0, "color": 190, "width": 0.9}, {"circle": 3.6, "color": 175, "width": 1.0}]},
-      {"name": "cercles gris", "weight": 1, "shape": [{"circle": 16.6, "color": 150, "width": 1.2}, {"circle": 10.0, "color": 165, "width": 1.0}]},
-      {"name": "nu", "weight": 1, "shape": [{"circle": 16.6, "color": 150, "width": 1.2}]}]},
-    {"type": "closure", "name": "passage fermé", "count": 4, "half_gap": 2.5,
-     "shape": [{"rect": ["full", 5.0], "fill": "wall"},
-               {"rect": ["full+3.5", 3.6], "fill": [26, 52, 170], "outline": [10, 12, 30], "ow": 0.8}]},
-    {"type": "niche", "name": "niche", "every": 170, "depth": [4.5, 7.5], "max_width": 3, "cap": "square"}
-   ]}
+      {
+       "name": "cercle noir",
+       "weight": 2,
+       "shape": [
+        {
+         "circle": 16.6,
+         "color": 150,
+         "width": 1.2
+        },
+        {
+         "circle": 11.2,
+         "color": [
+          12,
+          12,
+          16
+         ],
+         "width": 2.2
+        },
+        {
+         "circle": 8.0,
+         "color": 190,
+         "width": 0.9
+        },
+        {
+         "circle": 3.6,
+         "color": 175,
+         "width": 1.0
+        }
+       ]
+      },
+      {
+       "name": "cercles gris",
+       "weight": 1,
+       "shape": [
+        {
+         "circle": 16.6,
+         "color": 150,
+         "width": 1.2
+        },
+        {
+         "circle": 10.0,
+         "color": 165,
+         "width": 1.0
+        }
+       ]
+      },
+      {
+       "name": "nu",
+       "weight": 1,
+       "shape": [
+        {
+         "circle": 16.6,
+         "color": 150,
+         "width": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "closure",
+     "name": "passage fermé",
+     "count": 4,
+     "half_gap": 2.5,
+     "shape": [
+      {
+       "rect": [
+        "full",
+        5.0
+       ],
+       "fill": "wall"
+      },
+      {
+       "rect": [
+        "full+3.5",
+        3.6
+       ],
+       "fill": [
+        26,
+        52,
+        170
+       ],
+       "outline": [
+        10,
+        12,
+        30
+       ],
+       "ow": 0.8
+      }
+     ]
+    },
+    {
+     "type": "niche",
+     "name": "niche",
+     "every": 170,
+     "depth": [
+      4.5,
+      7.5
+     ],
+     "max_width": 3,
+     "cap": "square"
+    }
+   ]
+  }
  ],
  "signs": [
-  {"name": "passage entre étages", "r": 10,
-   "anchor": {"type": "crossing", "layer": "étage supérieur", "with": "étage inférieur", "prob": 0.4, "aside": {"prob": 0.5, "gap": 4.5}},
+  {
+   "name": "passage entre étages",
+   "r": 10,
+   "anchor": {
+    "type": "crossing",
+    "layer": "étage supérieur",
+    "with": "étage inférieur",
+    "prob": 0.4,
+    "aside": {
+     "prob": 0.5,
+     "gap": 4.5
+    }
+   },
    "variants": [
-    {"name": "carré barré", "weight": 2, "shape": [{"rect": [11, 11], "fill": [255, 255, 255], "outline": [10, 10, 14], "ow": 1.7},
-                                                  {"line": [[-5.5, -5.5], [5.5, 5.5]], "color": [10, 10, 14], "width": 1.4},
-                                                  {"line": [[-5.5, 5.5], [5.5, -5.5]], "color": [10, 10, 14], "width": 1.4}]},
-    {"name": "cercle barré", "weight": 1, "shape": [{"circle": 5.6, "color": [10, 10, 14], "width": 1.7, "fill": [255, 255, 255]},
-                                                   {"line": [[-3.6, -3.6], [3.6, 3.6]], "color": [10, 10, 14], "width": 1.3},
-                                                   {"line": [[-3.6, 3.6], [3.6, -3.6]], "color": [10, 10, 14], "width": 1.3}]}]},
-  {"name": "puits", "r": 8,
-   "anchor": {"type": "end", "layer": "étage supérieur", "prob": 0.2, "offset": [0.0, 2.5]},
+    {
+     "name": "carré barré",
+     "weight": 2,
+     "shape": [
+      {
+       "rect": [
+        11,
+        11
+       ],
+       "fill": [
+        255,
+        255,
+        255
+       ],
+       "outline": [
+        10,
+        10,
+        14
+       ],
+       "ow": 1.7
+      },
+      {
+       "line": [
+        [
+         -5.5,
+         -5.5
+        ],
+        [
+         5.5,
+         5.5
+        ]
+       ],
+       "color": [
+        10,
+        10,
+        14
+       ],
+       "width": 1.4
+      },
+      {
+       "line": [
+        [
+         -5.5,
+         5.5
+        ],
+        [
+         5.5,
+         -5.5
+        ]
+       ],
+       "color": [
+        10,
+        10,
+        14
+       ],
+       "width": 1.4
+      }
+     ]
+    },
+    {
+     "name": "cercle barré",
+     "weight": 1,
+     "shape": [
+      {
+       "circle": 5.6,
+       "color": [
+        10,
+        10,
+        14
+       ],
+       "width": 1.7,
+       "fill": [
+        255,
+        255,
+        255
+       ]
+      },
+      {
+       "line": [
+        [
+         -3.6,
+         -3.6
+        ],
+        [
+         3.6,
+         3.6
+        ]
+       ],
+       "color": [
+        10,
+        10,
+        14
+       ],
+       "width": 1.3
+      },
+      {
+       "line": [
+        [
+         -3.6,
+         3.6
+        ],
+        [
+         3.6,
+         -3.6
+        ]
+       ],
+       "color": [
+        10,
+        10,
+        14
+       ],
+       "width": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "puits",
+   "r": 8,
+   "anchor": {
+    "type": "end",
+    "layer": "étage supérieur",
+    "prob": 0.2,
+    "offset": [
+     0.0,
+     2.5
+    ]
+   },
    "variants": [
-    {"name": "sans échelons", "shape": [{"circle": 7.0, "color": [10, 10, 14], "width": 1.9, "fill": [255, 255, 255]}, {"circle": 3.6, "color": [10, 10, 14], "width": 1.3}]},
-    {"name": "ancien", "shape": [{"circle": 6.5, "color": [150, 185, 210], "width": 1.6, "fill": [255, 255, 255]}]},
-    {"name": "à échelons", "shape": [{"circle": 7.0, "color": [10, 10, 14], "width": 2.6, "fill": [255, 255, 255]}, {"circle": 2.8, "color": [10, 10, 14], "width": 1.1},
-                                    {"line": [[3.0, 3.0], [5.9, 5.9]], "color": 255, "width": 1.3}, {"line": [[-3.0, 3.0], [-5.9, 5.9]], "color": 255, "width": 1.3},
-                                    {"line": [[3.0, -3.0], [5.9, -5.9]], "color": 255, "width": 1.3}, {"line": [[-3.0, -3.0], [-5.9, -5.9]], "color": 255, "width": 1.3}]}
-   ]},
-  {"name": "puits", "r": 8,
-   "anchor": {"type": "node", "layer": "étage supérieur", "prob": 0.04},
-   "shape": [{"circle": 7.0, "color": [10, 10, 14], "width": 1.9, "fill": [255, 255, 255]}, {"circle": 3.6, "color": [10, 10, 14], "width": 1.3}]},
-  {"name": "plaque", "r": 7,
-   "anchor": {"type": "beside", "layer": "étage supérieur", "every": 260, "gap": 1.6, "tilt": [-0.22, 0.22]},
-   "shape": [{"rect": [5.2, 2.1], "fill": [16, 26, 72]}],
-   "label": {"name": "étiquette", "size": [17.0, 23.0], "color": [22, 28, 58], "two_lines": 0.5, "dist": [34.0, 85.0],
-             "texts": [["rue", "avenue", "allée", "chemin", "boulevard", "impasse", "passage", "carrefour"],
-                       ["du midi", "de l'est", "des morts", "saint jacques", "de montrouge", "du couchant", "dareau", "de la tombe", "du puits",
-                        "des carriers", "de gentilly", "du levant", "boulard", "lalande", "daguerre", "du nord", "humboldt", "de la santé",
-                        "sarrette", "des piliers", "du champ", "neuve", "basse", "de sceaux", "cassini", "leclerc"]],
-             "leader": {"name": "trait de rappel", "color": [12, 12, 18], "width": 1.7, "bend": 0.3}}},
-  {"name": "nom de lieu",
-   "anchor": {"type": "free", "count": [2, 4]},
-   "label": {"name": "étiquette", "size": [28.0, 40.0], "fonts": ["LiberationSansNarrow-Bold"], "color": [22, 28, 58], "dist": 0, "off_network": false,
-             "texts": ["SALLE Z", "LE CELLIER", "CABINET", "LA PLAGE", "ABRI", "GALERIE DES PROMOS", "LE BUNKER", "OSSUAIRE", "LA FORGE"]}}
+    {
+     "name": "sans échelons",
+     "shape": [
+      {
+       "circle": 7.0,
+       "color": [
+        10,
+        10,
+        14
+       ],
+       "width": 1.9,
+       "fill": [
+        255,
+        255,
+        255
+       ]
+      },
+      {
+       "circle": 3.6,
+       "color": [
+        10,
+        10,
+        14
+       ],
+       "width": 1.3
+      }
+     ]
+    },
+    {
+     "name": "ancien",
+     "shape": [
+      {
+       "circle": 6.5,
+       "color": [
+        150,
+        185,
+        210
+       ],
+       "width": 1.6,
+       "fill": [
+        255,
+        255,
+        255
+       ]
+      }
+     ]
+    },
+    {
+     "name": "à échelons",
+     "shape": [
+      {
+       "circle": 7.0,
+       "color": [
+        10,
+        10,
+        14
+       ],
+       "width": 2.6,
+       "fill": [
+        255,
+        255,
+        255
+       ]
+      },
+      {
+       "circle": 2.8,
+       "color": [
+        10,
+        10,
+        14
+       ],
+       "width": 1.1
+      },
+      {
+       "line": [
+        [
+         3.0,
+         3.0
+        ],
+        [
+         5.9,
+         5.9
+        ]
+       ],
+       "color": 255,
+       "width": 1.3
+      },
+      {
+       "line": [
+        [
+         -3.0,
+         3.0
+        ],
+        [
+         -5.9,
+         5.9
+        ]
+       ],
+       "color": 255,
+       "width": 1.3
+      },
+      {
+       "line": [
+        [
+         3.0,
+         -3.0
+        ],
+        [
+         5.9,
+         -5.9
+        ]
+       ],
+       "color": 255,
+       "width": 1.3
+      },
+      {
+       "line": [
+        [
+         -3.0,
+         -3.0
+        ],
+        [
+         -5.9,
+         -5.9
+        ]
+       ],
+       "color": 255,
+       "width": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "puits",
+   "r": 8,
+   "anchor": {
+    "type": "node",
+    "layer": "étage supérieur",
+    "prob": 0.04
+   },
+   "shape": [
+    {
+     "circle": 7.0,
+     "color": [
+      10,
+      10,
+      14
+     ],
+     "width": 1.9,
+     "fill": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "circle": 3.6,
+     "color": [
+      10,
+      10,
+      14
+     ],
+     "width": 1.3
+    }
+   ]
+  },
+  {
+   "name": "plaque",
+   "r": 7,
+   "anchor": {
+    "type": "beside",
+    "layer": "étage supérieur",
+    "every": 260,
+    "gap": 1.6,
+    "tilt": [
+     -0.22,
+     0.22
+    ]
+   },
+   "shape": [
+    {
+     "rect": [
+      5.2,
+      2.1
+     ],
+     "fill": [
+      16,
+      26,
+      72
+     ]
+    }
+   ],
+   "label": {
+    "name": "étiquette",
+    "size": [
+     16.0,
+     26.0
+    ],
+    "color": [
+     22,
+     28,
+     58
+    ],
+    "two_lines": 0.5,
+    "dist": [
+     34.0,
+     85.0
+    ],
+    "texts": [
+     [
+      "rue",
+      "avenue",
+      "allée",
+      "chemin",
+      "boulevard",
+      "impasse",
+      "passage",
+      "carrefour"
+     ],
+     [
+      "du midi",
+      "de l'est",
+      "des morts",
+      "saint jacques",
+      "de montrouge",
+      "du couchant",
+      "dareau",
+      "de la tombe",
+      "du puits",
+      "des carriers",
+      "de gentilly",
+      "du levant",
+      "boulard",
+      "lalande",
+      "daguerre",
+      "du nord",
+      "humboldt",
+      "de la santé",
+      "sarrette",
+      "des piliers",
+      "du champ",
+      "neuve",
+      "basse",
+      "de sceaux",
+      "cassini",
+      "leclerc"
+     ]
+    ],
+    "leader": {
+     "name": "trait de rappel",
+     "color": [
+      12,
+      12,
+      18
+     ],
+     "width": 1.7,
+     "bend": 0.3
+    },
+    "angle": {
+     "choice": [
+      0.0,
+      [
+       -1.3,
+       1.3
+      ]
+     ],
+     "weights": [
+      0.35,
+      0.65
+     ]
+    },
+    "font_choice": [
+     "LiberationSansNarrow-Regular",
+     "LiberationSansNarrow-Bold",
+     "NimbusSansNarrow-Regular",
+     "NimbusSansNarrow-Bold",
+     "DejaVuSansCondensed"
+    ]
+   }
+  },
+  {
+   "name": "nom de lieu",
+   "anchor": {
+    "type": "free",
+    "count": [
+     2,
+     4
+    ]
+   },
+   "label": {
+    "name": "étiquette",
+    "size": [
+     28.0,
+     40.0
+    ],
+    "fonts": [
+     "LiberationSansNarrow-Bold"
+    ],
+    "color": [
+     22,
+     28,
+     58
+    ],
+    "dist": 0,
+    "off_network": false,
+    "texts": [
+     "SALLE Z",
+     "LE CELLIER",
+     "CABINET",
+     "LA PLAGE",
+     "ABRI",
+     "GALERIE DES PROMOS",
+     "LE BUNKER",
+     "OSSUAIRE",
+     "LA FORGE"
+    ],
+    "angle": {
+     "choice": [
+      0.0,
+      [
+       -1.3,
+       1.3
+      ]
+     ],
+     "weights": [
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "paragraphe",
+   "anchor": {
+    "type": "free",
+    "count": [
+     2,
+     5
+    ]
+   },
+   "label": {
+    "name": "paragraphe",
+    "lines": [
+     4,
+     14
+    ],
+    "words_per_line": [
+     5,
+     10
+    ],
+    "size": [
+     7.0,
+     11.0
+    ],
+    "color": {
+     "choice": [
+      [
+       22,
+       28,
+       58
+      ],
+      [
+       60,
+       60,
+       70
+      ],
+      [
+       150,
+       30,
+       60
+      ]
+     ]
+    },
+    "dist": 0,
+    "off_network": true,
+    "align": "left",
+    "font_choice": [
+     "LiberationSansNarrow-Regular",
+     "DejaVuSansCondensed",
+     "NimbusSansNarrow-Regular"
+    ],
+    "texts": [
+     "les",
+     "carrières",
+     "de",
+     "galerie",
+     "sous",
+     "la",
+     "rue",
+     "ancien",
+     "puits",
+     "accès",
+     "interdit",
+     "par",
+     "arrêté",
+     "du",
+     "niveau",
+     "inférieur",
+     "escalier",
+     "salle",
+     "voie",
+     "ossuaire",
+     "est",
+     "et",
+     "cette",
+     "partie",
+     "fut",
+     "consolidée",
+     "en",
+     "1777",
+     "vers",
+     "le",
+     "nord",
+     "des",
+     "eaux",
+     "remblais",
+     "hagues",
+     "bourrages",
+     "plaque",
+     "gravée",
+     "inspection",
+     "générale"
+    ]
+   }
+  },
+  {
+   "name": "puits",
+   "r": 8,
+   "anchor": {
+    "type": "on",
+    "layer": "étage supérieur",
+    "every": 2500
+   },
+   "shape": [
+    {
+     "circle": 7.0,
+     "color": [
+      10,
+      10,
+      14
+     ],
+     "width": 1.9,
+     "fill": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "circle": 3.6,
+     "color": [
+      10,
+      10,
+      14
+     ],
+     "width": 1.3
+    }
+   ]
+  }
  ],
- "render": {"supersample": 4, "resample": "lanczos", "blur": 0, "noise": 0, "noise_ink": 0, "paper_var": 0, "jpeg": 97, "subsampling": "4:4:4"}
+ "render": {
+  "supersample": 4,
+  "resample": "lanczos",
+  "blur": 0,
+  "noise": 0,
+  "noise_ink": 0,
+  "paper_var": 0,
+  "jpeg": 97,
+  "subsampling": "4:4:4"
+ }
 }

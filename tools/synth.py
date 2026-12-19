@@ -87,6 +87,8 @@ def set_path(doc, path, value):
     for i, k in enumerate(keys):
         last = i == len(keys) - 1
         if isinstance(cur, list):
+            if k == '+' and last:                       # --set signs.+={…} : ajoute un élément à la liste
+                cur.append(value); return
             idx = int(k) if k.lstrip('-').isdigit() else next((j for j, o in enumerate(cur) if isinstance(o, dict) and o.get('name') == k), None)
             if idx is None:
                 sys.exit(f'--set {path} : rien ne s\'appelle « {k} » ici ({", ".join(str(o.get("name", j)) for j, o in enumerate(cur) if isinstance(o, dict))})')
@@ -218,6 +220,36 @@ class Net:
                 out.append(c)
         return out
 
+    def traced(self):
+        """Le réseau à suivre : sans les arêtes dessinées mais hors de la vérité (`untraced` : une niche qu'on ne trace pas)."""
+        if not any(at.get('untraced') for at in self.e.values()):
+            return self
+        t = Net(); t.xy, t.n, t.open = self.xy, self.n, self.open
+        t.e = {k: at for k, at in self.e.items() if not at.get('untraced')}
+        return t
+
+    def clip(self, W, H):
+        """Le réseau tel qu'on le voit sur l'image : les voies sont coupées au bord (le bout y est « ouvert »), ce qui est
+        dessiné hors du cadre n'est pas dans la vérité."""
+        inside = lambda p: 0 <= p[0] <= W and 0 <= p[1] <= H
+        t = Net(); t.xy = dict(self.xy); t.n = self.n; t.open = {n for n in self.open if inside(self.xy[n])}
+        for (a, b), at in self.e.items():
+            ia, ib = inside(self.xy[a]), inside(self.xy[b])
+            if ia and ib:
+                t.e[(a, b)] = at
+            elif ia or ib:
+                i, o = (a, b) if ia else (b, a)
+                (x0, y0), (x1, y1) = self.xy[i], self.xy[o]; f = 1.0
+                for v0, v1, lim in ((x0, x1, 0), (x0, x1, W), (y0, y1, 0), (y0, y1, H)):
+                    if (v1 - lim) * (v0 - lim) < 0:
+                        f = min(f, (lim - v0) / (v1 - v0))
+                m = t.node(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f); t.open.add(m)
+                if math.dist(t.xy[m], t.xy[i]) > 0.3:
+                    t.e[(min(i, m), max(i, m))] = at
+                else:
+                    t.open.add(i)
+        return t
+
     def to_dict(self, extra=lambda n: {}):
         A = self.adj()
         return {'nodes': [{'id': n, 'x': round(p[0], 2), 'y': round(p[1], 2),
@@ -252,6 +284,7 @@ def lay_streets(rng, W, H, lay, sty, scale):
     min_sin = lay.get('min_cross_sin', 0.5)
     th = rng.uniform(0, math.pi)
     dirs = (th, th + math.pi / 2 + rng.uniform(-0.25, 0.25))
+    lay['_theta'] = th
     st, nodes = [], []
     C = 64; sgrid, ngrid = {}, {}                       # grilles : segments des rues gardées, carrefours et bouts
 
@@ -568,7 +601,8 @@ def feat_niche(rng, g, f, W, H, objects, scale):
             continue                                    # elle déboucherait dans une autre voie
         m = g.split(a, b, t)
         e = g.node(*end)
-        g.edge(m, e, **(at | {'w': val(rng, f.get('width'), at['w']), 'kind': 'niche', 'cap': f.get('cap', at.get('cap'))}))
+        g.edge(m, e, **(at | {'w': val(rng, f.get('width'), at['w']), 'kind': 'niche', 'cap': f.get('cap', at.get('cap')),
+                              'untraced': not f.get('traced', True)}))
         A = g.adj()
         objects.append({'type': f.get('name', 'niche'), 'role': 'info', 'src': 'feature', 'xy': [round(v, 1) for v in end]})
 
@@ -826,6 +860,8 @@ def bg_hatch(cv, rng, b, th, objects, scale):
         ImageDraw.Draw(mask).polygon([L_(p) for p in poly], fill=255)
         hat = Image.new('RGB', size, col(rng, b.get('fill'), cv.paper)); hd = ImageDraw.Draw(hat)
         a = rng.uniform(0, math.pi / 2); step = val(rng, b.get('step', [4.6, 5.6])); c_ = col(rng, b.get('color', 186))
+        if b.get('align'):                              # quadrillage dans le sens du plan (et donc des rues, avec background_align)
+            a = th + rng.gauss(0, 0.03)
         c = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2); R = max(max(xs) - min(xs), max(ys) - min(ys))
         for ang in ((a, a + math.pi / 2) if b.get('cross', True) else (a,)):
             d, n = (math.cos(ang), math.sin(ang)), (-math.sin(ang), math.cos(ang))
@@ -834,6 +870,26 @@ def bg_hatch(cv, rng, b, th, objects, scale):
                 hd.line([L_((c[0] + n[0] * o - d[0] * R, c[1] + n[1] * o - d[1] * R)), L_((c[0] + n[0] * o + d[0] * R, c[1] + n[1] * o + d[1] * R))],
                         fill=c_, width=max(1, int(b.get('width', 0.9) * S)))
                 o += step
+        hug = b.get('hug')
+        if hug and hug.get('layer') in getattr(cv, 'nets', {}):
+            # Le quadrillage s'arrête avant la voie et se ferme d'un trait qui longe son mur : entre le mur et ce trait, une
+            # bande claire de quelques pixels, qui ressemble à une voie fine et n'en est pas une (vu sur la vraie carte).
+            g = cv.nets[hug['layer']]; gap = val(rng, hug.get('gap', [2.0, 4.0])); bw = hug.get('width', 1.0)
+            bc = col(rng, hug.get('color', 150)); pc = col(rng, hug.get('fill'), cv.paper)
+            eds = [(k, at) for k, at in g.e.items() if not at.get('untraced') and at.get('kind') != 'niche'
+                   and max(g.xy[k[0]][0], g.xy[k[1]][0]) >= x0 and min(g.xy[k[0]][0], g.xy[k[1]][0]) <= x1
+                   and max(g.xy[k[0]][1], g.xy[k[1]][1]) >= y0 and min(g.xy[k[0]][1], g.xy[k[1]][1]) <= y1]
+            dg = val(rng, hug.get('double'), 0.0)        # bordure en double trait (deux traits séparés de `double` px), vue sur la vraie carte
+            passes = ((2 * gap + 2 * bw, bc), (2 * gap, pc))
+            if dg:
+                passes = ((2 * (gap + 2 * bw + dg), bc), (2 * (gap + bw + dg), pc)) + passes
+            for extra, color in passes:
+                for (u, v), at in eds:
+                    wd = (at['w'] + 2 * at['wall'] + extra) * S
+                    hd.line([L_(g.xy[u]), L_(g.xy[v])], fill=color, width=int(round(wd)))
+                    for n in (u, v):
+                        x, y = L_(g.xy[n]); r = wd / 2
+                        hd.ellipse([x - r, y - r, x + r, y + r], fill=color)
         cv.im.paste(hat, (x0 * S, y0 * S), mask); cv.dr = ImageDraw.Draw(cv.im)
         if b.get('border') is not None:
             cv.line(poly + poly[:1], col(rng, b['border']), 1.0)
@@ -965,6 +1021,9 @@ class Labels:
 
     def text_of(self, lb):
         t, rng = lb.get('texts', ['texte']), self.rng
+        if lb.get('lines'):                             # un paragraphe : plusieurs lignes de mots tirés au hasard
+            words = [w for part in t for w in (part if isinstance(part, list) else [part])]
+            return '\n'.join(' '.join(rng.choice(words) for _ in range(val(rng, lb.get('words_per_line', [4, 9])))) for _ in range(val(rng, lb['lines'])))
         text = ' '.join(rng.choice(part) for part in t) if t and isinstance(t[0], list) else rng.choice(t)
         if ' ' in text and rng.random() < lb.get('two_lines', 0.0):
             text = text.replace(' ', '\n', 1)
@@ -972,7 +1031,9 @@ class Labels:
 
     def place(self, lb, c, d, side, objects):
         cv, rng, S = self.cv, self.rng, self.cv.S
-        text = self.text_of(lb); f = cv.font(val(rng, lb.get('size', [13.0, 17.0])) * S, lb.get('fonts') or self.fonts)
+        text = self.text_of(lb)
+        fonts = [local_rng(c, 'police').choice(lb['font_choice'])] if lb.get('font_choice') else (lb.get('fonts') or self.fonts)
+        f = cv.font(val(rng, lb.get('size', [13.0, 17.0])) * S, fonts)
         color = col(rng, lb.get('color', [22, 28, 58])); name = lb.get('name', 'étiquette')
         if lb.get('along'):                             # écrit le long de la voie (nom de rue sur un plan de ville)
             text = text.replace('\n', ' '); ang = math.atan2(d[1], d[0])
@@ -993,8 +1054,12 @@ class Labels:
             objects.append({'type': name, 'role': 'zone', 'src': 'sign', 'texte': text,
                             'poly': [[round(c[0] + u[0] * a * hl + n[0] * b * ht, 1), round(c[1] + u[1] * a * hl + n[1] * b * ht, 1)] for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]})
             return
-        tb = cv.dr.multiline_textbbox((0, 0), text, font=f, align='center', spacing=0)
+        tb = cv.dr.multiline_textbbox((0, 0), text, font=f, align=lb.get('align', 'center'), spacing=0)
         tw, th_ = (tb[2] - tb[0]) / S, (tb[3] - tb[1]) / S
+        rot = val(local_rng(c, 'angle'), lb.get('angle'), 0.0)      # texte penché (radians) : sur la vraie carte, les noms suivent les galeries
+        if rot:
+            tw0, th0 = tw, th_
+            tw, th_ = abs(tw0 * math.cos(rot)) + abs(th0 * math.sin(rot)), abs(tw0 * math.sin(rot)) + abs(th0 * math.cos(rot))
         dist = lb.get('dist', [34.0, 85.0]); best = None
         for _ in range(40):                              # l'étiquette cherche une place libre près de son signe, de son côté
             if not dist:
@@ -1014,7 +1079,13 @@ class Labels:
             return
         _, box, (cx, cy) = best
         self.boxes.append(box)
-        cv.dr.multiline_text(cv.P((box[0] - tb[0] / S, box[1] - tb[1] / S)), text, fill=color, font=f, align='center', spacing=0)
+        if rot:
+            tmp = Image.new('RGBA', (int(tb[2] - tb[0]) + 4, int(tb[3] - tb[1]) + 4), (0, 0, 0, 0))
+            ImageDraw.Draw(tmp).multiline_text((2 - tb[0], 2 - tb[1]), text, fill=color + (255,), font=f, align=lb.get('align', 'center'), spacing=0)
+            tmp = tmp.rotate(-math.degrees(rot), expand=True, resample=Image.BICUBIC)
+            cv.im.paste(tmp, (int(cx * S - tmp.width / 2), int(cy * S - tmp.height / 2)), tmp); cv.dr = ImageDraw.Draw(cv.im)
+        else:
+            cv.dr.multiline_text(cv.P((box[0] - tb[0] / S, box[1] - tb[1] / S)), text, fill=color, font=f, align=lb.get('align', 'center'), spacing=0)
         objects.append({'type': name, 'role': 'zone', 'src': 'sign', 'box': [round(v, 1) for v in box], 'texte': text.replace('\n', ' ')})
         ld = lb.get('leader')
         if ld and dist:                                 # le trait de rappel : une courbe du bord de l'étiquette au signe
@@ -1051,7 +1122,10 @@ def generate(profile, seed, W, H):
         for o in objects[mark:]:
             o['layer'] = ly['name']
         nets[ly['name']] = g; roles[ly['name']] = ly.get('role', 'cible')
+    cv.nets = nets
     th = rng.uniform(0, math.pi)                        # 2. le fond
+    if profile.get('background_align'):                 # le plan du fond suit les directions des rues du réseau nommé
+        th = next((ly['layout'].get('_theta', th) for ly in profile['layers'] if ly['name'] == profile['background_align']), th)
     for b in profile.get('background', []):
         if b['type'] not in BACKGROUNDS:
             sys.exit(f'fond inconnu {b["type"]!r} (connus : {", ".join(BACKGROUNDS)})')
@@ -1110,8 +1184,9 @@ def write(out_dir, name, profile, seed, im, nets, roles, objects, fmt=None):
     else:
         im.save(path, quality=rd.get('jpeg', 90), subsampling={'4:4:4': 0, '4:2:2': 1, '4:2:0': 2}[rd.get('subsampling', '4:2:0')])
     target = next(n for n, r in roles.items() if r == 'cible')
-    g = nets[target]; ud = g.to_dict()
     W, H = im.size
+    nets = {n: net.traced().clip(W, H) for n, net in nets.items()}
+    g = nets[target]; ud = g.to_dict()
     mapinfo = {'id': name, 'name': f'Carte synthétique « {profile.get("name", "?")} » (graine {seed})', 'width': W, 'height': H}
     xs = [n['x'] for n in ud['nodes']] or [0]; ys = [n['y'] for n in ud['nodes']] or [0]
     zones = {'format': 'maptracer-zones/1', 'rev': 1, 'name': name, 'map': mapinfo, 'seeds': [],
