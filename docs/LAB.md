@@ -68,7 +68,7 @@ Tout est mesuré à 3 px près. « Zone complète » : la seule zone de la vraie
 | annotation de l'agent à l'aveugle (`bench-ho2`, avant corrections) | — | 94,0 % | 94,9 % | 13 / 21 | 4 |
 | pipeline « axe », 25 secondes d'entraînement sur 8 fausses cartes | non | 95,6 % | 78,2 % | | |
 | pipeline « axe », profil `nexus` version 3, 8 000 pas (`run1`) | non | 96,5 % | 88,6 % | 21 / 21 | 31, dont 4 hors niches |
-| **pipeline « axe », modèle final `axe-v1`** | non | AXE_R | AXE_P | AXE_J | AXE_X |
+| **pipeline « axe », modèle final `axe-v1`** | non | **96,4 %** | **93,2 %** | 20 / 21 | 19, dont 3 hors niches |
 
 La pipeline « axe » trace toute la vraie carte (6 307 × 6 307 px) en 11 secondes. Sur les fausses cartes mises de côté,
 elle retrouve plus de 99,9 % du réseau avec plus de 99,9 % de précision ; convertie en graphe et passée à
@@ -107,7 +107,15 @@ Lecture, au bruit près (0,3 point de rappel, 0,7 de précision, 200 px de texte
 **Le modèle final `axe-v1`** : 384 fausses cartes (144 du profil `nexus`, 144 de `nexus-bordure`, et 96 cartes aux
 traits et aux culs-de-sac variés pour la robustesse), 20 000 pas.
 
-AXE_FINAL
+Sur la zone complète de la vraie carte : rappel 96,4 %, précision 93,2 %, 20 carrefours sur 21, et 78 px tracés à
+tort dans la zone de texte (1 863 px au départ). Sur les trois jeux de fausses cartes mises de côté : plus de 99,98 %
+en rappel comme en précision. Le mélange a donc donné la précision du double trait sans en payer le rappel.
+
+REPLIQUE
+
+Le modèle est versionné dans `models/axe-v1/` (27 Mo, recette et limites dans son `NOTES.md`). Le lot `axe-1` de la
+page de validation présente douze fenêtres de la vraie carte prises au hasard avec son tracé : les marques qu'Antoine y
+posera sont des faits sur la carte, et serviront à juger les modèles suivants ailleurs que sur la seule zone complète.
 
 ### Ce qu'elle ne sait pas faire
 
