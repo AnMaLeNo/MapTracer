@@ -870,6 +870,22 @@ def bg_hatch(cv, rng, b, th, objects, scale):
                 hd.line([L_((c[0] + n[0] * o - d[0] * R, c[1] + n[1] * o - d[1] * R)), L_((c[0] + n[0] * o + d[0] * R, c[1] + n[1] * o + d[1] * R))],
                         fill=c_, width=max(1, int(b.get('width', 0.9) * S)))
                 o += step
+        hug = b.get('hug')
+        if hug and hug.get('layer') in getattr(cv, 'nets', {}):
+            # Le quadrillage s'arrête avant la voie et se ferme d'un trait qui longe son mur : entre le mur et ce trait, une
+            # bande claire de quelques pixels, qui ressemble à une voie fine et n'en est pas une (vu sur la vraie carte).
+            g = cv.nets[hug['layer']]; gap = val(rng, hug.get('gap', [2.0, 4.0])); bw = hug.get('width', 1.0)
+            bc = col(rng, hug.get('color', 150)); pc = col(rng, hug.get('fill'), cv.paper)
+            eds = [(k, at) for k, at in g.e.items() if not at.get('untraced') and at.get('kind') != 'niche'
+                   and max(g.xy[k[0]][0], g.xy[k[1]][0]) >= x0 and min(g.xy[k[0]][0], g.xy[k[1]][0]) <= x1
+                   and max(g.xy[k[0]][1], g.xy[k[1]][1]) >= y0 and min(g.xy[k[0]][1], g.xy[k[1]][1]) <= y1]
+            for extra, color in ((2 * gap + 2 * bw, bc), (2 * gap, pc)):
+                for (u, v), at in eds:
+                    wd = (at['w'] + 2 * at['wall'] + extra) * S
+                    hd.line([L_(g.xy[u]), L_(g.xy[v])], fill=color, width=int(round(wd)))
+                    for n in (u, v):
+                        x, y = L_(g.xy[n]); r = wd / 2
+                        hd.ellipse([x - r, y - r, x + r, y + r], fill=color)
         cv.im.paste(hat, (x0 * S, y0 * S), mask); cv.dr = ImageDraw.Draw(cv.im)
         if b.get('border') is not None:
             cv.line(poly + poly[:1], col(rng, b['border']), 1.0)
@@ -1001,6 +1017,9 @@ class Labels:
 
     def text_of(self, lb):
         t, rng = lb.get('texts', ['texte']), self.rng
+        if lb.get('lines'):                             # un paragraphe : plusieurs lignes de mots tirés au hasard
+            words = [w for part in t for w in (part if isinstance(part, list) else [part])]
+            return '\n'.join(' '.join(rng.choice(words) for _ in range(val(rng, lb.get('words_per_line', [4, 9])))) for _ in range(val(rng, lb['lines'])))
         text = ' '.join(rng.choice(part) for part in t) if t and isinstance(t[0], list) else rng.choice(t)
         if ' ' in text and rng.random() < lb.get('two_lines', 0.0):
             text = text.replace(' ', '\n', 1)
@@ -1031,7 +1050,7 @@ class Labels:
             objects.append({'type': name, 'role': 'zone', 'src': 'sign', 'texte': text,
                             'poly': [[round(c[0] + u[0] * a * hl + n[0] * b * ht, 1), round(c[1] + u[1] * a * hl + n[1] * b * ht, 1)] for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]})
             return
-        tb = cv.dr.multiline_textbbox((0, 0), text, font=f, align='center', spacing=0)
+        tb = cv.dr.multiline_textbbox((0, 0), text, font=f, align=lb.get('align', 'center'), spacing=0)
         tw, th_ = (tb[2] - tb[0]) / S, (tb[3] - tb[1]) / S
         rot = val(local_rng(c, 'angle'), lb.get('angle'), 0.0)      # texte penché (radians) : sur la vraie carte, les noms suivent les galeries
         if rot:
@@ -1058,11 +1077,11 @@ class Labels:
         self.boxes.append(box)
         if rot:
             tmp = Image.new('RGBA', (int(tb[2] - tb[0]) + 4, int(tb[3] - tb[1]) + 4), (0, 0, 0, 0))
-            ImageDraw.Draw(tmp).multiline_text((2 - tb[0], 2 - tb[1]), text, fill=color + (255,), font=f, align='center', spacing=0)
+            ImageDraw.Draw(tmp).multiline_text((2 - tb[0], 2 - tb[1]), text, fill=color + (255,), font=f, align=lb.get('align', 'center'), spacing=0)
             tmp = tmp.rotate(-math.degrees(rot), expand=True, resample=Image.BICUBIC)
             cv.im.paste(tmp, (int(cx * S - tmp.width / 2), int(cy * S - tmp.height / 2)), tmp); cv.dr = ImageDraw.Draw(cv.im)
         else:
-            cv.dr.multiline_text(cv.P((box[0] - tb[0] / S, box[1] - tb[1] / S)), text, fill=color, font=f, align='center', spacing=0)
+            cv.dr.multiline_text(cv.P((box[0] - tb[0] / S, box[1] - tb[1] / S)), text, fill=color, font=f, align=lb.get('align', 'center'), spacing=0)
         objects.append({'type': name, 'role': 'zone', 'src': 'sign', 'box': [round(v, 1) for v in box], 'texte': text.replace('\n', ' ')})
         ld = lb.get('leader')
         if ld and dist:                                 # le trait de rappel : une courbe du bord de l'étiquette au signe
@@ -1099,6 +1118,7 @@ def generate(profile, seed, W, H):
         for o in objects[mark:]:
             o['layer'] = ly['name']
         nets[ly['name']] = g; roles[ly['name']] = ly.get('role', 'cible')
+    cv.nets = nets
     th = rng.uniform(0, math.pi)                        # 2. le fond
     if profile.get('background_align'):                 # le plan du fond suit les directions des rues du réseau nommé
         th = next((ly['layout'].get('_theta', th) for ly in profile['layers'] if ly['name'] == profile['background_align']), th)

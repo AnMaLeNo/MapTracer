@@ -183,9 +183,10 @@ def skeleton(p, thr=0.5, min_px=6):
     return skeletonize(m)
 
 
-def to_graph(sk, off=(0, 0), prune=3.0, simplify=0.6):
+def to_graph(sk, off=(0, 0), prune=3.0, simplify=0.6, min_len=14.0):
     """Squelette → graphe : chaque pixel de degré ≠ 2 (bout, carrefour) est un nœud, les chaînes entre eux des arêtes
-    simplifiées (Douglas-Peucker). Les barbes de moins de `prune` px sont retirées."""
+    simplifiées (Douglas-Peucker). Les barbes de moins de `prune` px sont retirées, ainsi que les morceaux isolés de
+    moins de `min_len` px au total (des miettes : un bout de lettre, un signe)."""
     ys, xs = np.nonzero(sk)
     idx = {(int(x), int(y)): i for i, (x, y) in enumerate(zip(xs, ys))}
     nb = [[] for _ in idx]
@@ -218,6 +219,19 @@ def to_graph(sk, off=(0, 0), prune=3.0, simplify=0.6):
     deg = {i: len(nb[i]) for i in special}
     length = lambda c: sum(math.dist(P[u], P[v]) for u, v in zip(c, c[1:]))
     keep = [c for c in chains if not (length(c) < prune and (deg.get(c[0], 2) == 1) != (deg.get(c[-1], 2) == 1))]
+    if min_len > 0:                                      # morceaux isolés : composantes du graphe des chaînes
+        root = {}
+
+        def find(u):
+            while root.setdefault(u, u) != u:
+                root[u] = root[root[u]]; u = root[u]
+            return u
+        for c in keep:
+            root[find(c[0])] = find(c[-1])
+        tot = {}
+        for c in keep:
+            tot[find(c[0])] = tot.get(find(c[0]), 0.0) + length(c)
+        keep = [c for c in keep if tot[find(c[0])] >= min_len]
 
     def dp(pts, eps):
         if len(pts) < 3:
@@ -243,6 +257,26 @@ def to_graph(sk, off=(0, 0), prune=3.0, simplify=0.6):
     for n in nodes:
         n['kind'] = 'intersection' if d.get(n['id'], 0) >= 3 else ('end' if d.get(n['id'], 0) == 1 else 'normal')
     return {'nodes': nodes, 'edges': edges}
+
+
+def niche_junctions(g, max_len=10.0):
+    """Les carrefours qui ne sont qu'un départ de niche : une de leurs branches finit en cul-de-sac à moins de `max_len` px."""
+    xy = {n['id']: (n['x'], n['y']) for n in g['nodes']}; kind = {n['id']: n['kind'] for n in g['nodes']}
+    adj = {}
+    for u, v in g['edges']:
+        adj.setdefault(u, []).append(v); adj.setdefault(v, []).append(u)
+    out = set()
+    for j in [n for n, k in kind.items() if k == 'intersection']:
+        for m in adj.get(j, ()):
+            prev, cur, L = j, m, math.dist(xy[j], xy[m])
+            while kind[cur] == 'normal' and L <= max_len:
+                nxt = [w for w in adj[cur] if w != prev]
+                if not nxt:
+                    break
+                prev, cur = cur, nxt[0]; L += math.dist(xy[prev], xy[cur])
+            if kind[cur] == 'end' and L <= max_len:
+                out.add(j); break
+    return out
 
 
 def zones_doc(g, name, size, bbox, model):
@@ -342,21 +376,34 @@ def diag(arr, sk, tm, path, z=3):
 def complete_zone():
     """La zone de la vraie carte annotée presque entièrement (humain + agent) : (boîte, masque de l'axe)."""
     import agent as A, mt_graph as G
-    box = (3560, 2500, 4100, 2830); segs = []
+    box = (3560, 2500, 4100, 2830); segs = []; junc = []
     for g in (A.replay(json.load(open(os.path.join(ROOT, 'data', 'agent', 'ho2-corrige.agent.json'), encoding='utf-8')))[0], G.load_graphs(REAL[1][0])[1][0][1]):
         segs += [((g.xy(u)[0] - box[0], g.xy(u)[1] - box[1]), (g.xy(v)[0] - box[0], g.xy(v)[1] - box[1])) for u, v in g.edges]
-    return box, axis_mask((box[2] - box[0], box[3] - box[1]), segs, 1) > 0
+        for n in g.nodes:                                # carrefours annotés, dans la zone, sans doublon entre les deux annotations
+            x, y = g.xy(n)
+            if g.degree(n) >= 3 and box[0] + 6 <= x <= box[2] - 6 and box[1] + 6 <= y <= box[3] - 6 and all(math.dist((x, y), q) > 8 for q in junc):
+                junc.append((x, y))
+    return box, axis_mask((box[2] - box[0], box[3] - box[1]), segs, 1) > 0, junc
+
+
+def junction_score(found, truth, tol=7.0):
+    """Carrefours : combien d'annotés sont retrouvés à `tol` px, combien de trouvés ne correspondent à aucun annoté."""
+    hit = sum(1 for t in truth if any(math.dist(t, f) <= tol for f in found))
+    extra = sum(1 for f in found if all(math.dist(t, f) > tol for t in truth))
+    return {'carrefours retrouvés': f'{hit}/{len(truth)}', 'carrefours en plus': extra}
 
 
 def cmd_evalgraph(a):
     """Un graphe quelconque (tracé du suiveur, session d'agent, zones) jugé sur la zone complète, avec la même mesure."""
     import agent as A
-    box, tm = complete_zone()
+    box, tm, junc = complete_zone()
     g = A.load_ref(a.graph)
     segs = [((g.xy(u)[0] - box[0], g.xy(u)[1] - box[1]), (g.xy(v)[0] - box[0], g.xy(v)[1] - box[1])) for u, v in g.edges]
     sk = axis_mask((box[2] - box[0], box[3] - box[1]), segs, 1) > 0
     r, p, n = pr(sk, tm)
-    print(f'{a.graph} sur la zone complète : rappel {r:.4f} · précision {p:.4f} · axe annoté {int(tm.sum())} px · tracé {n} px')
+    fj = [g.xy(m) for m in g.nodes if g.degree(m) >= 3 and box[0] <= g.xy(m)[0] <= box[2] and box[1] <= g.xy(m)[1] <= box[3]]
+    fj = [q for i, q in enumerate(fj) if all(math.dist(q, o) > 5 for o in fj[:i])]
+    print(f'{a.graph} sur la zone complète : rappel {r:.4f} · précision {p:.4f} · axe annoté {int(tm.sum())} px · tracé {n} px · {junction_score(fj, junc)}')
     if a.view:
         diag(np.asarray(Image.open(REAL_MAP).convert('RGB').crop(box)), sk, tm, a.view)
 
@@ -376,19 +423,20 @@ def cmd_eval(a):
         res[f'vraie ho{i}'] = {'rappel': round(r, 4), 'précision (plancher)': round(p, 4), 'axe annoté px': int(tm.sum()), 'squelette px': n}
     # La seule zone de la vraie carte annotée presque entièrement : l'humain, plus l'agent (session ho2-corrige, corrigée
     # par les marques de l'humain). La précision y veut dire quelque chose.
-    sess = os.path.join(ROOT, 'data', 'agent', 'ho2-corrige.agent.json')
-    if os.path.isfile(sess):
-        import agent as A
-        box = (3560, 2500, 4100, 2830); arr = np.asarray(real.crop(box))
-        segs = []
-        for g in (A.replay(json.load(open(sess, encoding='utf-8')))[0], G.load_graphs(REAL[1][0])[1][0][1]):
-            segs += [((g.xy(u)[0] - box[0], g.xy(u)[1] - box[1]), (g.xy(v)[0] - box[0], g.xy(v)[1] - box[1])) for u, v in g.edges]
-        tm = axis_mask((arr.shape[1], arr.shape[0]), segs, 1) > 0
-        sk = skeleton(heat(net, dev, arr), a.thr)
-        if a.views:
-            diag(arr, sk, tm, os.path.join(a.views, 'vraie-zone-complete.jpg'))
-        r, p, n = pr(sk, tm)
-        res['vraie, zone complète'] = {'rappel': round(r, 4), 'précision': round(p, 4), 'axe annoté px': int(tm.sum()), 'squelette px': n}
+    box, tm, junc = complete_zone()
+    arr = np.asarray(real.crop(box))
+    sk = skeleton(heat(net, dev, arr), a.thr)
+    if a.views:
+        diag(arr, sk, tm, os.path.join(a.views, 'vraie-zone-complete.jpg'))
+    r, p, n = pr(sk, tm)
+    g = to_graph(sk, (box[0], box[1])); nj = niche_junctions(g)
+    fj = [(m['x'], m['y']) for m in g['nodes'] if m['kind'] == 'intersection']
+    fj = [q for i, q in enumerate(fj) if all(math.dist(q, o) > 5 for o in fj[:i])]
+    js = junction_score(fj, junc)
+    hard = [(m['x'], m['y']) for m in g['nodes'] if m['kind'] == 'intersection' and m['id'] not in nj]
+    hard = [q for i, q in enumerate(hard) if all(math.dist(q, o) > 5 for o in hard[:i])]
+    js['dont hors niches'] = junction_score(hard, junc)['carrefours en plus']
+    res['vraie, zone complète'] = {'rappel': round(r, 4), 'précision': round(p, 4), 'axe annoté px': int(tm.sum()), 'squelette px': n} | js
     for d in a.synth or []:
         R = P = N = T = 0
         for f in sorted(glob.glob(os.path.join(d, '*.truth.json')))[:a.max_maps]:
