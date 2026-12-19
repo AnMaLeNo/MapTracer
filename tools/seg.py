@@ -437,6 +437,11 @@ def cmd_eval(a):
     hard = [q for i, q in enumerate(hard) if all(math.dist(q, o) > 5 for o in hard[:i])]
     js['dont hors niches'] = junction_score(hard, junc)['carrefours en plus']
     res['vraie, zone complète'] = {'rappel': round(r, 4), 'précision': round(p, 4), 'axe annoté px': int(tm.sum()), 'squelette px': n} | js
+    # Une zone de la vraie carte où il n'y a rien à suivre (un paragraphe de texte) : tout ce qui y est tracé est en trop.
+    nbox = (2860, 1050, 3680, 1330)
+    g = to_graph(skeleton(heat(net, dev, np.asarray(real.crop(nbox))), a.thr))
+    xy = {m['id']: (m['x'], m['y']) for m in g['nodes']}
+    res['vraie, zone de texte'] = {'tracé à tort px': int(sum(math.dist(xy[u], xy[v]) for u, v in g['edges'])), 'morceaux': sum(m['kind'] == 'end' for m in g['nodes']) // 2}
     for d in a.synth or []:
         R = P = N = T = 0
         for f in sorted(glob.glob(os.path.join(d, '*.truth.json')))[:a.max_maps]:

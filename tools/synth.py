@@ -879,7 +879,11 @@ def bg_hatch(cv, rng, b, th, objects, scale):
             eds = [(k, at) for k, at in g.e.items() if not at.get('untraced') and at.get('kind') != 'niche'
                    and max(g.xy[k[0]][0], g.xy[k[1]][0]) >= x0 and min(g.xy[k[0]][0], g.xy[k[1]][0]) <= x1
                    and max(g.xy[k[0]][1], g.xy[k[1]][1]) >= y0 and min(g.xy[k[0]][1], g.xy[k[1]][1]) <= y1]
-            for extra, color in ((2 * gap + 2 * bw, bc), (2 * gap, pc)):
+            dg = val(rng, hug.get('double'), 0.0)        # bordure en double trait (deux traits séparés de `double` px), vue sur la vraie carte
+            passes = ((2 * gap + 2 * bw, bc), (2 * gap, pc))
+            if dg:
+                passes = ((2 * (gap + 2 * bw + dg), bc), (2 * (gap + bw + dg), pc)) + passes
+            for extra, color in passes:
                 for (u, v), at in eds:
                     wd = (at['w'] + 2 * at['wall'] + extra) * S
                     hd.line([L_(g.xy[u]), L_(g.xy[v])], fill=color, width=int(round(wd)))
