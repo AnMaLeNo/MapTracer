@@ -46,6 +46,8 @@ active. It writes the graph, a GeoJSON and a report (coverage, precision, inters
 | **Annotation audit** | a trained model replays every human annotation and flags disagreements: forgotten branches, dead ends marked too early |
 | **Agent annotation** (`tools/agent.py`) | an AI agent annotates by itself: it reads magnified tiles, points at a gallery with a few rough points, a snapping engine turns them into a centred path; a review page asks a human only what the agent cannot settle — see [`docs/AGENT.md`](docs/AGENT.md) |
 | **Synthetic maps** (`tools/synth.py`, `tools/synth_eval.py`) | a generic generator draws fake maps from a *profile* (a JSON file describing a kind of map: its networks, how they are drawn, its signs, its background, its pixels) and keeps the exact truth of everything it drew — for training data and for measuring. Three profiles ship: the catacombs map (tuned on measurements of the real one), a city plan, a hand-drawn survey. The evaluator attributes each tracing error to its cause (a label over the gallery, a closed passage crossed, a decoy network followed…) — see [`docs/SYNTH.md`](docs/SYNTH.md) |
+| **Experiment bench** (`tools/synth_lab.py`) | trains the follower on fake maps and judges it on the real one: a set of fake maps, a training run, a measurement, a table. Two sets that differ by one generator setting, two models, and the real map says which setting is closer to reality — the A/B test that tunes the generator without asking a human. See [`docs/LAB.md`](docs/LAB.md) |
+| **“Axis” pipeline** (`tools/seg.py`) | a fully convolutional network marks the axis of every gallery of an image at once, then a graph is extracted from it. Trained on fake maps only (it needs pixel-exact truth on whole images), it traces the whole real map in 11 s — see [`docs/LAB.md`](docs/LAB.md) |
 | **Magic wand** (proof of concept) | flood-fill from a point with automatic tolerance and **leak plugging**: detects 1–3 px gaps in a line through which the fill would flood the background |
 
 ## Results
@@ -119,13 +121,15 @@ app/          annotation app (manual, assisted, Auto, audit, magic wand) and rev
 server.py     serves the app and the model API (/api/predict, /api/trace, /api/audit, /api/wand)
 tools/        oracle.py (states), model.py, train.py, trace.py (tracing loop), audit.py, magic_wand.py,
               agent.py + snap.py (annotation by an AI agent), export_dataset.py, zones_report.py,
-              synth.py + synth_eval.py (fake maps from a profile, with exact truth; error attribution), make_synth.py (tiny test map)
+              synth.py + synth_eval.py (fake maps from a profile, with exact truth; error attribution), make_synth.py (tiny test map),
+              synth_lab.py (experiment bench: train on fake maps, judge on the real one), seg.py (“axis” pipeline)
 models/       11 trained models, each with weights (float16) and a NOTES.md: recipe, results, limits
 data/         versioned training data: annotated projects and corrected regions
 deploy/       systemd user unit
 docs/         GUIDE.md — full documentation of every mode, tool and file format (in French) ;
               AGENT.md — how an AI agent annotates and what a human validates (in French) ;
-              SYNTH.md — fake maps and surgical error measurement (in French)
+              SYNTH.md — fake maps and surgical error measurement (in French) ;
+              LAB.md — iterating alone: the experiment bench and the “axis” pipeline (in French)
 ```
 
 ## Limits

@@ -214,6 +214,13 @@ signes, le fond, les pixels) et garde la vérité exacte de tout ce qu'il a dess
 tracé à sa cause. Trois profils : la carte des catacombes (réglée sur les mesures de la vraie), un plan de ville, un
 relevé à main levée. Voir [`SYNTH.md`](SYNTH.md).
 
+## Itérer seul : banc d'expériences et pipeline « axe » (`tools/synth_lab.py`, `tools/seg.py`)
+
+`synth_lab.py` entraîne le suiveur sur des fausses cartes et le juge sur la vraie (et sur des fausses cartes mises de
+côté) : deux jeux qui ne diffèrent que d'un réglage du générateur, deux modèles, un tableau. `seg.py` est une autre
+pipeline de tracé : un réseau colorie d'un coup l'axe de toutes les galeries d'une image, puis un graphe en est tiré ;
+elle ne s'entraîne que sur des fausses cartes. Voir [`LAB.md`](LAB.md).
+
 ## Détecteur d'anomalies d'annotation (`tools/audit.py`, `/api/audit`, onglet « Anomalies »)
 
 Un modèle déjà entraîné rejoue chaque point annoté — projet du mode Tracer ou zones du mode Auto — et ses désaccords

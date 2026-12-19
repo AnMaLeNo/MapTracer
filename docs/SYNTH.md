@@ -37,11 +37,17 @@ référence et suivent la surface quand on change `--size`.
 | profil | ce que c'est | réseau à suivre | leurres |
 |---|---|---|---|
 | `nexus` | la carte des catacombes : galeries à double trait fin sur un fond chargé. Écrit d'après la légende validée, **réglé sur les mesures de la vraie carte** | l'étage supérieur | l'étage inférieur (contour bleu), traits de rappel, lignes de surface, front de taille |
+| `nexus-bordure` | variante de `nexus` : le quadrillage se tient à distance des galeries et se ferme par un double trait, comme en plusieurs endroits de la vraie carte. Sert en mélange avec `nexus` (voir [`LAB.md`](LAB.md)) | l'étage supérieur | les mêmes, plus ce double trait qui ressemble à une galerie fine |
 | `plan-de-ville` | un plan de ville : rues à liseré de trois largeurs et couleurs, îlots bâtis, parcs, noms écrits le long des rues | les rues | une rivière, une voie ferrée en tirets |
 | `croquis` | un relevé à main levée numérisé : un réseau en arbre d'un seul trait noir, papier jauni, flou et grain de scan | le trait noir | des courbes de niveau, un ruisseau en tirets |
 
 Les deux derniers ne sont réglés sur aucune carte réelle : ils montrent que le moteur dessine autre chose que des
-galeries, et servent de point de départ.
+galeries, et servent de point de départ. `data/synth/profiles/essais/` garde les profils candidats comparés dans
+[`LAB.md`](LAB.md) (ce qui a marché et ce qui n'a pas marché).
+
+Depuis le 2026-12-19 le profil `nexus` en est à sa **quatrième version** : paragraphes de petit texte (gain mesuré sur
+la vraie carte), étiquettes penchées et polices variées, puits posés aussi sur une galerie. Ces choix ne viennent plus
+d'un jugement à l'œil mais d'entraînements comparés, jugés sur la vraie carte : c'est l'objet de `LAB.md`.
 
 ## Écrire un profil pour une autre carte
 
@@ -68,6 +74,8 @@ Réglages communs aux tracés, appliqués après coup : `drop` (part des tronço
 culs-de-sac), `min_component` (longueur minimale d'un morceau de réseau isolé), `stub` (moignon minimal), et la règle des
 voies qui se frôlent :
 
+- `min_cross_sin` : l'angle minimal d'un croisement (0,5 = 30°). Plus bas, les fourches très fermées gênent
+  l'apprentissage (mesuré).
 - `dead_end_gap` et `near_miss` : un cul-de-sac qui s'arrête à moins de `dead_end_gap` px d'une autre voie sans la
   rejoindre est, selon `near_miss`, prolongé jusqu'à elle s'il se dirige vers elle et raccourci sinon (`join`), toujours
   raccourci (`trim`), ou laissé tel quel (`allow`).
@@ -81,7 +89,7 @@ voies qui se frôlent :
 |---|---|---|
 | `roundabout` | un carrefour devient un anneau où arrivent les voies | `max`, `r`, `ring` (attributs de l'anneau), `shape` (dessin du centre) |
 | `closure` | la voie est coupée, un cul-de-sac de chaque côté, un signe dessus | `count`, `half_gap`, `shape` |
-| `niche` | un petit décrochement perpendiculaire en cul-de-sac | `every` (un tous les N px), `depth`, `width`, `cap` |
+| `niche` | un petit décrochement perpendiculaire en cul-de-sac | `every` (un tous les N px), `depth`, `width`, `cap`, `traced` (`false` : dessinée mais absente de la vérité ; déconseillé, mesuré) |
 
 ### `signs` : les signes
 
@@ -108,14 +116,18 @@ voie, murs compris, plus 3,5 px) et une couleur `"wall"` (celle du mur de la voi
 
 Un `label` écrit un texte : `texts` (une liste, ou des listes dont on tire un mot chacune), `size`, `color`, `dist`
 (distance au signe ; `0` : sur le signe), `two_lines`, `off_network` (chercher une place hors du réseau à suivre),
-`leader` (trait de rappel courbe jusqu'au signe), ou `along: true` (écrit le long de la voie, avec `halo`).
+`leader` (trait de rappel courbe jusqu'au signe), `along: true` (écrit le long de la voie, avec `halo`), `angle` (texte
+penché, en radians), `font_choice` (une police tirée par étiquette), `lines` et `words_per_line` (un paragraphe de
+plusieurs lignes de mots tirés au hasard, `align`).
 
 ### `background` : le fond
 
 `lines` (traits droits), `rects` (rectangles : îlots, bâtiments), `blobs` (taches et aplats), `hatch` (zones
 quadrillées ou hachurées), `contours` (courbes fermées emboîtées), `front` (une limite sinueuse le long d'un bord, semis
 de points derrière). Avec `"truth": "ligne"` ou `"zone"`, l'élément est gardé dans la vérité et devient une cause
-d'erreur nommée (`name`) dans les mesures.
+d'erreur nommée (`name`) dans les mesures. `background_align: "<réseau>"` (à la racine du profil) fait suivre au fond
+les directions des rues de ce réseau, et `align` au quadrillage. `hug` sur un quadrillage l'arrête avant les voies d'un
+réseau et le ferme d'un trait qui longe leur mur (`gap`, `width`, `color`, `double` pour un trait double).
 
 ### `render` : les pixels
 
@@ -160,7 +172,7 @@ trop larges, des murs trop épais et trop foncés, et des tracés trop arrondis 
 ## Comparer deux variantes
 
 `--set chemin=valeur` change une valeur du profil pour une génération ; un élément de liste se désigne par son rang ou
-par son `name`. On peut ainsi fabriquer deux jeux de cartes qui ne diffèrent que d'une règle, entraîner un modèle sur
+par son `name`, et `liste.+=…` en ajoute un. On peut ainsi fabriquer deux jeux de cartes qui ne diffèrent que d'une règle, entraîner un modèle sur
 chacun, et juger sur la vraie carte laquelle lui ressemble le plus — idée d'Antoine pour ce dont il n'est pas sûr :
 
 ```bash
@@ -195,6 +207,10 @@ la faute du moteur d'accrochage et des raccords. C'est son banc d'essai. Il supp
 profils `plan-de-ville` et `croquis`, le moteur d'accrochage actuel n'a pas été essayé.
 
 ## Mesures (2026-12-18, troisième version, profil `nexus`, graines 1 à 3)
+
+Ces mesures datent de la troisième version du profil, avec la vérité d'alors, qui débordait de l'image (jusqu'à 30 px
+hors du cadre : du réseau y était compté « manqué » à tort ; la vérité est coupée au bord depuis le 2026-12-19). Les
+comparaisons d'entraînements, plus solides, sont dans [`LAB.md`](LAB.md).
 
 ### La couverture d'un tracé en boucle dépend de la forme du réseau, pas seulement de la lecture
 
