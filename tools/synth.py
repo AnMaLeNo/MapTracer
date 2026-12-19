@@ -228,6 +228,28 @@ class Net:
         t.e = {k: at for k, at in self.e.items() if not at.get('untraced')}
         return t
 
+    def clip(self, W, H):
+        """Le réseau tel qu'on le voit sur l'image : les voies sont coupées au bord (le bout y est « ouvert »), ce qui est
+        dessiné hors du cadre n'est pas dans la vérité."""
+        inside = lambda p: 0 <= p[0] <= W and 0 <= p[1] <= H
+        t = Net(); t.xy = dict(self.xy); t.n = self.n; t.open = {n for n in self.open if inside(self.xy[n])}
+        for (a, b), at in self.e.items():
+            ia, ib = inside(self.xy[a]), inside(self.xy[b])
+            if ia and ib:
+                t.e[(a, b)] = at
+            elif ia or ib:
+                i, o = (a, b) if ia else (b, a)
+                (x0, y0), (x1, y1) = self.xy[i], self.xy[o]; f = 1.0
+                for v0, v1, lim in ((x0, x1, 0), (x0, x1, W), (y0, y1, 0), (y0, y1, H)):
+                    if (v1 - lim) * (v0 - lim) < 0:
+                        f = min(f, (lim - v0) / (v1 - v0))
+                m = t.node(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f); t.open.add(m)
+                if math.dist(t.xy[m], t.xy[i]) > 0.3:
+                    t.e[(min(i, m), max(i, m))] = at
+                else:
+                    t.open.add(i)
+        return t
+
     def to_dict(self, extra=lambda n: {}):
         A = self.adj()
         return {'nodes': [{'id': n, 'x': round(p[0], 2), 'y': round(p[1], 2),
@@ -986,7 +1008,9 @@ class Labels:
 
     def place(self, lb, c, d, side, objects):
         cv, rng, S = self.cv, self.rng, self.cv.S
-        text = self.text_of(lb); f = cv.font(val(rng, lb.get('size', [13.0, 17.0])) * S, lb.get('fonts') or self.fonts)
+        text = self.text_of(lb)
+        fonts = [local_rng(c, 'police').choice(lb['font_choice'])] if lb.get('font_choice') else (lb.get('fonts') or self.fonts)
+        f = cv.font(val(rng, lb.get('size', [13.0, 17.0])) * S, fonts)
         color = col(rng, lb.get('color', [22, 28, 58])); name = lb.get('name', 'étiquette')
         if lb.get('along'):                             # écrit le long de la voie (nom de rue sur un plan de ville)
             text = text.replace('\n', ' '); ang = math.atan2(d[1], d[0])
@@ -1009,6 +1033,10 @@ class Labels:
             return
         tb = cv.dr.multiline_textbbox((0, 0), text, font=f, align='center', spacing=0)
         tw, th_ = (tb[2] - tb[0]) / S, (tb[3] - tb[1]) / S
+        rot = val(local_rng(c, 'angle'), lb.get('angle'), 0.0)      # texte penché (radians) : sur la vraie carte, les noms suivent les galeries
+        if rot:
+            tw0, th0 = tw, th_
+            tw, th_ = abs(tw0 * math.cos(rot)) + abs(th0 * math.sin(rot)), abs(tw0 * math.sin(rot)) + abs(th0 * math.cos(rot))
         dist = lb.get('dist', [34.0, 85.0]); best = None
         for _ in range(40):                              # l'étiquette cherche une place libre près de son signe, de son côté
             if not dist:
@@ -1028,7 +1056,13 @@ class Labels:
             return
         _, box, (cx, cy) = best
         self.boxes.append(box)
-        cv.dr.multiline_text(cv.P((box[0] - tb[0] / S, box[1] - tb[1] / S)), text, fill=color, font=f, align='center', spacing=0)
+        if rot:
+            tmp = Image.new('RGBA', (int(tb[2] - tb[0]) + 4, int(tb[3] - tb[1]) + 4), (0, 0, 0, 0))
+            ImageDraw.Draw(tmp).multiline_text((2 - tb[0], 2 - tb[1]), text, fill=color + (255,), font=f, align='center', spacing=0)
+            tmp = tmp.rotate(-math.degrees(rot), expand=True, resample=Image.BICUBIC)
+            cv.im.paste(tmp, (int(cx * S - tmp.width / 2), int(cy * S - tmp.height / 2)), tmp); cv.dr = ImageDraw.Draw(cv.im)
+        else:
+            cv.dr.multiline_text(cv.P((box[0] - tb[0] / S, box[1] - tb[1] / S)), text, fill=color, font=f, align='center', spacing=0)
         objects.append({'type': name, 'role': 'zone', 'src': 'sign', 'box': [round(v, 1) for v in box], 'texte': text.replace('\n', ' ')})
         ld = lb.get('leader')
         if ld and dist:                                 # le trait de rappel : une courbe du bord de l'étiquette au signe
@@ -1126,9 +1160,9 @@ def write(out_dir, name, profile, seed, im, nets, roles, objects, fmt=None):
     else:
         im.save(path, quality=rd.get('jpeg', 90), subsampling={'4:4:4': 0, '4:2:2': 1, '4:2:0': 2}[rd.get('subsampling', '4:2:0')])
     target = next(n for n, r in roles.items() if r == 'cible')
-    nets = {n: net.traced() for n, net in nets.items()}
-    g = nets[target]; ud = g.to_dict()
     W, H = im.size
+    nets = {n: net.traced().clip(W, H) for n, net in nets.items()}
+    g = nets[target]; ud = g.to_dict()
     mapinfo = {'id': name, 'name': f'Carte synthétique « {profile.get("name", "?")} » (graine {seed})', 'width': W, 'height': H}
     xs = [n['x'] for n in ud['nodes']] or [0]; ys = [n['y'] for n in ud['nodes']] or [0]
     zones = {'format': 'maptracer-zones/1', 'rev': 1, 'name': name, 'map': mapinfo, 'seeds': [],

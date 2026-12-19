@@ -200,7 +200,7 @@ def to_graph(sk, off=(0, 0), prune=3.0, simplify=0.6):
                 nb[i].append(j); nb[j].append(i)
     P = [None] * len(idx)
     for (x, y), i in idx.items():
-        P[i] = (x + off[0], y + off[1])
+        P[i] = (x + off[0] + 0.5, y + off[1] + 0.5)      # le centre du pixel
     special = {i for i in range(len(P)) if len(nb[i]) != 2}
     seen, chains = set(), []
     for s in special:
@@ -261,7 +261,7 @@ def cmd_predict(a):
     Image.fromarray((p * 255).astype(np.uint8)).save(os.path.join(a.out, 'heat.png'))
     json.dump(zones_doc(g, os.path.basename(a.image), im.size, box, a.model), open(os.path.join(a.out, 'graph.mapzones.json'), 'w'))
     z = a.zoom; view = Image.fromarray(arr).resize((arr.shape[1] * z, arr.shape[0] * z), Image.LANCZOS); d = ImageDraw.Draw(view)
-    xy = {n['id']: ((n['x'] - box[0] + 0.5) * z, (n['y'] - box[1] + 0.5) * z) for n in g['nodes']}
+    xy = {n['id']: ((n['x'] - box[0]) * z, (n['y'] - box[1]) * z) for n in g['nodes']}
     for u, v in g['edges']:
         d.line([xy[u], xy[v]], fill=(255, 0, 200), width=2)
     for n in g['nodes']:
@@ -273,6 +273,50 @@ def cmd_predict(a):
           f'{sum(n["kind"] == "intersection" for n in g["nodes"])} carrefours, {sum(n["kind"] == "end" for n in g["nodes"])} bouts → {a.out}/ (heat.png, graph.mapzones.json, view.jpg)')
 
 
+def cmd_cards(a):
+    """Un lot de cartes pour la page de validation (app/review.html) : des fenêtres de la vraie carte avec le tracé
+    proposé. Les marques que l'humain y pose (galerie manquante, tracé hors galerie, cul-de-sac…) sont des faits sur la
+    carte : elles servent ensuite à juger n'importe quel modèle."""
+    import agent as A, synth_eval as E
+    net, meta, dev = load(a.model)
+    im = Image.open(a.image).convert('RGB'); rng = random.Random(a.seed)
+    region = [int(v) for v in a.bbox.split(',')] if a.bbox else [0, 0, im.width, im.height]
+    w, h = 220, 160; cards = []; graphs = []
+    d = os.path.join(A.REVIEW_DIR, a.lot); os.makedirs(d, exist_ok=True)
+    tries = 0
+    while len(cards) < a.n and tries < 400:
+        tries += 1
+        cx, cy = rng.uniform(region[0] + w, region[2] - w), rng.uniform(region[1] + h, region[3] - h)
+        bbox = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]
+        ctx = [int(max(0, bbox[0] - A.CTX_MARGIN)), int(max(0, bbox[1] - A.CTX_MARGIN)), int(min(im.width, bbox[2] + A.CTX_MARGIN)), int(min(im.height, bbox[3] + A.CTX_MARGIN))]
+        if any(abs(cx - (c['bbox'][0] + w / 2)) < w and abs(cy - (c['bbox'][1] + h / 2)) < h for c in cards):
+            continue
+        arr = np.asarray(im.crop(ctx))
+        sk = skeleton(heat(net, dev, arr), a.thr)
+        inner = sk[int(bbox[1] - ctx[1]):int(bbox[3] - ctx[1]), int(bbox[0] - ctx[0]):int(bbox[2] - ctx[0])]
+        if inner.sum() < a.min_px:                       # une fenêtre presque vide n'apprend rien
+            continue
+        g = to_graph(sk, (ctx[0], ctx[1]))
+        for n in g['nodes']:                             # identifiants distincts d'une fenêtre à l'autre
+            n['id'] += 1000000 * len(graphs)
+        g['edges'] = [[u + 1000000 * len(graphs), v + 1000000 * len(graphs)] for u, v in g['edges']]
+        graphs.append(g)
+        i = len(cards) + 1
+        im.crop(tuple(ctx)).save(os.path.join(d, f'{i:03d}.png'))
+        cards.append({'id': i, 'kind': 'pipeline axe', 'bbox': [round(v, 1) for v in bbox], 'ctx': ctx, 'img': f'{i:03d}.png',
+                      'q': 'Tracé proposé par la nouvelle pipeline, entraînée sur des fausses cartes seulement (elle n\'a jamais vu cette carte). '
+                           'Est-il juste dans le cadre ? Marque ce qui manque (galerie manquante), ce qui est en trop (hors galerie), les culs-de-sac et '
+                           'carrefours mal vus. Espace masque le tracé.',
+                      'why': f'fenêtre au hasard · modèle {os.path.basename(os.path.dirname(os.path.abspath(a.model)))}', 'verdict': None, 'note': '', 'marks': []})
+    full = E.graph_of({'nodes': [n for g in graphs for n in g['nodes']], 'edges': [e for g in graphs for e in g['edges']]})
+    out = os.path.join(A.REVIEW_DIR, f'{a.lot}.review.json')
+    json.dump({'format': A.REVIEW_FORMAT, 'batch': a.lot, 'session': f'axe:{os.path.basename(os.path.dirname(os.path.abspath(a.model)))}', 'map': a.map_id,
+               'legend': 'magenta = le tracé proposé · cercle orange = carrefour · carré rouge = bout',
+               'graph': A.graph_snapshot(full, [c['ctx'] for c in cards]), 'ref': None, 'cards': cards},
+              open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'lot « {a.lot} » : {len(cards)} cartes → {out}')
+
+
 # ---- mesure ------------------------------------------------------------------------------------------------------------
 def pr(sk, truth_mask):
     """Rappel et précision à TOL px : distance de chaque pixel d'axe vrai au squelette, et inversement."""
@@ -281,6 +325,40 @@ def pr(sk, truth_mask):
         return 0.0, 0.0, int(sk.sum())
     rec = float((edt(~sk)[truth_mask] <= TOL).mean()); prec = float((edt(~truth_mask)[sk] <= TOL).mean())
     return rec, prec, int(sk.sum())
+
+
+def diag(arr, sk, tm, path, z=3):
+    """Image de diagnostic : vert = squelette sur un axe vrai, rouge = squelette hors de tout axe vrai (en trop, ou non
+    annoté), bleu = axe vrai non retrouvé."""
+    from scipy.ndimage import distance_transform_edt as edt, binary_dilation
+    ok = sk & (edt(~tm) <= TOL); fp = sk & ~ok; fn = tm & (edt(~sk) > TOL)
+    out = (np.asarray(Image.fromarray(arr).convert('L').convert('RGB')).astype(np.float32) * 0.5 + 127)
+    for m, c in ((binary_dilation(fn), (0, 90, 255)), (ok, (0, 170, 0)), (binary_dilation(fp), (235, 0, 0))):
+        out[m] = c
+    im = Image.fromarray(out.astype(np.uint8)); im = im.resize((im.width * z, im.height * z), Image.NEAREST)
+    os.makedirs(os.path.dirname(path), exist_ok=True); im.save(path, quality=90)
+
+
+def complete_zone():
+    """La zone de la vraie carte annotée presque entièrement (humain + agent) : (boîte, masque de l'axe)."""
+    import agent as A, mt_graph as G
+    box = (3560, 2500, 4100, 2830); segs = []
+    for g in (A.replay(json.load(open(os.path.join(ROOT, 'data', 'agent', 'ho2-corrige.agent.json'), encoding='utf-8')))[0], G.load_graphs(REAL[1][0])[1][0][1]):
+        segs += [((g.xy(u)[0] - box[0], g.xy(u)[1] - box[1]), (g.xy(v)[0] - box[0], g.xy(v)[1] - box[1])) for u, v in g.edges]
+    return box, axis_mask((box[2] - box[0], box[3] - box[1]), segs, 1) > 0
+
+
+def cmd_evalgraph(a):
+    """Un graphe quelconque (tracé du suiveur, session d'agent, zones) jugé sur la zone complète, avec la même mesure."""
+    import agent as A
+    box, tm = complete_zone()
+    g = A.load_ref(a.graph)
+    segs = [((g.xy(u)[0] - box[0], g.xy(u)[1] - box[1]), (g.xy(v)[0] - box[0], g.xy(v)[1] - box[1])) for u, v in g.edges]
+    sk = axis_mask((box[2] - box[0], box[3] - box[1]), segs, 1) > 0
+    r, p, n = pr(sk, tm)
+    print(f'{a.graph} sur la zone complète : rappel {r:.4f} · précision {p:.4f} · axe annoté {int(tm.sum())} px · tracé {n} px')
+    if a.view:
+        diag(np.asarray(Image.open(REAL_MAP).convert('RGB').crop(box)), sk, tm, a.view)
 
 
 def cmd_eval(a):
@@ -307,6 +385,8 @@ def cmd_eval(a):
             segs += [((g.xy(u)[0] - box[0], g.xy(u)[1] - box[1]), (g.xy(v)[0] - box[0], g.xy(v)[1] - box[1])) for u, v in g.edges]
         tm = axis_mask((arr.shape[1], arr.shape[0]), segs, 1) > 0
         sk = skeleton(heat(net, dev, arr), a.thr)
+        if a.views:
+            diag(arr, sk, tm, os.path.join(a.views, 'vraie-zone-complete.jpg'))
         r, p, n = pr(sk, tm)
         res['vraie, zone complète'] = {'rappel': round(r, 4), 'précision': round(p, 4), 'axe annoté px': int(tm.sum()), 'squelette px': n}
     for d in a.synth or []:
@@ -316,6 +396,8 @@ def cmd_eval(a):
             arr = np.asarray(Image.open(ip).convert('RGB'))
             tm = axis_mask((arr.shape[1], arr.shape[0]), segs, 1) > 0
             sk = skeleton(heat(net, dev, arr), a.thr)
+            if a.views and not N:
+                diag(arr, sk, tm, os.path.join(a.views, f'{os.path.basename(f)[:-11]}.jpg'), 2)
             r, p, n = pr(sk, tm); R += r * tm.sum(); P += p * n; N += n; T += tm.sum()
         res[os.path.basename(os.path.dirname(d.rstrip('/'))) or d] = {'rappel': round(R / max(T, 1), 4), 'précision': round(P / max(N, 1), 4), 'axe vrai px': int(T), 'squelette px': int(N)}
     for k, v in res.items():
@@ -336,7 +418,12 @@ def main():
     p = sp.add_parser('predict'); p.add_argument('model'); p.add_argument('image'); p.add_argument('--bbox'); p.add_argument('-o', '--out', default='out/seg/pred')
     p.add_argument('--thr', type=float, default=0.5); p.add_argument('--zoom', type=int, default=3); p.set_defaults(f=cmd_predict)
     p = sp.add_parser('eval'); p.add_argument('model'); p.add_argument('--synth', nargs='*'); p.add_argument('--thr', type=float, default=0.5)
-    p.add_argument('--max-maps', type=int, default=6); p.add_argument('-o', '--out'); p.set_defaults(f=cmd_eval)
+    p.add_argument('--max-maps', type=int, default=6); p.add_argument('-o', '--out'); p.add_argument('--views', help='dossier où écrire les images de diagnostic')
+    p.set_defaults(f=cmd_eval)
+    p = sp.add_parser('cards'); p.add_argument('model'); p.add_argument('lot'); p.add_argument('--image', default=REAL_MAP); p.add_argument('--map-id', default='nexus_alkhemia_2011')
+    p.add_argument('-n', type=int, default=10); p.add_argument('--bbox'); p.add_argument('--seed', type=int, default=0); p.add_argument('--thr', type=float, default=0.5)
+    p.add_argument('--min-px', type=int, default=120); p.set_defaults(f=cmd_cards)
+    p = sp.add_parser('evalgraph'); p.add_argument('graph'); p.add_argument('--view'); p.set_defaults(f=cmd_evalgraph)
     a = ap.parse_args(); a.f(a)
 
 
