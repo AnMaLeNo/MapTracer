@@ -87,6 +87,8 @@ def set_path(doc, path, value):
     for i, k in enumerate(keys):
         last = i == len(keys) - 1
         if isinstance(cur, list):
+            if k == '+' and last:                       # --set signs.+={…} : ajoute un élément à la liste
+                cur.append(value); return
             idx = int(k) if k.lstrip('-').isdigit() else next((j for j, o in enumerate(cur) if isinstance(o, dict) and o.get('name') == k), None)
             if idx is None:
                 sys.exit(f'--set {path} : rien ne s\'appelle « {k} » ici ({", ".join(str(o.get("name", j)) for j, o in enumerate(cur) if isinstance(o, dict))})')
@@ -218,6 +220,14 @@ class Net:
                 out.append(c)
         return out
 
+    def traced(self):
+        """Le réseau à suivre : sans les arêtes dessinées mais hors de la vérité (`untraced` : une niche qu'on ne trace pas)."""
+        if not any(at.get('untraced') for at in self.e.values()):
+            return self
+        t = Net(); t.xy, t.n, t.open = self.xy, self.n, self.open
+        t.e = {k: at for k, at in self.e.items() if not at.get('untraced')}
+        return t
+
     def to_dict(self, extra=lambda n: {}):
         A = self.adj()
         return {'nodes': [{'id': n, 'x': round(p[0], 2), 'y': round(p[1], 2),
@@ -252,6 +262,7 @@ def lay_streets(rng, W, H, lay, sty, scale):
     min_sin = lay.get('min_cross_sin', 0.5)
     th = rng.uniform(0, math.pi)
     dirs = (th, th + math.pi / 2 + rng.uniform(-0.25, 0.25))
+    lay['_theta'] = th
     st, nodes = [], []
     C = 64; sgrid, ngrid = {}, {}                       # grilles : segments des rues gardées, carrefours et bouts
 
@@ -568,7 +579,8 @@ def feat_niche(rng, g, f, W, H, objects, scale):
             continue                                    # elle déboucherait dans une autre voie
         m = g.split(a, b, t)
         e = g.node(*end)
-        g.edge(m, e, **(at | {'w': val(rng, f.get('width'), at['w']), 'kind': 'niche', 'cap': f.get('cap', at.get('cap'))}))
+        g.edge(m, e, **(at | {'w': val(rng, f.get('width'), at['w']), 'kind': 'niche', 'cap': f.get('cap', at.get('cap')),
+                              'untraced': not f.get('traced', True)}))
         A = g.adj()
         objects.append({'type': f.get('name', 'niche'), 'role': 'info', 'src': 'feature', 'xy': [round(v, 1) for v in end]})
 
@@ -826,6 +838,8 @@ def bg_hatch(cv, rng, b, th, objects, scale):
         ImageDraw.Draw(mask).polygon([L_(p) for p in poly], fill=255)
         hat = Image.new('RGB', size, col(rng, b.get('fill'), cv.paper)); hd = ImageDraw.Draw(hat)
         a = rng.uniform(0, math.pi / 2); step = val(rng, b.get('step', [4.6, 5.6])); c_ = col(rng, b.get('color', 186))
+        if b.get('align'):                              # quadrillage dans le sens du plan (et donc des rues, avec background_align)
+            a = th + rng.gauss(0, 0.03)
         c = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2); R = max(max(xs) - min(xs), max(ys) - min(ys))
         for ang in ((a, a + math.pi / 2) if b.get('cross', True) else (a,)):
             d, n = (math.cos(ang), math.sin(ang)), (-math.sin(ang), math.cos(ang))
@@ -1052,6 +1066,8 @@ def generate(profile, seed, W, H):
             o['layer'] = ly['name']
         nets[ly['name']] = g; roles[ly['name']] = ly.get('role', 'cible')
     th = rng.uniform(0, math.pi)                        # 2. le fond
+    if profile.get('background_align'):                 # le plan du fond suit les directions des rues du réseau nommé
+        th = next((ly['layout'].get('_theta', th) for ly in profile['layers'] if ly['name'] == profile['background_align']), th)
     for b in profile.get('background', []):
         if b['type'] not in BACKGROUNDS:
             sys.exit(f'fond inconnu {b["type"]!r} (connus : {", ".join(BACKGROUNDS)})')
@@ -1110,6 +1126,7 @@ def write(out_dir, name, profile, seed, im, nets, roles, objects, fmt=None):
     else:
         im.save(path, quality=rd.get('jpeg', 90), subsampling={'4:4:4': 0, '4:2:2': 1, '4:2:0': 2}[rd.get('subsampling', '4:2:0')])
     target = next(n for n, r in roles.items() if r == 'cible')
+    nets = {n: net.traced() for n, net in nets.items()}
     g = nets[target]; ud = g.to_dict()
     W, H = im.size
     mapinfo = {'id': name, 'name': f'Carte synthétique « {profile.get("name", "?")} » (graine {seed})', 'width': W, 'height': H}
